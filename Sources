@@ -1,6 +1,7 @@
 Sources
 
 SOURCES PARA FUNCIONAMIENTO DE LIBRERIA
+LIbreria JavaFX, SceneBuilder
 https://youtu.be/owiV_3I29lM                                                       //video para usar de javafx y scenebuilder
 https://stackoverflow.com/questions/48968476/javafx-fxmlloader-class               //entender css en relacion con scenebuilder
 https://docs.oracle.com/javafx/2/get_started/fxml_tutorial.htm                     //codigo usado en main                  
