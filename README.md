@@ -2,7 +2,9 @@
 Trabajo de la asignatura Inteligencia Artificial del grado de Ingeniería Informática, Universidad Politécnica de Madrid (ETSIINF)
 
 Lenguaje Backend: Java
+
 Lenguaje Frontend: Java, JavaFX con SceneBuilder(gluon)
+
 Base de datos: [excel](https://upm365-my.sharepoint.com/:x:/g/personal/javier_sanchez_valentin_alumnos_upm_es/IQALe2S8KkYTTa9DCdPaOiihAeOw1pJLEahmLWmHMWWv77Y?e=hdFxad)
 
 # To Do
