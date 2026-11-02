@@ -1,46 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
-  All rights reserved. Use is subject to license terms.
+<!-- Copyright (c) 2015, 2019, Gluon and/or its affiliates. All rights reserved. 
+	Use is subject to license terms. This file is available and licensed under 
+	the following license: Redistribution and use in source and binary forms, 
+	with or without modification, are permitted provided that the following conditions 
+	are met: - Redistributions of source code must retain the above copyright 
+	notice, this list of conditions and the following disclaimer. - Redistributions 
+	in binary form must reproduce the above copyright notice, this list of conditions 
+	and the following disclaimer in the documentation and/or other materials 
+	provided with the distribution. - Neither the name of Oracle Corporation 
+	nor the names of its contributors may be used to endorse or promote products 
+	derived from this software without specific prior written permission. THIS 
+	SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
+	ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
+	WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+	IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
+	INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
+	BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF 
+	USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY 
+	THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING 
+	NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, 
+	EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. -->
 
-  This file is available and licensed under the following license:
-
-  Redistribution and use in source and binary forms, with or without
-  modification, are permitted provided that the following conditions
-  are met:
-
-  - Redistributions of source code must retain the above copyright
-    notice, this list of conditions and the following disclaimer.
-  - Redistributions in binary form must reproduce the above copyright
-    notice, this list of conditions and the following disclaimer in
-    the documentation and/or other materials provided with the distribution.
-  - Neither the name of Oracle Corporation nor the names of its
-    contributors may be used to endorse or promote products derived
-    from this software without specific prior written permission.
-
-  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
--->
-
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SeparatorMenuItem?>
@@ -57,137 +48,195 @@
 <?import javafx.scene.text.Font?>
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
-  <children>
-    <MenuBar prefWidth="996.0" VBox.vgrow="NEVER">
-      <menus>
-        <Menu mnemonicParsing="false" text="File">
-          <items>
-            <MenuItem mnemonicParsing="false" text="New" />
-            <MenuItem mnemonicParsing="false" text="Open…" />
-            <Menu mnemonicParsing="false" text="Open Recent" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Close" />
-            <MenuItem mnemonicParsing="false" text="Save" />
-            <MenuItem mnemonicParsing="false" text="Save As…" />
-            <MenuItem mnemonicParsing="false" text="Revert" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Preferences…" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Quit" />
-          </items>
-        </Menu>
-        <Menu mnemonicParsing="false" text="Edit">
-          <items>
-            <MenuItem mnemonicParsing="false" text="Undo" />
-            <MenuItem mnemonicParsing="false" text="Redo" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Cut" />
-            <MenuItem mnemonicParsing="false" text="Copy" />
-            <MenuItem mnemonicParsing="false" text="Paste" />
-            <MenuItem mnemonicParsing="false" text="Delete" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Select All" />
-            <MenuItem mnemonicParsing="false" text="Unselect All" />
-          </items>
-        </Menu>
-        <Menu mnemonicParsing="false" text="Help">
-          <items>
-            <MenuItem mnemonicParsing="false" text="About MyHelloApp" />
-          </items>
-        </Menu>
-      </menus>
-    </MenuBar>
-    <SplitPane dividerPositions="0.25, 0.867" focusTraversable="true" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
-      <items>
-        <AnchorPane>
-          <children>
-            <Label alignment="CENTER" layoutX="-1.0" layoutY="26.0" minWidth="60.0" prefHeight="46.0" prefWidth="477.0" style="&#10;" text="Búsqueda" textAlignment="CENTER" textFill="#ff8300" wrapText="false">
-              <font>
-                <Font name="Lucida Sans Unicode" size="30.0" fx:id="x1" />
-              </font>
-            </Label>
-                  <TextField layoutX="54.0" layoutY="103.0" prefHeight="60.0" prefWidth="369.0" promptText="das" text="Insertar Origen..." />
-                  <TextField layoutX="54.0" layoutY="220.0" prefHeight="60.0" prefWidth="369.0" promptText="das" text="Insertar Destino..." />
-                  <DatePicker layoutX="54.0" layoutY="314.0" prefHeight="35.0" prefWidth="125.0" />
-                  <ButtonBar layoutX="202.0" layoutY="384.0" prefHeight="40.0" prefWidth="200.0" />
-                  <DatePicker layoutX="202.0" layoutY="314.0" prefHeight="35.0" prefWidth="125.0" />
-                  <Button layoutX="354.0" layoutY="314.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="69.0" text="Buscar" />
-          </children>
-        </AnchorPane>
-        <ScrollPane prefHeight="1032.0" prefWidth="1134.0">
-          <content>
-            <AnchorPane id="Content" minHeight="-1.0" minWidth="-1.0" prefHeight="545.0" prefWidth="430.0">
-              <children>
-                <Label alignment="CENTER" font="$x1" layoutX="14.0" layoutY="14.0" style="&#10;" text="View" textAlignment="CENTER" wrapText="false" />
-              </children>
-            </AnchorPane>
-          </content>
-        </ScrollPane>
-        <AnchorPane prefHeight="1032.0" prefWidth="205.0">
-          <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" height="595.0" layoutY="438.0" stroke="BLACK" strokeType="INSIDE" width="252.0">
-                     <fill>
-                        <LinearGradient endX="1.0" endY="0.5071090047393365" startY="0.3222748815165877">
-                           <stops>
-                              <Stop>
-                                 <color>
-                                    <Color red="0.2638888955116272" green="0.6442129611968994" blue="1.0" />
-                                 </color>
-                              </Stop>
-                              <Stop offset="1.0">
-                                 <color>
-                                    <Color red="1.0" green="1.0" blue="1.0" />
-                                 </color>
-                              </Stop>
-                           </stops>
-                        </LinearGradient>
-                     </fill>
-                  </Rectangle>
-            <Label alignment="CENTER" layoutX="25.0" layoutY="23.0" prefHeight="70.0" prefWidth="202.0" style="&#10;" text="Filtros" textAlignment="CENTER" textFill="#ff8300">
-                     <font>
-                        <Font name="Lucida Sans Unicode" size="30.0" />
-                     </font></Label>
-                  <CheckBox layoutX="25.0" layoutY="108.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="202.0" text="Discapacitado">
-                     <font>
-                        <Font name="Lucida Sans Unicode" size="20.0" />
-                     </font>
-                  </CheckBox>
-                  <CheckBox layoutX="25.0" layoutY="180.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="202.0" text="Sin Transbordo">
-                     <font>
-                        <Font name="Lucida Sans Unicode" size="20.0" />
-                     </font>
-                  </CheckBox>
-                  <Label alignment="CENTER" layoutX="25.0" layoutY="434.0" prefHeight="70.0" prefWidth="202.0" style="&#10;" text="Ordenar Por" textAlignment="CENTER" textFill="#ff8300">
-                     <font>
-                        <Font size="36.0" />
-                     </font>
-                  </Label>
-                  <MenuButton layoutX="28.0" layoutY="513.0" mnemonicParsing="false" prefHeight="97.0" prefWidth="202.0" text="MenuButton">
-                    <items>
-                      <MenuItem mnemonicParsing="false" text="Action 1" />
-                      <MenuItem mnemonicParsing="false" text="Action 2" />
-                    </items>
-                  </MenuButton>
-          </children>
-        </AnchorPane>
-      </items>
-    </SplitPane>
-    <HBox id="HBox" alignment="CENTER_LEFT" spacing="5.0" VBox.vgrow="NEVER">
-      <children>
-        <Label maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Left status" HBox.hgrow="ALWAYS">
-          <font>
-            <Font size="11.0" fx:id="x3" />
-          </font>
-          <textFill>
-            <Color red="0.625" green="0.625" blue="0.625" fx:id="x4" />
-          </textFill>
-        </Label>
-        <Pane prefHeight="-1.0" prefWidth="-1.0" HBox.hgrow="ALWAYS" />
-        <Label font="$x3" maxWidth="-1.0" text="Right status" textFill="$x4" HBox.hgrow="NEVER" />
-      </children>
-      <padding>
-        <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-      </padding>
-    </HBox>
-  </children>
+	<children>
+		<MenuBar prefWidth="996.0" VBox.vgrow="NEVER">
+			<menus>
+				<Menu mnemonicParsing="false" text="File">
+					<items>
+						<MenuItem mnemonicParsing="false" text="New" />
+						<MenuItem mnemonicParsing="false" text="Open…" />
+						<Menu mnemonicParsing="false" text="Open Recent" />
+						<SeparatorMenuItem mnemonicParsing="false" />
+						<MenuItem mnemonicParsing="false" text="Close" />
+						<MenuItem mnemonicParsing="false" text="Save" />
+						<MenuItem mnemonicParsing="false" text="Save As…" />
+						<MenuItem mnemonicParsing="false" text="Revert" />
+						<SeparatorMenuItem mnemonicParsing="false" />
+						<MenuItem mnemonicParsing="false" text="Preferences…" />
+						<SeparatorMenuItem mnemonicParsing="false" />
+						<MenuItem mnemonicParsing="false" text="Quit" />
+					</items>
+				</Menu>
+				<Menu mnemonicParsing="false" text="Edit">
+					<items>
+						<MenuItem mnemonicParsing="false" text="Undo" />
+						<MenuItem mnemonicParsing="false" text="Redo" />
+						<SeparatorMenuItem mnemonicParsing="false" />
+						<MenuItem mnemonicParsing="false" text="Cut" />
+						<MenuItem mnemonicParsing="false" text="Copy" />
+						<MenuItem mnemonicParsing="false" text="Paste" />
+						<MenuItem mnemonicParsing="false" text="Delete" />
+						<SeparatorMenuItem mnemonicParsing="false" />
+						<MenuItem mnemonicParsing="false" text="Select All" />
+						<MenuItem mnemonicParsing="false" text="Unselect All" />
+					</items>
+				</Menu>
+				<Menu mnemonicParsing="false" text="Help">
+					<items>
+						<MenuItem mnemonicParsing="false" text="About MyHelloApp" />
+					</items>
+				</Menu>
+			</menus>
+		</MenuBar>
+		<SplitPane dividerPositions="0.25, 0.867" focusTraversable="true" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+			<items>
+				<AnchorPane>
+					<children>
+						<Label alignment="CENTER" layoutX="-1.0" layoutY="26.0" minWidth="60.0" prefHeight="46.0" prefWidth="477.0" style="&#10;" text="Búsqueda" textAlignment="CENTER" textFill="#ff8300" wrapText="false">
+							<font>
+								<Font name="Lucida Sans Unicode" size="30.0" fx:id="x1" />
+							</font>
+						</Label>
+						<TextField fx:id="Origen" layoutX="54.0" layoutY="103.0" prefHeight="60.0" prefWidth="369.0" promptText="Insertar Origen..." />
+						<TextField fx:id="Destino" layoutX="54.0" layoutY="220.0" prefHeight="60.0" prefWidth="369.0" promptText="Insertar Destino..." />
+						<DatePicker layoutX="211.0" layoutY="314.0" prefHeight="35.0" prefWidth="125.0" />
+						<ComboBox fx:id="Hora" layoutX="54.0" layoutY="314.0" prefHeight="35.0" prefWidth="146.0" promptText="Selecciona Hora">
+							<items>
+								<FXCollections fx:factory="observableArrayList">
+									<String fx:value="00:00" />
+									<String fx:value="00:30" />
+									<String fx:value="01:00" />
+									<String fx:value="01:30" />
+									<String fx:value="02:00" />
+									<String fx:value="02:30" />
+									<String fx:value="03:00" />
+									<String fx:value="03:30" />
+									<String fx:value="04:00" />
+									<String fx:value="04:30" />
+									<String fx:value="05:00" />
+									<String fx:value="05:30" />
+									<String fx:value="06:00" />
+									<String fx:value="06:30" />
+									<String fx:value="07:00" />
+									<String fx:value="07:30" />
+									<String fx:value="08:00" />
+									<String fx:value="08:30" />
+									<String fx:value="09:00" />
+									<String fx:value="09:30" />
+									<String fx:value="10:00" />
+									<String fx:value="10:30" />
+									<String fx:value="11:00" />
+									<String fx:value="11:30" />
+									<String fx:value="12:00" />
+									<String fx:value="12:30" />
+									<String fx:value="13:00" />
+									<String fx:value="13:30" />
+									<String fx:value="14:00" />
+									<String fx:value="14:30" />
+									<String fx:value="15:00" />
+									<String fx:value="15:30" />
+									<String fx:value="16:00" />
+									<String fx:value="16:30" />
+									<String fx:value="17:00" />
+									<String fx:value="17:30" />
+									<String fx:value="18:00" />
+									<String fx:value="18:30" />
+									<String fx:value="19:00" />
+									<String fx:value="19:30" />
+									<String fx:value="20:00" />
+									<String fx:value="20:30" />
+									<String fx:value="21:00" />
+									<String fx:value="21:30" />
+									<String fx:value="22:00" />
+									<String fx:value="22:30" />
+									<String fx:value="23:00" />
+									<String fx:value="23:30" />
+								</FXCollections>
+							</items>
+						</ComboBox>
+						<Button fx:id="Buscar" layoutX="354.0" layoutY="314.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="69.0" text="Buscar" />
+					</children>
+				</AnchorPane>
+				<ScrollPane prefHeight="1032.0" prefWidth="1134.0">
+					<content>
+						<AnchorPane id="Content" minHeight="-1.0" minWidth="-1.0" prefHeight="545.0" prefWidth="430.0">
+							<children>
+								<Label alignment="CENTER" font="$x1" layoutX="14.0" layoutY="14.0" style="&#10;" text="View" textAlignment="CENTER" wrapText="false" />
+							</children>
+						</AnchorPane>
+					</content>
+				</ScrollPane>
+				<AnchorPane prefHeight="1032.0" prefWidth="205.0">
+					<children>
+						<Rectangle arcHeight="5.0" arcWidth="5.0" height="595.0" layoutY="438.0" stroke="BLACK" strokeType="INSIDE" width="252.0">
+							<fill>
+								<LinearGradient endX="1.0" endY="0.5071090047393365" startY="0.3222748815165877">
+									<stops>
+										<Stop>
+											<color>
+												<Color red="0.2638888955116272" green="0.6442129611968994" blue="1.0" />
+											</color>
+										</Stop>
+										<Stop offset="1.0">
+											<color>
+												<Color red="1.0" green="1.0" blue="1.0" />
+											</color>
+										</Stop>
+									</stops>
+								</LinearGradient>
+							</fill>
+						</Rectangle>
+						<Label alignment="CENTER" layoutX="25.0" layoutY="23.0" prefHeight="70.0" prefWidth="202.0" style="&#10;" text="Filtros" textAlignment="CENTER" textFill="#ff8300">
+							<font>
+								<Font name="Lucida Sans Unicode" size="30.0" />
+							</font>
+						</Label>
+						<CheckBox fx:id="Discapacitado" layoutX="25.0" layoutY="108.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="202.0" text="Discapacitado">
+							<font>
+								<Font name="Lucida Sans Unicode" size="20.0" />
+							</font>
+						</CheckBox>
+						<CheckBox fx:id="Sin_transbordo" layoutX="25.0" layoutY="180.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="202.0" text="Sin Transbordo">
+							<font>
+								<Font name="Lucida Sans Unicode" size="20.0" />
+							</font>
+						</CheckBox>
+						<Label alignment="CENTER" layoutX="25.0" layoutY="434.0" prefHeight="70.0" prefWidth="202.0" style="&#10;" text="Ordenar Por" textAlignment="CENTER" textFill="#ff8300">
+							<font>
+								<Font size="36.0" />
+							</font>
+						</Label>
+						<ComboBox fx:id="Orden" layoutX="25.0" layoutY="504.0" prefHeight="60.0" prefWidth="202.0" promptText="Tiempo(DESC)">
+							<items>
+								<FXCollections fx:factory="observableArrayList">
+									<String fx:value="Tiempo(DESC)" />
+									<String fx:value="Tiempo(ASC)" />
+									<String fx:value="Duracion" />
+									<String fx:value="Precio(DESC)" />
+									<String fx:value="Precio(ASC)" />
+								</FXCollections>
+							</items>
+						</ComboBox>
+					</children>
+				</AnchorPane>
+			</items>
+		</SplitPane>
+		<HBox id="HBox" alignment="CENTER_LEFT" spacing="5.0" VBox.vgrow="NEVER">
+			<children>
+				<Label maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Left status" HBox.hgrow="ALWAYS">
+					<font>
+						<Font size="11.0" fx:id="x3" />
+					</font>
+					<textFill>
+						<Color red="0.625" green="0.625" blue="0.625" fx:id="x4" />
+					</textFill>
+				</Label>
+				<Pane prefHeight="-1.0" prefWidth="-1.0" HBox.hgrow="ALWAYS" />
+				<Label font="$x3" maxWidth="-1.0" text="Right status" textFill="$x4" HBox.hgrow="NEVER" />
+			</children>
+			<padding>
+				<Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
+			</padding>
+		</HBox>
+	</children>
 </VBox>
