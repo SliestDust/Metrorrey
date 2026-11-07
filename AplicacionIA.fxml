@@ -1,27 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- Copyright (c) 2015, 2019, Gluon and/or its affiliates. All rights reserved. 
-	Use is subject to license terms. This file is available and licensed under 
-	the following license: Redistribution and use in source and binary forms, 
-	with or without modification, are permitted provided that the following conditions 
-	are met: - Redistributions of source code must retain the above copyright 
-	notice, this list of conditions and the following disclaimer. - Redistributions 
-	in binary form must reproduce the above copyright notice, this list of conditions 
-	and the following disclaimer in the documentation and/or other materials 
-	provided with the distribution. - Neither the name of Oracle Corporation 
-	nor the names of its contributors may be used to endorse or promote products 
-	derived from this software without specific prior written permission. THIS 
-	SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
-	ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-	WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
-	IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, 
-	INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, 
-	BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF 
-	USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY 
-	THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING 
-	NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, 
-	EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. -->
-
 <?import java.lang.String?>
 <?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
@@ -34,22 +12,20 @@
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.LinearGradient?>
-<?import javafx.scene.paint.Stop?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
 	<children>
-		<MenuBar prefWidth="996.0" VBox.vgrow="NEVER">
+
+		<!-- ===================== MENÚ ===================== -->
+		<MenuBar VBox.vgrow="NEVER">
 			<menus>
 				<Menu mnemonicParsing="false" text="File">
 					<items>
@@ -88,125 +64,207 @@
 				</Menu>
 			</menus>
 		</MenuBar>
-		<SplitPane dividerPositions="0.25, 0.867" focusTraversable="true" prefHeight="-1.0" prefWidth="-1.0" VBox.vgrow="ALWAYS">
+
+		<!-- CONTENIDO -->
+		<SplitPane dividerPositions="0.25, 0.75" focusTraversable="true" VBox.vgrow="ALWAYS">
 			<items>
-				<AnchorPane>
+
+				<!-- PANEL IZQUIERDO -->
+				<VBox minWidth="320.0" spacing="15.0" style="-fx-background-color: #006847;">
+					<padding>
+						<Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+					</padding>
 					<children>
-						<Label alignment="CENTER" layoutX="-1.0" layoutY="26.0" minWidth="60.0" prefHeight="46.0" prefWidth="477.0" style="&#10;" text="Búsqueda" textAlignment="CENTER" textFill="#ff8300" wrapText="false">
+						<Label text="Búsqueda" textFill="#ffffff"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
 							<font>
-								<Font name="Lucida Sans Unicode" size="30.0" fx:id="x1" />
+								<Font size="30.0" />
+							</font>
+							<VBox.margin>
+								<Insets bottom="15.0" />
+							</VBox.margin>
+						</Label>
+
+						<!-- parte_origen -->
+						<Label text="Origen" textFill="#ffffff"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+							<font>
+								<Font size="12.0" />
 							</font>
 						</Label>
-						<TextField fx:id="Origen" layoutX="54.0" layoutY="103.0" prefHeight="60.0" prefWidth="369.0" promptText="Insertar Origen..." />
-						<TextField fx:id="Destino" layoutX="54.0" layoutY="220.0" prefHeight="60.0" prefWidth="369.0" promptText="Insertar Destino..." />
-						<DatePicker layoutX="211.0" layoutY="314.0" prefHeight="35.0" prefWidth="125.0" />
-						<ComboBox fx:id="Hora" layoutX="54.0" layoutY="314.0" prefHeight="35.0" prefWidth="146.0" promptText="Selecciona Hora">
-							<items>
-								<FXCollections fx:factory="observableArrayList">
-									<String fx:value="00:00" />
-									<String fx:value="00:30" />
-									<String fx:value="01:00" />
-									<String fx:value="01:30" />
-									<String fx:value="02:00" />
-									<String fx:value="02:30" />
-									<String fx:value="03:00" />
-									<String fx:value="03:30" />
-									<String fx:value="04:00" />
-									<String fx:value="04:30" />
-									<String fx:value="05:00" />
-									<String fx:value="05:30" />
-									<String fx:value="06:00" />
-									<String fx:value="06:30" />
-									<String fx:value="07:00" />
-									<String fx:value="07:30" />
-									<String fx:value="08:00" />
-									<String fx:value="08:30" />
-									<String fx:value="09:00" />
-									<String fx:value="09:30" />
-									<String fx:value="10:00" />
-									<String fx:value="10:30" />
-									<String fx:value="11:00" />
-									<String fx:value="11:30" />
-									<String fx:value="12:00" />
-									<String fx:value="12:30" />
-									<String fx:value="13:00" />
-									<String fx:value="13:30" />
-									<String fx:value="14:00" />
-									<String fx:value="14:30" />
-									<String fx:value="15:00" />
-									<String fx:value="15:30" />
-									<String fx:value="16:00" />
-									<String fx:value="16:30" />
-									<String fx:value="17:00" />
-									<String fx:value="17:30" />
-									<String fx:value="18:00" />
-									<String fx:value="18:30" />
-									<String fx:value="19:00" />
-									<String fx:value="19:30" />
-									<String fx:value="20:00" />
-									<String fx:value="20:30" />
-									<String fx:value="21:00" />
-									<String fx:value="21:30" />
-									<String fx:value="22:00" />
-									<String fx:value="22:30" />
-									<String fx:value="23:00" />
-									<String fx:value="23:30" />
-								</FXCollections>
-							</items>
-						</ComboBox>
-						<Button fx:id="Buscar" layoutX="354.0" layoutY="314.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="69.0" text="Buscar" />
-					</children>
-				</AnchorPane>
-				<ScrollPane prefHeight="1032.0" prefWidth="1134.0">
-					<content>
-						<AnchorPane id="Content" minHeight="-1.0" minWidth="-1.0" prefHeight="545.0" prefWidth="430.0">
+						<TextField fx:id="Origen" prefHeight="45.0" promptText=". . ." />
+
+						<!-- parte_destino -->
+						<Label text="Destino" textFill="#ffffff"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+							<font>
+								<Font size="12.0" />
+							</font>
+							<VBox.margin>
+								<Insets top="10.0" />
+							</VBox.margin>
+						</Label>
+						<TextField fx:id="Destino" prefHeight="45.0" promptText=". . ." />
+
+						<HBox spacing="10.0">
 							<children>
-								<Label alignment="CENTER" font="$x1" layoutX="14.0" layoutY="14.0" style="&#10;" text="View" textAlignment="CENTER" wrapText="false" />
+								<VBox spacing="4.0" HBox.hgrow="ALWAYS">
+									<children>
+										<Label text="Fecha" textFill="#ffffff"
+											style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+											<font>
+												<Font size="12.0" />
+											</font>
+										</Label>
+										<DatePicker fx:id="Fecha" maxWidth="1.7976931348623157E308" prefHeight="35.0" />
+									</children>
+								</VBox>
+								<VBox spacing="4.0" HBox.hgrow="ALWAYS">
+									<children>
+										<Label text="Hora" textFill="#ffffff"
+											style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+											<font>
+												<Font size="12.0" />
+											</font>
+										</Label>
+										<ComboBox fx:id="Hora" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="(seleccionar)"
+											style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+											<items>
+												<FXCollections fx:factory="observableArrayList">
+													<String fx:value="00:00" />
+													<String fx:value="00:30" />
+													<String fx:value="01:00" />
+													<String fx:value="01:30" />
+													<String fx:value="02:00" />
+													<String fx:value="02:30" />
+													<String fx:value="03:00" />
+													<String fx:value="03:30" />
+													<String fx:value="04:00" />
+													<String fx:value="04:30" />
+													<String fx:value="05:00" />
+													<String fx:value="05:30" />
+													<String fx:value="06:00" />
+													<String fx:value="06:30" />
+													<String fx:value="07:00" />
+													<String fx:value="07:30" />
+													<String fx:value="08:00" />
+													<String fx:value="08:30" />
+													<String fx:value="09:00" />
+													<String fx:value="09:30" />
+													<String fx:value="10:00" />
+													<String fx:value="10:30" />
+													<String fx:value="11:00" />
+													<String fx:value="11:30" />
+													<String fx:value="12:00" />
+													<String fx:value="12:30" />
+													<String fx:value="13:00" />
+													<String fx:value="13:30" />
+													<String fx:value="14:00" />
+													<String fx:value="14:30" />
+													<String fx:value="15:00" />
+													<String fx:value="15:30" />
+													<String fx:value="16:00" />
+													<String fx:value="16:30" />
+													<String fx:value="17:00" />
+													<String fx:value="17:30" />
+													<String fx:value="18:00" />
+													<String fx:value="18:30" />
+													<String fx:value="19:00" />
+													<String fx:value="19:30" />
+													<String fx:value="20:00" />
+													<String fx:value="20:30" />
+													<String fx:value="21:00" />
+													<String fx:value="21:30" />
+													<String fx:value="22:00" />
+													<String fx:value="22:30" />
+													<String fx:value="23:00" />
+													<String fx:value="23:30" />
+												</FXCollections>
+											</items>
+										</ComboBox>
+									</children>
+								</VBox>
 							</children>
-						</AnchorPane>
+							<VBox.margin>
+								<Insets top="10.0" />
+							</VBox.margin>
+						</HBox>
+
+						<!-- botón_buscar -->
+						<Button fx:id="Buscar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="42.0" style="-fx-font-family: 'Trebuchet MS'; -fx-background-color: #ffffff; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Buscar">
+							<VBox.margin>
+								<Insets top="20.0" />
+							</VBox.margin>
+						</Button>
+
+						<!-- resultados -->
+						<ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background: #333333; -fx-background-color: #333333; -fx-background-radius: 6;" VBox.vgrow="ALWAYS">
+							<content>
+								<VBox spacing="10.0" style="-fx-background-color: #333333;">
+									<padding>
+										<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+									</padding>
+									<children>
+										<Label text="Resultados" textFill="#ffffff" style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
+											<font>
+												<Font size="24.0" />
+											</font>
+										</Label>
+										<Label text="Introduce origen y destino para buscar" textFill="#ffffff" wrapText="true" style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+											<font>
+												<Font size="16.0" />
+											</font>
+										</Label>
+									</children>
+								</VBox>
+							</content>
+							<VBox.margin>
+								<Insets top="25.0" />
+							</VBox.margin>
+						</ScrollPane>
+					</children>
+				</VBox>
+
+				<!-- PANEL CENTRAL -->
+				<ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background: #f4f4f4; -fx-background-color: #f4f4f4;">
+					<content>
+						<VBox style="-fx-background-color: #f4f4f4;" />
 					</content>
 				</ScrollPane>
-				<AnchorPane prefHeight="1032.0" prefWidth="205.0">
+
+				<!-- PANEL DERECHO -->
+				<VBox minWidth="240.0" spacing="15.0" style="-fx-background-color: #CE1126;">
+					<padding>
+						<Insets bottom="25.0" left="20.0" right="20.0" top="25.0" />
+					</padding>
 					<children>
-						<Rectangle arcHeight="5.0" arcWidth="5.0" height="595.0" layoutY="438.0" stroke="BLACK" strokeType="INSIDE" width="252.0">
-							<fill>
-								<LinearGradient endX="1.0" endY="0.5071090047393365" startY="0.3222748815165877">
-									<stops>
-										<Stop>
-											<color>
-												<Color red="0.2638888955116272" green="0.6442129611968994" blue="1.0" />
-											</color>
-										</Stop>
-										<Stop offset="1.0">
-											<color>
-												<Color red="1.0" green="1.0" blue="1.0" />
-											</color>
-										</Stop>
-									</stops>
-								</LinearGradient>
-							</fill>
-						</Rectangle>
-						<Label alignment="CENTER" layoutX="25.0" layoutY="23.0" prefHeight="70.0" prefWidth="202.0" style="&#10;" text="Filtros" textAlignment="CENTER" textFill="#ff8300">
+						<Label text="Filtros" textFill="#ffffff"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
 							<font>
-								<Font name="Lucida Sans Unicode" size="30.0" />
+								<Font size="30.0" />
 							</font>
 						</Label>
-						<CheckBox fx:id="Discapacitado" layoutX="25.0" layoutY="108.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="202.0" text="Discapacitado">
+						<CheckBox fx:id="Discapacitado" mnemonicParsing="false" text="movilidad reducida" textFill="#ffffff"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
 							<font>
-								<Font name="Lucida Sans Unicode" size="20.0" />
+								<Font size="14.0" />
 							</font>
 						</CheckBox>
-						<CheckBox fx:id="Sin_transbordo" layoutX="25.0" layoutY="180.0" mnemonicParsing="false" prefHeight="46.0" prefWidth="202.0" text="Sin Transbordo">
+						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" text="Sin transbordo" textFill="#ffffff"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
 							<font>
-								<Font name="Lucida Sans Unicode" size="20.0" />
+								<Font size="14.0" />
 							</font>
 						</CheckBox>
-						<Label alignment="CENTER" layoutX="25.0" layoutY="434.0" prefHeight="70.0" prefWidth="202.0" style="&#10;" text="Ordenar Por" textAlignment="CENTER" textFill="#ff8300">
+						<Separator />
+						<Label text="Ordenar por" textFill="#ffffff"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
 							<font>
-								<Font size="36.0" />
+								<Font size="22.0" />
 							</font>
 						</Label>
-						<ComboBox fx:id="Orden" layoutX="25.0" layoutY="504.0" prefHeight="60.0" prefWidth="202.0" promptText="Tiempo(DESC)">
+						<ComboBox fx:id="Orden" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="Tiempo(DESC)"
+							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
 							<items>
 								<FXCollections fx:factory="observableArrayList">
 									<String fx:value="Tiempo(DESC)" />
@@ -218,25 +276,30 @@
 							</items>
 						</ComboBox>
 					</children>
-				</AnchorPane>
+				</VBox>
+
 			</items>
 		</SplitPane>
-		<HBox id="HBox" alignment="CENTER_LEFT" spacing="5.0" VBox.vgrow="NEVER">
+
+		<!-- BARRA DE ESTADO -->
+		<HBox alignment="CENTER_LEFT" spacing="5.0" VBox.vgrow="NEVER">
 			<children>
-				<Label maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Left status" HBox.hgrow="ALWAYS">
+				<Label maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Left status" textFill="#9f9f9f" HBox.hgrow="ALWAYS">
 					<font>
-						<Font size="11.0" fx:id="x3" />
+						<Font size="11.0" />
 					</font>
-					<textFill>
-						<Color red="0.625" green="0.625" blue="0.625" fx:id="x4" />
-					</textFill>
 				</Label>
-				<Pane prefHeight="-1.0" prefWidth="-1.0" HBox.hgrow="ALWAYS" />
-				<Label font="$x3" maxWidth="-1.0" text="Right status" textFill="$x4" HBox.hgrow="NEVER" />
+				<Pane HBox.hgrow="ALWAYS" />
+				<Label maxWidth="-1.0" text="Right status" textFill="#9f9f9f" HBox.hgrow="NEVER">
+					<font>
+						<Font size="11.0" />
+					</font>
+				</Label>
 			</children>
 			<padding>
 				<Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
 			</padding>
 		</HBox>
+
 	</children>
 </VBox>
