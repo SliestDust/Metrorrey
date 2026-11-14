@@ -70,36 +70,24 @@
 			<items>
 
 				<!-- PANEL IZQUIERDO -->
-				<VBox minWidth="320.0" spacing="15.0" style="-fx-background-color: #333333;">
+				<VBox minWidth="320.0" spacing="15.0" styleClass="panelIzq">
 					<padding>
 						<Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
 					</padding>
 					<children>
-						<Label text="Búsqueda" textFill="#ff8300"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
-							<font>
-								<Font size="30.0" />
-							</font>
+						<Label text="Búsqueda" styleClass="busqueda">
 							<VBox.margin>
 								<Insets bottom="15.0" />
 							</VBox.margin>
 						</Label>
 
 						<!-- parte_origen -->
-						<Label text="Origen" textFill="#ff8300"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
-							<font>
-								<Font size="12.0" />
-							</font>
+						<Label text="Origen" styleClass="origen">
 						</Label>
 						<TextField fx:id="Origen" prefHeight="45.0" promptText=". . ." />
 
 						<!-- parte_destino -->
-						<Label text="Destino" textFill="#ff8300"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
-							<font>
-								<Font size="12.0" />
-							</font>
+						<Label text="Destino" styleClass="destino">
 							<VBox.margin>
 								<Insets top="10.0" />
 							</VBox.margin>
@@ -110,25 +98,16 @@
 							<children>
 								<VBox spacing="4.0" HBox.hgrow="ALWAYS">
 									<children>
-										<Label text="Fecha" textFill="#ff8300"
-											style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
-											<font>
-												<Font size="12.0" />
-											</font>
+										<Label text="Fecha" styleClass="fecha">
 										</Label>
 										<DatePicker fx:id="Fecha" maxWidth="1.7976931348623157E308" prefHeight="35.0" />
 									</children>
 								</VBox>
 								<VBox spacing="4.0" HBox.hgrow="ALWAYS">
 									<children>
-										<Label text="Hora" textFill="#ff8300"
-											style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
-											<font>
-												<Font size="12.0" />
-											</font>
+										<Label text="Hora" styleClass="hora">
 										</Label>
-										<ComboBox fx:id="Hora" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="(seleccionar)"
-											style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+										<ComboBox fx:id="Hora" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="(seleccionar)" styleClass="horaComboBox">
 											<items>
 												<FXCollections fx:factory="observableArrayList">
 													<String fx:value="00:00" />
@@ -191,29 +170,23 @@
 						</HBox>
 
 						<!-- botón_buscar -->
-						<Button fx:id="Buscar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="42.0" style="-fx-font-family: 'Trebuchet MS'; -fx-background-color: #ff8300; -fx-text-fill: black; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Buscar">
+						<Button fx:id="Buscar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="42.0" styleClass="buscar" text="Buscar">
 							<VBox.margin>
 								<Insets top="20.0" />
 							</VBox.margin>
 						</Button>
 
 						<!-- resultados -->
-						<ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background: #333333; -fx-background-color: #333333; -fx-background-radius: 6;" VBox.vgrow="ALWAYS">
+						<ScrollPane fitToHeight="true" fitToWidth="true" styleClass="resultados" VBox.vgrow="ALWAYS">
 							<content>
-								<VBox spacing="10.0" style="-fx-background-color: #333333;">
+								<VBox spacing="10.0" styleClass="resultadosVBox">
 									<padding>
 										<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
 									</padding>
 									<children>
-										<Label text="Resultados" textFill="#ff8300" style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
-											<font>
-												<Font size="24.0" />
-											</font>
+										<Label text="Resultados" styleClass="resultadoLabel">
 										</Label>
-										<Label text="Introduce origen y destino para buscar" textFill="#ff8300" wrapText="true" style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
-											<font>
-												<Font size="16.0" />
-											</font>
+										<Label text="Introduce origen y destino para buscar" wrapText="true" styleClass="resultadoTextoIntroOrigyDest">
 										</Label>
 									</children>
 								</VBox>
@@ -226,45 +199,28 @@
 				</VBox>
 
 				<!-- PANEL CENTRAL -->
-				<ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background: #f4f4f4; -fx-background-color: #f4f4f4;">
+				<ScrollPane fitToHeight="true" fitToWidth="true" styleClass="panelCentral">
 					<content>
-						<VBox style="-fx-background-color: #f4f4f4;" />
+						<VBox styleClass="panelCentralVBox" />
 					</content>
 				</ScrollPane>
 
 				<!-- PANEL DERECHO -->
-				<VBox minWidth="240.0" spacing="15.0" style="-fx-background-color: #333333;">
+				<VBox minWidth="240.0" spacing="15.0" styleClass= "panelDer">
 					<padding>
 						<Insets bottom="25.0" left="20.0" right="20.0" top="25.0" />
 					</padding>
 					<children>
-						<Label text="Filtros" textFill="#ff8300"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
-							<font>
-								<Font size="30.0" />
-							</font>
+						<Label text="Filtros" styleClass="filtros">
 						</Label>
-						<CheckBox fx:id="Discapacitado" mnemonicParsing="false" text="movilidad reducida" textFill="#ff8300"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
-							<font>
-								<Font size="14.0" />
-							</font>
+						<CheckBox fx:id="Discapacitado" mnemonicParsing="false" text="Movilidad reducida" styleClass="movilidadRed">
 						</CheckBox>
-						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" text="Sin transbordo" textFill="#ff8300"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
-							<font>
-								<Font size="14.0" />
-							</font>
+						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" text="Sin transbordo" styleClass="sin-transbordo">
 						</CheckBox>
 						<Separator />
-						<Label text="Ordenar por" textFill="#ff8300"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 30px; -fx-font-weight: bold;">
-							<font>
-								<Font size="22.0" />
-							</font>
+						<Label text="Ordenar por" styleClass="ordenar">
 						</Label>
-						<ComboBox fx:id="Orden" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="Tiempo(DESC)"
-							style="-fx-font-family: 'Trebuchet MS'; -fx-font-size: 15px; -fx-font-weight: bold;">
+						<ComboBox fx:id="Orden" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="Tiempo(DESC)" styleClass="orden">
 							<items>
 								<FXCollections fx:factory="observableArrayList">
 									<String fx:value="Tiempo(DESC)" />
