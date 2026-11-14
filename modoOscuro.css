@@ -1,0 +1,109 @@
+/* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+
+  .root { 
+}
+.panelIzq{
+	-fx-background-color: #333333;
+}
+.busqueda{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.origen{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.destino{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.fecha{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.hora{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.horaComboBox{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+}
+.buscar{
+	-fx-font-family: 'Trebuchet MS'; 
+	-fx-background-color: "#ff8300";
+	-fx-text-fill: black;
+	-fx-font-weight: bold;
+	-fx-background-radius: 6;
+	-fx-cursor: hand;
+}
+.resultados{
+	-fx-background: #333333;
+	-fx-background-color: #333333;
+	-fx-background-radius: 6;
+}
+.resultadosVBox{
+	-fx-background-color: #333333;
+}
+.resultadoLabel{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.resultadoTextoIntroOrigyDest{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.panelCentral{ /*sustituir por mapa*/
+	-fx-background: #f4f4f4;
+	-fx-background-color: #f4f4f4;
+}
+.panelCentralVBox{
+	-fx-background-color: #f4f4f4;
+}
+.panelDer{
+	-fx-background-color:  #333333;
+}
+.filtros{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.movilidadRed{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.sin-transbordo{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.ordenar{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#ff8300";
+}
+.orden{
+	-fx-font-family: 'Trebuchet MS';
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+}
