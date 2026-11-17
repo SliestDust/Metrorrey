@@ -4,42 +4,49 @@ import java.security.KeyStore.Entry;
 import java.util.HashMap;
 import java.util.PriorityQueue;
 
+import org.jgrapht.Graphs;
+
 
 public class Backend {
+    //mapa para guardar de String nombre de la estación y de Integer su valor heurístico hasta la estación destino
+    HashMap<String,Integer>mapaHeuristico= new HashMap<>();
 
-    // nos vamos guardando las  en orden que en la función f(x)=g(x)+h(x) sea menor
-    static PriorityQueue<Estacion> pq= new PriorityQueue<>();
-    static double suma_funcion;
-
+    // oirgen es nuestra estación final y destino desde la que empezamos
+    private double valoresHeuristicos(Estacion origen,Estacion destino, GrafoAEstrella grafo){
+        int heuristica=0;
+        // en este mapa almacenamos los nodos recorridos
+        HashMap<String,Integer> mapaDeNodos=new HashMap<>();
+        if(mapaHeuristico.isEmpty()){
+            mapaHeuristico.put(origen.getNombre(),heuristica);
+            for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
+                mapaDeNodos.put(origen.getNombre(),0);
+                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), destino, grafo);
+            }
+        }
+        else if(!mapaHeuristico.containsKey(origen.getNombre())){
+            heuristica=mapaHeuristico.get(origen.getNombre())+heuristica;
+            mapaHeuristico.put(origen.getNombre(), heuristica);
+            for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
+                mapaDeNodos.put(origen.getNombre(),0);
+                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), destino, grafo);
+            }
+        }
+        else if(mapaHeuristico.containsKey(origen.getNombre()) && !mapaDeNodos.containsKey(origen.getNombre())){
+            heuristica=mapaHeuristico.get(origen.getNombre())+heuristica;
+            if(heuristica<mapaHeuristico.get(origen.getNombre())){
+                mapaHeuristico.replace(origen.getNombre(), heuristica);
+            }
+            for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
+                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), destino, grafo);
+            }
+        }
+        return 0;
+    }
     private static  double calcular(GrafoAEstrella grafo,Estacion actual, Estacion destino){
 
-        if (actual.equals(destino)){
-            return 0; 
-        }
-        pq.add (actual);
+        HashMap<String,Integer>mapa= new HashMap<>();
 
-        double suma=0;
-
-        HashMap<String,AristaAEstrella> mapa= new HashMap<>();
-
-        Estacion iterada=pq.peek();
-
-        for(AristaAEstrella e: grafo.edgesOf(iterada) ){
-            if(mapa.containsKey(grafo.getEdgeTarget(e).getNombre())){
-                continue;
-            }
-
-            else{
-                mapa.put(grafo.getEdgeTarget(e).getNombre(),e);
-                suma=e.getHeuristica() + e.getParamReal();
-                if(suma<=suma_funcion){
-                    return suma_funcion+=suma + calcular(grafo,grafo.getEdgeTarget(e),destino);
-                }
-
-            }
-        }
-        return suma_funcion;
-
+        return 0;
 
     }
 
