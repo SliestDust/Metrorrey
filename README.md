@@ -9,7 +9,8 @@ Base de datos: [excel](https://upm365-my.sharepoint.com/:x:/g/personal/javier_sa
 
 # To Do
 - [ ] Buscar API Metro
-- [ ] OpenStreetMap para interfaz de mapa?
+- [ ] Mapa
+- [ ] Hacer un Mouse Hover en el mapa interactuable para resaltar indicando seleccion en click?
 - [ ] Google Maps para horarios y tiempos?
       un api personal de un random del sistema de transporte en mexico? https://apimetro.dev en caso
 
