@@ -201,8 +201,8 @@
 					</children>
 				</VBox>
 
-<!--							MAPA?							-->
-				<ScrollPane styleClass="panelCentral">
+<!--							MAPA							-->
+				<ScrollPane fitToHeight="true" fitToWidth="true" styleClass="panelCentral">
                <content>
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
@@ -212,6 +212,7 @@
                                 <transforms>
                                  <Translate x="-3.4474219e-5" y="0" />
                               </transforms>
+                              <!-- EN CAMINOS QUITAR STROKE, poner styleClass="nombre" y editar en css-->
                                 <SVGPath id="lerdo-expo" content="m 1210.1321,761.01374 94.5838,-0.0564" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
                                 <SVGPath id="eloy-lerdo" content="m 1119.4619,761.06784 90.6702,-0.0541" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
                                 <SVGPath id="y-eloy3" content="m 1073.8963,761.09504 45.5656,-0.0272" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
@@ -262,6 +263,7 @@
                                 <SVGPath id="path2" content="m 929.24,439.56 -74.07,73.35" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
                                 <SVGPath id="path1" content="m 999.17,370.31 -69.93,69.25" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
                                 <SVGPath id="linea3" content="m 1065.73,304.4 -66.56,65.91" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <!-- EN ESTACIONES QUITAR FILL O STROKE, poner styleClass="nombre" y editar en css-->
                                 <Circle id="Estacion_Talleres" centerX="33.080837" centerY="95.018913" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_SanBernabe" centerX="136.93996" centerY="198.46519" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_UnidadModelo" centerX="207.57271" centerY="268.61624" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
@@ -289,6 +291,7 @@
                                 <Circle id="Estacion_EloyCavazos" centerX="1119.729" centerY="761.19238" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_LerdoDeTejada" centerX="1210.7773" centerY="761.11847" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_Exposicion" centerX="1300.1437" centerY="761.14374" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <!-- EN TEXTOS QUITAR FILL, poner styleClass="nombre" y editar en css-->
                                 <Text id="text13906" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Talleres" x="42.154217" y="84.488564">
                                     <font>
                                     <Font size="18.4642" />
