@@ -11,4 +11,15 @@ public class Estacion {
         this.discapacitados = discapacitados;
         this.trenmult = trenmult;
     }
+
+    protected String getNombre(){
+
+        return this.nombre;
+    }
+    protected boolean getDiscapacitados(){
+        return this.discapacitados;
+    }
+    protected  double getTrenmult(){
+        return this.getTrenmult();
+    }
 }
