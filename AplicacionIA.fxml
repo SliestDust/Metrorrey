@@ -3,6 +3,7 @@
 <?import java.lang.String?>
 <?import javafx.collections.FXCollections?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
@@ -17,95 +18,97 @@
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Ellipse?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.transform.Affine?>
+<?import javafx.scene.transform.Scale?>
+<?import javafx.scene.transform.Translate?>
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
 	<children>
 
-		<!-- ===================== MENÚ ===================== -->
+<!--							MENÚ							-->
 		<MenuBar VBox.vgrow="NEVER">
 			<menus>
-				<Menu mnemonicParsing="false" text="File">
+				<Menu mnemonicParsing="false" text="Ajustes">
 					<items>
-						<MenuItem mnemonicParsing="false" text="New" />
-						<MenuItem mnemonicParsing="false" text="Open…" />
-						<Menu mnemonicParsing="false" text="Open Recent" />
+						<Menu mnemonicParsing="false" text="Divisa">
+						<items>
+							<MenuItem fx:id="PesoMexicano" mnemonicParsing="false" text="Peso Mexicano" />
+							<MenuItem fx:id="Euro" mnemonicParsing="false" text="Euro" />
+							<MenuItem fx:id="Dolar" mnemonicParsing="false" text="Dolar" />
+						</items>
+						</Menu>
 						<SeparatorMenuItem mnemonicParsing="false" />
-						<MenuItem mnemonicParsing="false" text="Close" />
-						<MenuItem mnemonicParsing="false" text="Save" />
-						<MenuItem mnemonicParsing="false" text="Save As…" />
-						<MenuItem mnemonicParsing="false" text="Revert" />
-						<SeparatorMenuItem mnemonicParsing="false" />
-						<MenuItem mnemonicParsing="false" text="Preferences…" />
-						<SeparatorMenuItem mnemonicParsing="false" />
-						<MenuItem mnemonicParsing="false" text="Quit" />
+						<Menu mnemonicParsing="false" text="Distancia">
+						<items>
+							<MenuItem fx:id="Kilometros" mnemonicParsing="false" text="Kilometros" />
+							<MenuItem fx:id="Millas" mnemonicParsing="false" text="Millas" />
+						</items>
+						</Menu>
 					</items>
 				</Menu>
-				<Menu mnemonicParsing="false" text="Edit">
+				<Menu mnemonicParsing="false" text="Estilo de la aplicación">
 					<items>
-						<MenuItem mnemonicParsing="false" text="Undo" />
-						<MenuItem mnemonicParsing="false" text="Redo" />
-						<SeparatorMenuItem mnemonicParsing="false" />
-						<MenuItem mnemonicParsing="false" text="Cut" />
-						<MenuItem mnemonicParsing="false" text="Copy" />
-						<MenuItem mnemonicParsing="false" text="Paste" />
-						<MenuItem mnemonicParsing="false" text="Delete" />
-						<SeparatorMenuItem mnemonicParsing="false" />
-						<MenuItem mnemonicParsing="false" text="Select All" />
-						<MenuItem mnemonicParsing="false" text="Unselect All" />
-					</items>
-				</Menu>
-				<Menu mnemonicParsing="false" text="Help">
-					<items>
-						<MenuItem mnemonicParsing="false" text="About MyHelloApp" />
+<!--  COLORES NEGROS  -->
+						<MenuItem fx:id="NegroyNaranja" mnemonicParsing="false" text="Negro y Naranja" />
+						<MenuItem mnemonicParsing="false" text="color3" />
+						<MenuItem mnemonicParsing="false" text="color4" />
+ <!--COLORES BLANCOS--> <SeparatorMenuItem mnemonicParsing="false" />
+						<MenuItem fx:id="BanderMexico" mnemonicParsing="false" text="Bandera de Mexico" />
+						<MenuItem mnemonicParsing="false" text="color5" />
+						<MenuItem mnemonicParsing="false" text="color6" />
 					</items>
 				</Menu>
 			</menus>
 		</MenuBar>
 
-		<!-- CONTENIDO -->
-		<SplitPane dividerPositions="0.25, 0.75" focusTraversable="true" VBox.vgrow="ALWAYS">
+<!--							CONTENIDO							-->
+		<SplitPane dividerPositions="0.22, 0.87" focusTraversable="true" VBox.vgrow="ALWAYS">
 			<items>
 
-				<!-- PANEL IZQUIERDO -->
+<!--							PANEL IZQ							-->
 				<VBox minWidth="320.0" spacing="15.0" styleClass="panelIzq">
 					<padding>
 						<Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
 					</padding>
 					<children>
-						<Label text="Búsqueda" styleClass="busqueda">
+						<Label styleClass="busqueda" text="Búsqueda">
 							<VBox.margin>
 								<Insets bottom="15.0" />
 							</VBox.margin>
 						</Label>
 
-						<!-- parte_origen -->
-						<Label text="Origen" styleClass="origen">
+<!--							BUSQUEDA							-->
+						<Label styleClass="origen" text="Origen">
 						</Label>
-						<TextField fx:id="Origen" prefHeight="45.0" promptText=". . ." />
+						<TextField fx:id="Origen" prefHeight="45.0" promptText="Insertar Origen..." />
 
-						<!-- parte_destino -->
-						<Label text="Destino" styleClass="destino">
+						<Label styleClass="destino" text="Destino">
 							<VBox.margin>
 								<Insets top="10.0" />
 							</VBox.margin>
 						</Label>
-						<TextField fx:id="Destino" prefHeight="45.0" promptText=". . ." />
-
+						<TextField fx:id="Destino" prefHeight="45.0" promptText="Insertar Destino..." />
+<!--							FECHAyHORA							-->
 						<HBox spacing="10.0">
 							<children>
 								<VBox spacing="4.0" HBox.hgrow="ALWAYS">
 									<children>
-										<Label text="Fecha" styleClass="fecha">
+										<Label styleClass="fecha" text="Fecha">
 										</Label>
 										<DatePicker fx:id="Fecha" maxWidth="1.7976931348623157E308" prefHeight="35.0" />
 									</children>
 								</VBox>
 								<VBox spacing="4.0" HBox.hgrow="ALWAYS">
 									<children>
-										<Label text="Hora" styleClass="hora">
+										<Label styleClass="hora" text="Hora">
 										</Label>
 										<ComboBox fx:id="Hora" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="(seleccionar)" styleClass="horaComboBox">
 											<items>
@@ -169,14 +172,14 @@
 							</VBox.margin>
 						</HBox>
 
-						<!-- botón_buscar -->
+<!--							BUSCAR							-->
 						<Button fx:id="Buscar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="42.0" styleClass="buscar" text="Buscar">
 							<VBox.margin>
 								<Insets top="20.0" />
 							</VBox.margin>
 						</Button>
 
-						<!-- resultados -->
+<!--							RESULTADOS							-->
 						<ScrollPane fitToHeight="true" fitToWidth="true" styleClass="resultados" VBox.vgrow="ALWAYS">
 							<content>
 								<VBox spacing="10.0" styleClass="resultadosVBox">
@@ -184,9 +187,9 @@
 										<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
 									</padding>
 									<children>
-										<Label text="Resultados" styleClass="resultadoLabel">
+										<Label styleClass="resultadoLabel" text="Resultados">
 										</Label>
-										<Label text="Introduce origen y destino para buscar" wrapText="true" styleClass="resultadoTextoIntroOrigyDest">
+										<Label styleClass="resultadoTextoIntroOrigyDest" text="Introduce origen y destino para buscar" wrapText="true">
 										</Label>
 									</children>
 								</VBox>
@@ -198,27 +201,401 @@
 					</children>
 				</VBox>
 
-				<!-- PANEL CENTRAL -->
-				<ScrollPane fitToHeight="true" fitToWidth="true" styleClass="panelCentral">
-					<content>
-						<VBox styleClass="panelCentralVBox" />
-					</content>
+<!--							MAPA?							-->
+				<ScrollPane styleClass="panelCentral">
+               <content>
+                  <StackPane prefHeight="150.0" prefWidth="200.0">
+                     <children>
+                        <Group fx:id="Mapa">
+                            <SVGPath id="path166215" content="m 150.70614,894.99495 77.16172,0.005" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                            <Group id="layer2">
+                                <transforms>
+                                 <Translate x="-3.4474219e-5" y="0" />
+                              </transforms>
+                                <SVGPath id="lerdo-expo" content="m 1210.1321,761.01374 94.5838,-0.0564" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="eloy-lerdo" content="m 1119.4619,761.06784 90.6702,-0.0541" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="y-eloy3" content="m 1073.8963,761.09504 45.5656,-0.0272" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="y-eloy2" content="m 1052.0986,739.29738 21.7977,21.79766" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="y-eloy1" content="m 1026.6494,739.26928 25.4492,0.0281" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="parque-y" content="m 931.69594,739.16459 94.95346,0.10469" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="felix-parque" content="m 830.31547,739.05281 101.38047,0.11178" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="golfo-felix" content="m 728.935,738.94104 101.38047,0.11177" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="cuahtemoc-golfo" content="M 618.27565,738.81903 728.935,738.94104" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="central-cuahtemoc" content="m 507.61472,738.69702 110.66093,0.12201" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="edison-central" content="m 414.80155,738.59469 92.81317,0.10233" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="hospital-edison3" content="m 346.01,738.51889 68.79155,0.0758" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="hospital-edison2" content="M 331.99721,725.67385 346.01,738.51889" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="hospital-edison1" content="m 332.00221,713.2287 -0.005,12.44515" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="simon-hospital" content="m 332.03721,633.9808 -0.035,79.2479" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="mitras-simon" content="m 332.07091,557.58899 -0.0337,76.39181" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="alfonso-mitras" content="m 332.10211,486.90871 -0.0312,70.68028" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="peniteniana-alfonso" content="m 332.13551,411.23053 -0.0334,75.67818" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="aztlan-peniteniana2" content="m 332.14351,392.95033 -0.008,18.2802" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="aztlan-peniteniana1" content="m 276.51197,337.47583 55.63154,55.4745" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="unidad-aztlan" content="m 206.44788,267.60952 70.06409,69.86631" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="bernabe-unidad" content="m 137.45469,198.8111 68.99319,68.79842" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="talleres-bernabe" content="M 32.667936,94.320144 137.45469,198.8111" fill="transparent" stroke="#ffce31" strokeWidth="5.45204" />
+                                <SVGPath id="path25" content="m 657.54407,1039.1989 78.72452,0.2528" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path24" content="m 629.13257,1039.1079 28.4115,0.091" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path23" content="m 617.98547,1028.4425 11.1471,10.6654" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path22" content="m 617.96947,981.6703 0.016,46.7722" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path21" content="m 617.93527,881.71888 0.0342,99.95142" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path20" content="m 617.88637,738.93092 0.0489,142.78796" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path19" content="m 617.84707,623.98549 0.0393,114.94543" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path18" content="m 617.81677,535.45738 0.0303,88.52811" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path17" content="m 617.80877,511.8698 0.008,23.58758" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path16" content="M 651.66324,479.27925 617.80877,511.8698" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path15" content="m 651.66124,454.78122 0.002,24.49803" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path14" content="m 651.65624,384.81506 0.005,69.96616" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path13" content="m 651.64824,261.30294 0.008,123.51212" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path12" content="m 651.64324,176.34381 0.005,84.95913" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path11" content="m 651.63824,97.810155 0.005,78.533655" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path5106" content="m 651.63324,13.643521 0.005,84.166634" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                                <SVGPath id="path10" content="m 801.79,1038.65 -65.51,0.83" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path9" content="m 828.76,1011.26 -26.97,27.39" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path8" content="m 828.82,990.25 -0.06,21.01" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path7" content="m 829.16,871.74 -0.34,118.51" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path6" content="m 829.55,736.81 -0.39,134.93" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path5" content="m 829.89,619.72 -0.34,117.09" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path4" content="m 830.13,537.71 -0.24,82.01" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path3" content="m 855.17,512.91 -25.04,24.8" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path2" content="m 929.24,439.56 -74.07,73.35" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="path1" content="m 999.17,370.31 -69.93,69.25" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <SVGPath id="linea3" content="m 1065.73,304.4 -66.56,65.91" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                                <Circle id="Estacion_Talleres" centerX="33.080837" centerY="95.018913" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_SanBernabe" centerX="136.93996" centerY="198.46519" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_UnidadModelo" centerX="207.57271" centerY="268.61624" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Aztlan" centerX="274.62729" centerY="335.8085" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Peniteniana" centerX="331.8992" centerY="410.0943" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_AlfonsoReyes" centerX="332.09384" centerY="486.6051" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Mitras" centerX="331.85056" centerY="556.59595" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_SimonBolivar" centerX="332.0452" centerY="637.12085" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Hospital" centerX="332.28848" centerY="711.02856" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Edison" centerX="414.56491" centerY="738.66486" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Ellipse id="path7574-133-3" centerX="189.6306" centerY="895.18964" fill="#ffffff" radiusX="4.4500766" radiusY="4.450079" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Central" centerX="507.59421" centerY="738.7135" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.004" />
+                                <Circle id="Estacion_Cuauhtemoc" centerX="618.86938" centerY="738.85944" fill="#ffffff" radius="10" stroke="#000000" strokeWidth="2.00392" />
+                                <Circle id="Estacion_DelGolfo" centerX="728.34424" centerY="739.05414" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Sendero" centerX="651.61456" centerY="15.254967" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_SantiagoTapia" centerX="651.56445" centerY="97.040337" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_SanNicolas" centerX="651.42688" centerY="-175.27649" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392">
+                                    <transforms>
+                                    <Scale x="1" y="-1" />
+                                 </transforms>
+                                </Circle>
+                                <Circle id="Estacion_FelixUGomez" centerX="829.40167" centerY="739.10278" fill="#ffffff" radius="10" stroke="#000000" strokeWidth="2.00392" />
+                                <Circle id="Estacion_ParqueFundidora" centerX="931.09167" centerY="739.24872" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_YGriega" centerX="1026.5061" centerY="739.1684" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_EloyCavazos" centerX="1119.729" centerY="761.19238" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_LerdoDeTejada" centerX="1210.7773" centerY="761.11847" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Exposicion" centerX="1300.1437" centerY="761.14374" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Text id="text13906" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Talleres" x="42.154217" y="84.488564">
+                                    <font>
+                                    <Font size="18.4642" />
+                                 </font>
+                                </Text>
+                                <Text id="text23032" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="San Bernabé" x="14.178843" y="221.21367">
+                                    <font>
+                                    <Font size="18.4642" />
+                                 </font>
+                                </Text>
+                                <Text id="text30649" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Unidad Modelo" x="68.818794" y="286.54105">
+                                    <font>
+                                    <Font size="18.4642" />
+                                 </font>
+                                </Text>
+                                <Circle id="Estacion_Anahuac" centerX="651.34619" centerY="260.34488" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Universidad" centerX="651.73645" centerY="384.83508" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Ni__osHeroes" centerX="651.6145" centerY="457.04681" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Regina" centerX="617.8479" centerY="535.76825" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_GeneralAnaya" centerX="617.64148" centerY="622.67432" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Alameda" centerX="617.71027" centerY="881.19067" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Fundadores" centerX="618.05438" centerY="979.93201" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_PadreMier" centerX="655.89941" centerY="1039.2456" fill="#ffffff" radius="10" stroke="#00b500" strokeWidth="2.00392" />
+                                <Circle id="Estacion_GeneralIZaragoza" centerX="736.2514" centerY="1039.4692" fill="#ffffff" radius="10" stroke="#000000" strokeWidth="2.00392" />
+                                <Circle id="Estacion_SantaLucia" centerX="828.8172" centerY="989.01483" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                                <Circle id="Estacion_ColoniaObrera" centerX="829.22986" centerY="871.83264" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Metalurgicos" centerX="829.95251" centerY="620.02515" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                                <Circle id="Estacion_ColoniaModerna" centerX="854.62061" centerY="513.43958" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                                <Circle id="Estacion_RuizCortines" centerX="929.17542" centerY="440.02011" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                                <Circle id="Estacion_LosAngeles" centerX="999.54993" centerY="370.24545" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                                <Circle id="Estacion_HospitalMetropolitano" centerX="1065.5554" centerY="304.41425" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                            </Group>
+                            <Group id="layer3">
+                                <transforms>
+                                 <Translate x="-3.4474219e-5" y="0" />
+                              </transforms>
+                            </Group>
+                            <Text id="text33315" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Aztlán" x="208.91441" y="356.58887">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text38357" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Peniteniana" x="213.04298" y="417.82913">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text45313" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Alfonso Reyes" x="190.06071" y="491.73029">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text48201" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Mitras" x="261.00302" y="561.64044">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text51769" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Simón Bolívar" x="187.30833" y="642.42249">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text56781" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Hospital" x="245.23222" y="718.67236">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text61625" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Edison" x="384.4472" y="767.03107">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text65635" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Central" x="474.10529" y="724.44318">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text68601" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Cuauhtémoc" x="627.49542" y="724.62988">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text73649" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Del Golfo" x="683.6983" y="767.24249">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text78663" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Félix U.Gómez" x="837.55585" y="766.27924">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text84103" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Parque Fundidora" x="885.58478" y="701.46088">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text88049" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Y Griega" x="973.38519" y="767.10498">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text89704" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Eloy Cavazos" x="1055.2684" y="790.36243">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text92340" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Lerdo de Tejada" x="1166.0513" y="721.55316">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text102154" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Exposición" x="1252.1692" y="790.09375">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Group id="g108373">
+                                <transforms>
+                                 <Affine mxx="1.0904073" mxy="0" myx="0" myy="1.0904073" tx="-207.10637" ty="-45.807681" />
+                              </transforms>
+                                <Rectangle id="rect108166" fill="#ffce31" height="23.024639" stroke="#ffce31" strokeWidth="2" width="21.239782" x="1371.3047" y="704.92877" />
+                                <Text id="text104580" fill="#000000" stroke="transparent" strokeWidth="0.264583" text="1" x="1375.1031" y="725.25629">
+                                    <font>
+                                    <Font size="22.5778" />
+                                 </font>
+                                </Text>
+                            </Group>
+                            <Group id="g108373-2">
+                                <transforms>
+                                 <Affine mxx="1.0904073" mxy="0" myx="0" myy="1.0904073" tx="-1494.1902" ty="-666.14425" />
+                              </transforms>
+                                <Rectangle id="rect108166-7" fill="#ffce31" height="23.024639" stroke="#ffce31" strokeWidth="2" width="21.239782" x="1371.3047" y="704.92877" />
+                                <Text id="text104580-5" fill="#000000" stroke="transparent" strokeWidth="0.264583" text="1" x="1375.1031" y="725.25629">
+                                    <font>
+                                    <Font size="22.5778" />
+                                 </font>
+                                </Text>
+                            </Group>
+                            <Rectangle id="rect108166-0" fill="#00b500" height="25.106236" stroke="#00b500" strokeWidth="2.18081" width="23.160015" x="665.375" y="1.090405" />
+                            <Text id="text104580-4" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="2" x="669.10406" y="22.842819">
+                                <font>
+                                 <Font size="24.619" />
+                              </font>
+                            </Text>
+                            <Rectangle id="rect108166-0-5" fill="#00b500" height="25.106236" stroke="#00b500" strokeWidth="2.18081" width="23.160015" x="707.69275" y="1053.8035" />
+                            <Text id="text104580-4-1" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="2" x="711.42175" y="1075.5557">
+                                <font>
+                                 <Font size="24.619" />
+                              </font>
+                            </Text>
+                            <Rectangle id="rect108166-0-1" fill="#f47006" height="25.106236" stroke="#f47006" strokeWidth="2.18081" width="23.160015" x="741.7533" y="1053.1841" />
+                            <Text id="text104580-4-8" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="3" x="745.48236" y="1074.9365">
+                                <font>
+                                 <Font size="24.619" />
+                              </font>
+                            </Text>
+                            <Rectangle id="rect108166-0-1-7" fill="#f47006" height="25.106236" stroke="#f47006" strokeWidth="2.18081" width="23.160015" x="1074.4874" y="314.30182" />
+                            <Text id="text104580-4-8-4" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="3" x="1078.2164" y="336.05426">
+                                <font>
+                                 <Font size="24.619" />
+                              </font>
+                            </Text>
+                            <Text id="text118851" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Sendero" x="562.91547" y="19.779922">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text124720" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Santiago Tapia" x="501.51221" y="102.29963">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text127334" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="San Nicolás" x="529.34308" y="180.53769">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text129276" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Anáhuac" x="556.39557" y="265.00363">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text130876" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Universidad" x="531.09479" y="390.14554">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text133346" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Niños Héroes" x="516.88733" y="461.96109">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text134760" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Regina" x="541.79901" y="540.78302">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text136834" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="General Anaya" x="470.37268" y="627.58441">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text138908" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Alameda" x="525.25616" y="885.84772">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text142566" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Fundadores" x="494.31122" y="985.2995">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text144727" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Padre Mier" x="580.91809" y="1067.6248">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text147785" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="GeneralI. Zaragoza" x="685.42993" y="998.72858">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text150158" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Santa Lucía" x="841.51678" y="993.86285">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text152514" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Colonia Obrera" x="841.56" y="879.62964">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text156364" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Metalúrgicos" x="841.13397" y="627.49091">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text158438" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Colonia Moderna" x="860.67572" y="536.18103">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text161046" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Ruiz Cortines" x="937.3465" y="461.47708">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text163612" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Los Ángeles" x="877.91119" y="364.45544">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text165476" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Hospital Metropolitano" x="844.43622" y="297.11624">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Text id="text168454" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Línea 1" x="243.44353" y="900.24976">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <SVGPath id="path166215-7" content="m 150.70642,920.47358 77.16171,0.005" fill="transparent" stroke="#00b500" strokeWidth="5.45204" />
+                            <Text id="text168454-3" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Línea 2" x="243.4438" y="925.72839">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Ellipse id="path7574-133-3-2" centerX="189.63081" centerY="920.66821" fill="#ffffff" radiusX="4.4500766" radiusY="4.450079" stroke="#00b500" strokeWidth="2.00392" />
+                            <SVGPath id="path166215-6" content="m 150.70642,948.06494 77.16171,0.005" fill="transparent" stroke="#f47006" strokeWidth="5.45204" />
+                            <Text id="text168454-9" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Línea 3" x="243.4438" y="953.31976">
+                                <font>
+                                 <Font size="18.4642" />
+                              </font>
+                            </Text>
+                            <Ellipse id="path7574-133-3-20" centerX="189.63081" centerY="948.25958" fill="#ffffff" radiusX="4.4500766" radiusY="4.450079" stroke="#f47006" strokeWidth="2.00392" />
+                            <SVGPath id="path175339" content="m 734.2315,1056.0204 4.96287,4.9385 -5.01152,4.7438 z" fill="#000000" stroke="#000000" strokeWidth="0.288503" />
+                            <SVGPath id="path175339-1" content="m 738.76936,1066.7531 -4.96287,4.9386 5.01151,4.7438 z" fill="#000000" stroke="#000000" strokeWidth="0.288503" />
+                            <Rectangle id="rect175579" fill="transparent" height="89.872993" stroke="#000000" strokeWidth="2.18081" width="187.32039" x="131.97179" y="876.60083" />
+                            <Text id="text177714" fill="#000000" stroke="transparent" strokeWidth="0.288503" text="Monterrey" x="134.72417" y="863.38934">
+                                <font>
+                                 <Font size="27.6963" />
+                              </font>
+                            </Text>
+                            <SVGPath id="path178819" content="m 809.03933,1015.9647 -3.47889,3.6856 16.2963,16.9121 3.7263,-3.4409" fill="transparent" stroke="#000000" strokeWidth="1.09041" />
+                            <SVGPath id="path178819-5" content="m 618.49137,496.92572 -3.47889,3.68564 16.29625,16.91208 3.72634,-3.44088" fill="transparent" stroke="#000000" strokeWidth="1.09041" />
+                        </Group>
+                     </children>
+                  </StackPane>
+               </content>
 				</ScrollPane>
 
-				<!-- PANEL DERECHO -->
-				<VBox minWidth="240.0" spacing="15.0" styleClass= "panelDer">
+<!--							PANEL DER							-->
+				<VBox minWidth="240.0" prefHeight="1053.0" prefWidth="366.0" spacing="15.0" styleClass="panelDer">
 					<padding>
 						<Insets bottom="25.0" left="20.0" right="20.0" top="25.0" />
 					</padding>
 					<children>
-						<Label text="Filtros" styleClass="filtros">
+						<Label styleClass="filtros" text="Filtros">
 						</Label>
-						<CheckBox fx:id="Discapacitado" mnemonicParsing="false" text="Movilidad reducida" styleClass="movilidadRed">
+						<CheckBox fx:id="Discapacitado" mnemonicParsing="false" styleClass="movilidadRed" text="Movilidad reducida">
 						</CheckBox>
-						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" text="Sin transbordo" styleClass="sin-transbordo">
+						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" styleClass="sin-transbordo" text="Sin transbordo">
 						</CheckBox>
 						<Separator />
-						<Label text="Ordenar por" styleClass="ordenar">
+						<Label styleClass="ordenar" text="Ordenar por">
 						</Label>
 						<ComboBox fx:id="Orden" maxWidth="1.7976931348623157E308" prefHeight="40.0" promptText="Tiempo(DESC)" styleClass="orden">
 							<items>
@@ -237,7 +614,8 @@
 			</items>
 		</SplitPane>
 
-		<!-- BARRA DE ESTADO -->
+<!--							lo de abajo							-->
+<!--
 		<HBox alignment="CENTER_LEFT" spacing="5.0" VBox.vgrow="NEVER">
 			<children>
 				<Label maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Left status" textFill="#9f9f9f" HBox.hgrow="ALWAYS">
@@ -256,6 +634,7 @@
 				<Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
 			</padding>
 		</HBox>
-
+	-->
 	</children>
+
 </VBox>
