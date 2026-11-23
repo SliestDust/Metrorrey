@@ -3,13 +3,20 @@ package pkg.trenes;
 import java.security.KeyStore.Entry;
 import java.util.HashMap;
 import java.util.PriorityQueue;
-
+import java.io.*;
 import org.jgrapht.Graphs;
 
 
 public class Backend {
     //mapa para guardar de String nombre de la estación y de Integer su valor heurístico hasta la estación destino
+
     HashMap<String,Integer>mapaHeuristico= new HashMap<>();
+
+    // Constantes para la lectura del programa
+    final int MAX_ESTACIONES = 100;
+    //Array para guardar la tabla de estaciones, 
+    Estacion estaciones[] = new estaciones[MAX_ESTACIONES];
+    GrafoAEstrella grafo;
 
     // oirgen es nuestra estación final y destino desde la que empezamos
     private double valoresHeuristicos(Estacion origen,Estacion destino, GrafoAEstrella grafo){
@@ -49,7 +56,19 @@ public class Backend {
         return 0;
 
     }
-
+    private static int crearGrafo(){
+	grafo = new GrafoAEstrella();
+	String row;
+	int i = 0;
+	try (FileInputStream fis = new FileInputStream("./tablas/Estaciones.csv"); Scanner sc = new Scanner(fis);) {
+		sc.nextLine(); // se salta las cabeceras
+		
+		while(sc.HasNextLine()){
+			System.out.println(sc.nextString() + "_____" + sc.nextString());
+			i++;
+		}
+	}
+    }
 
     
 
