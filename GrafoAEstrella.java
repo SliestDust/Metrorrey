@@ -1,4 +1,5 @@
 package pkg.trenes;
+
 import org.jgrapht.graph.DefaultUndirectedWeightedGraph;
 
 public class GrafoAEstrella extends DefaultUndirectedWeightedGraph<Estacion, AristaAEstrella>{
@@ -8,6 +9,11 @@ public class GrafoAEstrella extends DefaultUndirectedWeightedGraph<Estacion, Ari
     }
 
     public void conectarVertices(Estacion origen, Estacion destino, double paramreal, double heuristica){
+        if(!this.containsVertex(origen))
+        this.addVertex(origen);
+        if(!this.containsVertex(destino))
+        this.addVertex(destino);
+
         AristaAEstrella arista = new AristaAEstrella(heuristica);
 
         this.addEdge(origen, destino, arista);
