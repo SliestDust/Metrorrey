@@ -41,15 +41,7 @@
 						<Menu mnemonicParsing="false" text="Divisa">
 						<items>
 							<MenuItem fx:id="PesoMexicano" mnemonicParsing="false" text="Peso Mexicano" />
-							<MenuItem fx:id="Euro" mnemonicParsing="false" text="Euro" />
 							<MenuItem fx:id="Dolar" mnemonicParsing="false" text="Dolar" />
-						</items>
-						</Menu>
-						<SeparatorMenuItem mnemonicParsing="false" />
-						<Menu mnemonicParsing="false" text="Distancia">
-						<items>
-							<MenuItem fx:id="Kilometros" mnemonicParsing="false" text="Kilometros" />
-							<MenuItem fx:id="Millas" mnemonicParsing="false" text="Millas" />
 						</items>
 						</Menu>
 					</items>
