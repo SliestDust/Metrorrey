@@ -3,39 +3,34 @@ package pkg.trenes;
 import java.security.KeyStore.Entry;
 import java.util.HashMap;
 import java.util.PriorityQueue;
-import java.io.*;
+
 import org.jgrapht.Graphs;
 
 
 public class Backend {
-    //mapa para guardar de String nombre de la estación y de Integer su valor heurístico hasta la estación destino
-
-    HashMap<String,Integer>mapaHeuristico= new HashMap<>();
-
-    // Constantes para la lectura del programa
-    final int MAX_ESTACIONES = 100;
-    //Array para guardar la tabla de estaciones, 
-    Estacion estaciones[] = new estaciones[MAX_ESTACIONES];
-    GrafoAEstrella grafo;
-
-    // oirgen es nuestra estación final y destino desde la que empezamos
-    private double valoresHeuristicos(Estacion origen,Estacion destino, GrafoAEstrella grafo){
-        int heuristica=0;
-        // en este mapa almacenamos los nodos recorridos
-        HashMap<String,Integer> mapaDeNodos=new HashMap<>();
+    //mapa para guardar de String nombre de la estación y de Integer su valor heurístico hasta la estación origen
+    static HashMap<String,Integer>mapaHeuristico= new HashMap<>();
+    // origen es la estación final es desde este desde donde calcularemos la heurística de cada estación respecta a esta
+    // la heuristica empleada antes de esta función es el tiempo mínimo de una estación a otra
+    private static double valoresHeuristicos(Estacion origen, GrafoAEstrella grafo,Estacion anterior, HashMap<String,Integer> mapaDeNodos){
+        int heuristica;
         if(mapaHeuristico.isEmpty()){
+            heuristica=0;
             mapaHeuristico.put(origen.getNombre(),heuristica);
             for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
                 mapaDeNodos.put(origen.getNombre(),0);
-                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), destino, grafo);
+                valoresHeuristicos( Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen, mapaDeNodos);
             }
         }
-        else if(!mapaHeuristico.containsKey(origen.getNombre())){
-            heuristica=mapaHeuristico.get(origen.getNombre())+heuristica;
+        else{
+            heuristica=mapaHeuristico.get(anterior.getNombre());
+        if(!mapaHeuristico.containsKey(origen.getNombre())){
+            int valor=(int)grafo.getHeuristica(origen, anterior);
+            heuristica=valor+heuristica;
             mapaHeuristico.put(origen.getNombre(), heuristica);
             for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
                 mapaDeNodos.put(origen.getNombre(),0);
-                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), destino, grafo);
+                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen,mapaDeNodos);
             }
         }
         else if(mapaHeuristico.containsKey(origen.getNombre()) && !mapaDeNodos.containsKey(origen.getNombre())){
@@ -44,31 +39,40 @@ public class Backend {
                 mapaHeuristico.replace(origen.getNombre(), heuristica);
             }
             for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
-                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), destino, grafo);
+                mapaDeNodos.put(origen.getNombre(),0);
+                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen, mapaDeNodos);
             }
         }
+    }
         return 0;
     }
-    private static  double calcular(GrafoAEstrella grafo,Estacion actual, Estacion destino){
+
+    static HashMap<String,Integer> nodos= new HashMap<>();
+    // el metodo de aquí se usa para imprimir la heurística final que genera el metodo de arriba
+    private static void imprimir(Estacion origen, GrafoAEstrella grafo){
+      String elemento=origen.getNombre();
+      if(nodos.containsKey(elemento)){
+        return;
+      }
+      else{
+        nodos.put(elemento, null);
+        System.out.println("Estacion " + elemento + " valor heuristico: "+ mapaHeuristico.get(elemento));
+        for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
+                imprimir(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo);
+            }
+      }
+      return;
+    }
+
+    private static  double calcularAEstrella(GrafoAEstrella grafo,Estacion actual, Estacion origen, Estacion fin){
 
         HashMap<String,Integer>mapa= new HashMap<>();
+        //PriorityQueue<Estacion>
 
         return 0;
 
     }
-    private static int crearGrafo(){
-	grafo = new GrafoAEstrella();
-	String row;
-	int i = 0;
-	try (FileInputStream fis = new FileInputStream("./tablas/Estaciones.csv"); Scanner sc = new Scanner(fis);) {
-		sc.nextLine(); // se salta las cabeceras
-		
-		while(sc.HasNextLine()){
-			System.out.println(sc.nextString() + "_____" + sc.nextString());
-			i++;
-		}
-	}
-    }
+
 
     
 
@@ -151,8 +155,10 @@ public class Backend {
         grafo.conectarVertices(yGriega, eloyCavazos, 120, 74);
         grafo.conectarVertices(eloyCavazos, lerdoDeTejada, 120, 54);
         grafo.conectarVertices(lerdoDeTejada, exposicion, 120, 31);
-        System.out.println(calcular(grafo,losAngeles,santiagoTapia));
-
+        HashMap<String,Integer> mapaDeNodos=new HashMap<>();
+        valoresHeuristicos(losAngeles, grafo, null,mapaDeNodos);
+        imprimir(hospitalMetropolitano, grafo);
+        //calcularAEstrella(grafo, lerdoDeTejada, exposicion, ninosHeroes);
     }
 
 }
