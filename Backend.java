@@ -12,11 +12,13 @@ import org.jgrapht.Graphs;
 public class Backend {
 	//mapa para guardar de String nombre de la estación y de Integer su valor heurístico hasta la estación origen
 	static HashMap<String,Integer>mapaHeuristico= new HashMap<>();
+	static HashMap<String,Integer> nodos= new HashMap<>();
 	// origen es la estación final es desde este desde donde calcularemos la heurística de cada estación respecta a esta
 	// la heuristica empleada antes de esta función es el tiempo mínimo de una estación a otra
 
 	// Constantes para la lectura del programa
 	final int MAX_ESTACIONES = 100;
+	int longitud = 0;
 	//Array para guardar la tabla de estaciones, 
 	Estacion estaciones[] = new Estacion[MAX_ESTACIONES];
 	GrafoAEstrella grafo;
@@ -50,11 +52,13 @@ public class Backend {
 				for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
 					mapaDeNodos.put(origen.getNombre(),0);
 					valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen, mapaDeNodos);
+
+				}
+			}
 		}
 		return 0;
 	}
 
-	static HashMap<String,Integer> nodos= new HashMap<>();
 	// el metodo de aquí se usa para imprimir la heurística final que genera el metodo de arriba
 	private static void imprimir(Estacion origen, GrafoAEstrella grafo){
 		String elemento=origen.getNombre();
@@ -83,27 +87,39 @@ public class Backend {
 	private void crearGrafo() throws Exception{
 		grafo = new GrafoAEstrella();
 		String row;
-		int i = 0;
 		try (FileInputStream fis = new FileInputStream("./tablas/Estaciones.csv"); Scanner sc = new Scanner(fis,"ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 			while(sc.hasNext()){
-				estaciones[i] = new Estacion(sc.next(),sc.next(),sc.next(),sc.next());
+				estaciones[longitud] = new Estacion(sc.next(),sc.next(),sc.next(),sc.next());
 				// System.out.println(estaciones[i].toString());
-				i++;
+				longitud++;
 			}
 		}
-		/*
 		try (FileInputStream fis = new FileInputStream("./tablas/Conexiones.csv"); Scanner sc = new Scanner(fis,"ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 			while(sc.hasNext()){
-				
+				Estacion aux1 = estaciones[buscarEstacion(sc.next())];
+				Estacion aux2 = estaciones[buscarEstacion(sc.next())];
+				//System.out.println(aux1);
+				//System.out.println(aux2);
+				sc.next(); // saltamos dos datos que no se usan
+				sc.next();
+				grafo.conectarVertices(aux1,aux2,Double.parseDouble(sc.next()),Double.parseDouble(sc.next()));
 				// System.out.println(estaciones[i].toString());
-				i++;
 			}
-		}*/
+		}
 
+	}
+	private int buscarEstacion(String estacion) {
+		for(int i = 0; i < longitud; i++){
+			if(estaciones[i].getNombre().equalsIgnoreCase(estacion)){
+				return i;
+			}
+		}
+		System.out.println("Error en el excel, estacion no encontrada: "+estacion);
+		return 0;
 	}
 
 
