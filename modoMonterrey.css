@@ -1,47 +1,59 @@
 /* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
 
+.root{
+	-fx-font-family: 'Lucida Fax';
+}
+.MenuArriba{
+	-fx-background-color: #006847;
+	-fx-border-color:"#ffffff";
+	-fx-border-width: 0 0 5 0;
+}
+.MenuArriba .label{
+		-fx-text-fill:"#ffffff";
 
-
+}
 .panelIzq{
-	-fx-background-color: #006847
+	-fx-background-color: #006847;
+	-fx-border-color:#ff8300;
+	-fx-border-width: 0 5 0 0;
 }
 .busqueda{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .origen{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .destino{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .fecha{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .hora{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .horaComboBox{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 }
 .buscar{
-	-fx-font-family: 'Trebuchet MS'; 
+	 
 	-fx-background-color: #ffffff;
 	-fx-text-fill: black;
 	-fx-font-weight: bold;
@@ -54,19 +66,23 @@
 	-fx-background-radius: 6;
 }
 .resultadosVBox{
-	-fx-background-color: #333333;
+	-fx-background-image: url("https://www.mexicodesconocido.com.mx/wp-content/uploads/2018/01/escudo_nacional_mexicano.jpg");
+	-fx-background-size: contain;
+	-fx-background-repeat: no-repeat;
+	-fx-background-position: center;
+	-fx-background-color:"#ffffff"
 }
 .resultadoLabel{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#ffffff";
+	-fx-text-fill:#333333;
 }
 .resultadoTextoIntroOrigyDest{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#ffffff";
+	-fx-text-fill:#333333;
 }
 .panelCentral{ /*sustituir por mapa*/
 	-fx-background: #f4f4f4;
@@ -79,31 +95,52 @@
 	-fx-background-color: #CE1126;
 }
 .filtros{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .movilidadRed{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .sin-transbordo{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .ordenar{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ffffff";
 }
 .orden{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
+}
+.linea1 SVGPath{
+	-fx-stroke:"#ffce31";
+	
+}
+.linea2 SVGPath{
+	-fx-stroke:"#00b500";
+	
+}
+.linea3 SVGPath{
+	-fx-stroke:"#f47006";
+	
+}
+.rutaActiva SVGPath{
+	-fx-stroke:"ff5aac";
+}
+.rutaInactiva SVGPath{
+	-fx-stroke:"9b9b9b";
+}
+.textosEnMapa Text{
+	-fx-fill:"#000000";
 }
