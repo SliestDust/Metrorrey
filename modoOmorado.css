@@ -1,0 +1,145 @@
+/* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+
+  .root { 
+  	-fx-font-family: 'Lucida Fax';
+}
+.MenuArriba{
+	-fx-background-color: #333333;
+	-fx-border-color:"#7D5FB8";
+	-fx-border-width: 0 0 5 0;
+}
+.MenuArriba .label{
+		-fx-text-fill:"#7D5FB8";
+
+}
+.panelIzq{
+	-fx-background-color: #333333;
+	-fx-border-color:"#7D5FB8";
+	-fx-border-width: 0 5px 0 0;
+}
+.busqueda{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.origen{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.destino{
+
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.fecha{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.hora{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.horaComboBox{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+}
+.buscar{
+	 
+	-fx-background-color: "#7D5FB8";
+	-fx-text-fill: black;
+	-fx-font-weight: bold;
+	-fx-background-radius: 6;
+	-fx-cursor: hand;
+}
+.resultados{
+	-fx-background: #333333;
+	-fx-background-color: #333333;
+	-fx-background-radius: 6;
+	-fx-border-color:"#7D5FB8";
+	-fx-border-width: 5px 5px 5px 5px;
+}
+.resultadosVBox{
+	-fx-background-color: #333333;
+}
+.resultadoLabel{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.resultadoTextoIntroOrigyDest{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.panelCentral{ /*sustituir por mapa*/
+	-fx-background: #333333;
+	-fx-background-color: #333333;
+}
+.panelCentralVBox{
+	-fx-background-color: #f4f4f4;
+}
+.panelDer{
+	-fx-background-color:  #333333;
+
+}
+.filtros{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.movilidadRed{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.sin-transbordo{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.ordenar{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:"#7D5FB8";
+}
+.orden{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+}
+.linea1 SVGPath{
+	-fx-stroke:"#ffce31";
+	
+}
+.linea2 SVGPath{
+	-fx-stroke:"#00b500";
+	
+}
+.linea3 SVGPath{
+	-fx-stroke:"#f47006";
+	
+}
+.rutaActiva SVGPath{
+	-fx-stroke:"ff5aac";
+}
+.rutaInactiva SVGPath{
+	-fx-stroke:"9b9b9b";
+}
+.textosEnMapa Text{
+	-fx-fill:"#333333";
+}
