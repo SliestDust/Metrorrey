@@ -1,47 +1,59 @@
 /* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
 
   .root { 
+  	-fx-font-family: 'Lucida Fax';
+}
+.MenuArriba{
+	-fx-background-color: #333333;
+	-fx-border-color:"#ff8300";
+	-fx-border-width: 0 0 5 0;
+}
+.MenuArriba .label{
+		-fx-text-fill:"#ff8300";
+
 }
 .panelIzq{
 	-fx-background-color: #333333;
+	-fx-border-color:"#ff8300";
+	-fx-border-width: 0 5px 0 0;
 }
 .busqueda{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .origen{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .destino{
-	-fx-font-family: 'Trebuchet MS';
+
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .fecha{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .hora{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .horaComboBox{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 }
 .buscar{
-	-fx-font-family: 'Trebuchet MS'; 
+	 
 	-fx-background-color: "#ff8300";
 	-fx-text-fill: black;
 	-fx-font-weight: bold;
@@ -52,58 +64,82 @@
 	-fx-background: #333333;
 	-fx-background-color: #333333;
 	-fx-background-radius: 6;
+	-fx-border-color:"#ff8300";
+	-fx-border-width: 5px 5px 5px 5px;
 }
 .resultadosVBox{
 	-fx-background-color: #333333;
 }
 .resultadoLabel{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .resultadoTextoIntroOrigyDest{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .panelCentral{ /*sustituir por mapa*/
-	-fx-background: #f4f4f4;
-	-fx-background-color: #f4f4f4;
+	-fx-background: #333333;
+	-fx-background-color: #333333;
 }
 .panelCentralVBox{
 	-fx-background-color: #f4f4f4;
 }
 .panelDer{
 	-fx-background-color:  #333333;
+
 }
 .filtros{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .movilidadRed{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .sin-transbordo{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .ordenar{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
 	-fx-text-fill:"#ff8300";
 }
 .orden{
-	-fx-font-family: 'Trebuchet MS';
+	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
+}
+.linea1 SVGPath{
+	-fx-stroke:"#ffce31";
+	
+}
+.linea2 SVGPath{
+	-fx-stroke:"#00b500";
+	
+}
+.linea3 SVGPath{
+	-fx-stroke:"#f47006";
+	
+}
+.rutaActiva SVGPath{
+	-fx-stroke:"ff5aac";
+}
+.rutaInactiva SVGPath{
+	-fx-stroke:"9b9b9b";
+}
+.textosEnMapa Text{
+	-fx-fill:"#ffffff";
 }
