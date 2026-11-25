@@ -50,8 +50,6 @@ public class Backend {
 				for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
 					mapaDeNodos.put(origen.getNombre(),0);
 					valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen, mapaDeNodos);
-				}
-			}
 		}
 		return 0;
 	}
@@ -95,15 +93,16 @@ public class Backend {
 				i++;
 			}
 		}
+		/*
 		try (FileInputStream fis = new FileInputStream("./tablas/Conexiones.csv"); Scanner sc = new Scanner(fis,"ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 			while(sc.hasNext()){
-
+				
 				// System.out.println(estaciones[i].toString());
 				i++;
 			}
-		}
+		}*/
 
 	}
 
