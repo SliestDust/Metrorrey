@@ -1,4 +1,4 @@
-package Metrorey;
+package Metrorrey;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.application.Application;

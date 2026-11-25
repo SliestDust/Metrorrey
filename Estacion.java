@@ -1,4 +1,4 @@
-package Metrorey;
+package Metrorrey;
 
 public class Estacion {
     
