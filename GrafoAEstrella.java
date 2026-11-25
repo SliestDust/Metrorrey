@@ -1,4 +1,4 @@
-package pkg.trenes;
+package Metrorey;
 
 import org.jgrapht.graph.DefaultUndirectedWeightedGraph;
 

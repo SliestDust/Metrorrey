@@ -1,17 +1,24 @@
-package pkg.trenes;
+package Metrorey;
 
 public class Estacion {
     
     private String nombre;
+    private int linea;
     private boolean discapacitados;
+    private boolean esNexo;
     private double trenmult;
 
-    public Estacion(String nombre, boolean discapacitados, double trenmult){
+    public Estacion(String nombre, String linea, String discapacitados, String nexo){
         this.nombre = nombre;
-        this.discapacitados = discapacitados;
-        this.trenmult = trenmult;
+	this.linea = Integer.parseInt(linea);
+        this.discapacitados = sToBool(discapacitados);
+        this.esNexo = sToBool(nexo);
+	this.trenmult = 0;
     }
-
+    
+    private boolean sToBool(String bool){
+	return "si".equalsIgnoreCase(bool);
+    }
     protected String getNombre(){
 
         return this.nombre;
@@ -21,5 +28,8 @@ public class Estacion {
     }
     protected  double getTrenmult(){
         return this.getTrenmult();
+    }
+    public String toString(){
+	return "Estacion: "+ nombre + ", Linea " + linea + ", discapacitados " + discapacitados + ", esNexo " + esNexo + ", trenmult " + trenmult;
     }
 }
