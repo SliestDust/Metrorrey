@@ -11,8 +11,8 @@ public class Main extends Application {
 		try {
 			FXMLLoader app = new FXMLLoader(getClass().getResource("AplicacionIA.fxml"));
 			Parent root = app.load();
-			Scene escena = new Scene(root,1200,800);
-//			escena.getStylesheets().add(getClass().getResource("application.css").toExternalForm());		//usar css por si scene builder no es suficiente
+			Scene escena = new Scene(root,1920,1080);
+			escena.getStylesheets().add(getClass().getResource("modoOscuro.css").toExternalForm());		//usar css por si scene builder no es suficiente
 			primaryStage.setTitle("AplicacionTEST");
 			primaryStage.setScene(escena);
 			primaryStage.show();
