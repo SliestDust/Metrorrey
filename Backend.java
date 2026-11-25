@@ -100,14 +100,15 @@ public class Backend {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 			while(sc.hasNext()){
-				Estacion aux1 = estaciones[buscarEstacion(sc.next())];
+				String aux = sc.next();
+				if(aux.equals("")){
+					break;
+				}
+				Estacion aux1 = estaciones[buscarEstacion(aux)];
 				Estacion aux2 = estaciones[buscarEstacion(sc.next())];
-				//System.out.println(aux1);
-				//System.out.println(aux2);
 				sc.next(); // saltamos dos datos que no se usan
 				sc.next();
 				grafo.conectarVertices(aux1,aux2,Double.parseDouble(sc.next()),Double.parseDouble(sc.next()));
-				// System.out.println(estaciones[i].toString());
 			}
 		}
 
