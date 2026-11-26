@@ -87,7 +87,7 @@ public class Backend {
 	private void crearGrafo() throws Exception{
 		grafo = new GrafoAEstrella();
 		String row;
-		try (FileInputStream fis = new FileInputStream("./tablas/Estaciones.csv"); Scanner sc = new Scanner(fis,"ISO-8859-1");) {
+		try (FileInputStream fis = new FileInputStream("src/main/java/Metrorrey/tablas/Estaciones.csv"); Scanner sc = new Scanner(fis,"ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 			while(sc.hasNext()){
@@ -96,7 +96,7 @@ public class Backend {
 				longitud++;
 			}
 		}
-		try (FileInputStream fis = new FileInputStream("./tablas/Conexiones.csv"); Scanner sc = new Scanner(fis,"ISO-8859-1");) {
+		try (FileInputStream fis = new FileInputStream("src/main/java/Metrorrey/tablas/Conexiones.csv"); Scanner sc = new Scanner(fis,"ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 			while(sc.hasNext()){
@@ -120,12 +120,13 @@ public class Backend {
 			}
 		}
 		System.out.println("Error en el excel, estacion no encontrada: "+estacion);
-		return 0;
+		return -1;
 	}
 
 
-	public void main (String [] args) throws Exception{
-		crearGrafo();
+	public static void main (String [] args) throws Exception{
+		Backend back = new Backend();
+		back.crearGrafo();
 		/* GrafoAEstrella grafo = new GrafoAEstrella();
 		Estacion hospitalMetropolitano = new Estacion("Hospital Metropolitano", false, 0);
 		Estacion losAngeles = new Estacion("Los Angeles", false, 0);
@@ -208,6 +209,8 @@ public class Backend {
 		valoresHeuristicos(losAngeles, grafo, null,mapaDeNodos);
 		imprimir(hospitalMetropolitano, grafo);
 		//calcularAEstrella(grafo, lerdoDeTejada, exposicion, ninosHeroes);*/
+		System.out.println(back.buscarEstacion("Colonia Obrera"));
 	}
+	
 
 }
