@@ -1,0 +1,267 @@
+package Metrorrey;
+
+import java.io.FileInputStream;
+import java.text.Normalizer;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+import javafx.fxml.FXML;
+import javafx.geometry.Side;
+import javafx.scene.Cursor;
+import javafx.scene.Group;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextField;
+import javafx.scene.input.ScrollEvent;
+import javafx.scene.layout.Region;
+import javafx.scene.text.Text;
+
+public class Frontend {
+
+	// ---------- elementos del FXML (los fx:id tienen que llamarse igual) ----------
+	@FXML private TextField origen;
+	@FXML private TextField dest;
+	@FXML private DatePicker fecha;
+	@FXML private Button find;
+	@FXML private ComboBox<String> style;   // nuevo: hay que añadirlo al FXML
+	@FXML private Group map;                // el Group del mapa (ya tiene fx:id="Mapa" en tu FXML)
+
+	// ---------- datos ----------
+	private ArrayList<String> estaciones = new ArrayList<>(); // se leen de Estaciones.csv
+
+	// true mientras el programa escribe en un campo (para que no salga el autocompletar)
+	private boolean poniendoTexto = false;
+
+	// estilos (nombre y .css) SI AGREGAMOS MAS ESTILOS SOLO HAY QUE CAMBIAR ESTAS 2 LINEAS
+	private String[] nombresStyles = {"Oscuro", "Monterrey"}; 
+	private String[] archivosCss = {"modoOscuro.css", "modoMonterrey.css"};
+
+	@FXML
+	public void initialize() {
+
+		cargarEstaciones();
+
+		fecha.setValue(LocalDate.now());
+
+		activarAutocompletar(origen);
+		activarAutocompletar(dest);
+
+		find.setDisable(true); // el botón Buscar solo se activa si los datos están bien
+		origen.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
+		dest.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
+		find.setOnAction(e -> alBuscar());
+
+		if (map != null) {
+			prepararMapa();
+		}
+		if (style != null) {
+			prepararEstilos();
+		}
+	}
+
+	//  Leer las estaciones del csv
+
+	private void cargarEstaciones() {
+		try (FileInputStream fis = new FileInputStream("./tablas/Estaciones.csv");
+				Scanner sc = new Scanner(fis, "ISO-8859-1")) {
+            
+			sc.nextLine(); // se salta las cabeceras
+			sc.useDelimiter("[;\n]");
+
+			while (sc.hasNext()) {
+				String name = sc.next().trim();
+				sc.next();
+				sc.next();
+				sc.next();
+
+				if (!estaciones.contains(name)) {
+					estaciones.add(name);
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("No se pudo leer Estaciones.csv: " + e.getMessage());
+		}
+	}
+
+	//  Autocompletar
+
+	private void activarAutocompletar(TextField campo) {
+		ContextMenu menu = new ContextMenu();
+
+		campo.textProperty().addListener((obs, antes, ahora) -> { // "vigilar" si el texto en campo cambia
+
+			if (poniendoTexto || !campo.isFocused()) { // si el texto lo puso el programa o el campo no está seleccionado -> salimo
+				return;
+			}
+			menu.getItems().clear();
+			if (limpiar(ahora).isEmpty()) { // si el texto esta vacio -> salimos
+				menu.hide();
+				return;
+			}
+			// buscar las estaciones que contienen lo escrito (máximo 6) 6 por los loles XD, se puede cambiar, borrar esto despues 
+			int cuantas = 0;
+			for (String name : estaciones) {
+				if (limpiar(name).contains(limpiar(ahora)) && cuantas < 6) { 
+					MenuItem opcion = new MenuItem(name);
+					opcion.setOnAction(e -> escribir(campo, name)); // escribimos en campo
+					menu.getItems().add(opcion);
+					cuantas++;
+				}
+			}
+			if (cuantas == 0) {
+				menu.hide(); // si no hay ninguna, escondo el menu
+			} else {
+				menu.show(campo, Side.BOTTOM, 0, 0);
+			}
+		});
+		campo.focusedProperty().addListener((obs, antes, ahora) -> {
+			if (!ahora) {
+				menu.hide(); // si el campo pierde el cursor, se esconde el menu
+			}
+		});
+	}
+
+	private void prepararMapa() { //  Mapa: zoom con la rueda y clic en las estaciones
+		// la rueda se escucha en el contenedor del mapa
+		Node contenedor = map.getParent();
+		contenedor.addEventFilter(ScrollEvent.SCROLL, e -> {
+			double factor = 1.1;
+			if (e.getDeltaY() < 0) {
+				factor = 1 / 1.1;
+			}
+			hacerZoom(factor);
+			e.consume();   // para que el ScrollPane no se mueva con la rueda
+		});
+		activarEstaciones(map); // poner el clic en cada estación del mapa
+	}
+
+	private void hacerZoom(double factor) {
+		double nuevo = map.getScaleX() * factor;
+		if (nuevo < 0.5 || nuevo > 3) {
+			return;
+		}
+		map.setScaleX(nuevo);
+		map.setScaleY(nuevo);
+
+		// el contenedor crece con el zoom para que salgan las barras de desplazamiento
+		if (map.getParent() instanceof Region) {
+			Region contenedor = (Region) map.getParent();
+			double ancho = map.getLayoutBounds().getWidth() * nuevo;
+			double alto = map.getLayoutBounds().getHeight() * nuevo;
+			contenedor.setMinSize(ancho, alto);
+		}
+	}
+
+	// recorre todo el mapa y pone clic en los círculos (fx:id "Estacion_...") y en los textos con nombre
+	private void activarEstaciones(Node nodo) {
+		String texto = null;
+		if (nodo.getId() != null && nodo.getId().startsWith("Estacion_")) { // Comprueba si el nodo tiene fx:id y si empieza por Estacion_
+			// "Estacion_SanBernabe" -> "SanBernabe" ("__" es la ñ en Estacion_Ni__osHeroes)
+			texto = nodo.getId().substring(9).replace("__", "ñ"); // saltamos "estacion_" (nos quedamos solo con el nombre) y reemplzamos __ por ñ
+		} else if (nodo instanceof Text) {
+			texto = ((Text) nodo).getText();
+		}
+
+		String name = buscarNombre(texto);
+		if (name != null) {
+			nodo.setCursor(Cursor.HAND);
+			nodo.setOnMouseClicked(e -> clicEnEstacion(name));
+		}
+
+		// seguir buscando dentro de los grupos
+		if (nodo instanceof Parent) {
+			for (Node hijo : ((Parent) nodo).getChildrenUnmodifiable()) {
+				activarEstaciones(hijo);
+			}
+		}
+	}
+
+	private void clicEnEstacion(String name) {
+		if (origen.getText().isEmpty()) {
+			escribir(origen, name);
+		} else {
+			escribir(dest, name);
+		}
+	}
+
+	//---PARTE_ESTILOS---
+
+	private void prepararEstilos() {
+		style.getItems().addAll(nombresStyles);
+		style.setValue("Oscuro");
+		style.setOnAction(e -> cambiarEstilo());
+	}
+
+	private void cambiarEstilo() {
+		Scene escena = style.getScene();
+		int posicion = style.getSelectionModel().getSelectedIndex();
+
+		escena.getStylesheets().clear();
+		escena.getStylesheets().add(getClass().getResource(archivosCss[posicion]).toExternalForm());
+	}
+
+	//  Botón Buscar
+
+	private void revisarBoton() {
+		boolean origenBien = esValida(origen.getText());
+		boolean destinoBien = esValida(dest.getText());
+		boolean distintos = !limpiar(origen.getText()).equals(limpiar(dest.getText()));
+		find.setDisable(!(origenBien && destinoBien && distintos));
+	}
+
+	//-----METODOS_AUXILIARES-----
+
+    private void alBuscar() {
+		System.out.println("Buscar de " + getOrigen() + " a " + getDestino());
+	}
+
+	public String getOrigen() {
+		return origen.getText();
+	}
+	public String getDestino() {
+		return dest.getText();
+	}
+	public LocalDate getFecha() {
+		return fecha.getValue();
+	}
+
+	private void escribir(TextField campo, String texto) {
+		poniendoTexto = true;
+		campo.setText(texto);
+		campo.positionCaret(texto.length());
+		poniendoTexto = false;
+	}
+
+	private String buscarNombre(String texto) {
+		if (texto == null) {
+			return null;
+		}
+		for (String name : estaciones) {
+			if (limpiar(name).equals(limpiar(texto))) {
+				return name;
+			}
+		}
+		return null;
+	}
+
+	// una estación es válida si está en el csv (o si no se pudo leer el csv, si no está vacía)
+	private boolean esValida(String texto) {
+		if (estaciones.isEmpty()) {
+			return !texto.trim().isEmpty();
+		}
+		return buscarNombre(texto) != null;
+	}
+
+	// simplifica nombres: "Félix U. Gómez" -> "felixugomez"
+	private String limpiar(String texto) {
+		String sinTildes = Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+		return sinTildes.toLowerCase().replaceAll("[^a-z0-9]", "");
+	}
+}
