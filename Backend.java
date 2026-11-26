@@ -44,17 +44,17 @@ public class Backend {
 					valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen,mapaDeNodos);
 				}
 			}
-			else if(mapaHeuristico.containsKey(origen.getNombre()) && !mapaDeNodos.containsKey(origen.getNombre())){
-				heuristica=mapaHeuristico.get(origen.getNombre())+heuristica;
-				if(heuristica<mapaHeuristico.get(origen.getNombre())){
-					mapaHeuristico.replace(origen.getNombre(), heuristica);
-				}
-				for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
-					mapaDeNodos.put(origen.getNombre(),0);
-					valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen, mapaDeNodos);
-
-				}
-			}
+			// comprobamos si esta en el mapaHeuristico si su valor heuristico puede ser todavía menor
+        else if((heuristica+grafo.getHeuristica(origen, anterior))<mapaHeuristico.get(origen.getNombre())){
+            heuristica+=grafo.getHeuristica(origen,anterior);
+            if(heuristica<mapaHeuristico.get(origen.getNombre())){
+                mapaHeuristico.replace(origen.getNombre(), heuristica);
+            }
+            for(AristaAEstrella aristaDestino: grafo.edgesOf(origen)){
+                mapaDeNodos.put(origen.getNombre(),0);
+                valoresHeuristicos(Graphs.getOppositeVertex(grafo, aristaDestino, origen), grafo, origen, mapaDeNodos);
+            }
+        }
 		}
 		return 0;
 	}
