@@ -29,7 +29,8 @@ public class Estacion {
     protected  double getTrenmult(){
         return this.getTrenmult();
     }
-    public String toString(){
+    @Override
+	public String toString(){
 	return "Estacion: "+ nombre + ", Linea " + linea + ", discapacitados " + discapacitados + ", esNexo " + esNexo + ", trenmult " + trenmult;
     }
 }
