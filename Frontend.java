@@ -41,7 +41,7 @@ public class Frontend {
 
 	// estilos (nombre y .css) SI AGREGAMOS MAS ESTILOS SOLO HAY QUE CAMBIAR ESTAS 2 LINEAS
 	private String[] nombresStyles = {"Oscuro", "Monterrey"}; 
-	private String[] archivosCss = {"modoOscuro.css", "modoMonterrey.css"};
+	private String[] archivosCss = {"modoOmorado.css", "modoMonterrey.css"};
 
 	@FXML
 	public void initialize() {
@@ -211,21 +211,21 @@ public class Frontend {
 
 	private void revisarBoton() {
 		boolean OrigenBien = esValida(Origen.getText());
-		boolean DestinoinoBien = esValida(Destino.getText());
+		boolean DestinoBien = esValida(Destino.getText());
 		boolean distintos = !limpiar(Origen.getText()).equals(limpiar(Destino.getText()));
-		Buscar.setDisable(!(OrigenBien && DestinoinoBien && distintos));
+		Buscar.setDisable(!(OrigenBien && DestinoBien && distintos));
 	}
 
 	//-----METODOS_AUXILIARES-----
 
     private void alBuscar() {
-		System.out.println("Buscar de " + getOrigen() + " a " + getDestinoino());
+		System.out.println("Buscar de " + getOrigen() + " a " + getDestino());
 	}
 
 	public String getOrigen() {
 		return Origen.getText();
 	}
-	public String getDestinoino() {
+	public String getDestino() {
 		return Destino.getText();
 	}
 	public LocalDate getFecha() {
