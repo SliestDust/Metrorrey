@@ -8,13 +8,61 @@ import java.io.*;
 
 import org.jgrapht.Graphs;
 
+class Nodo implements Comparable<Nodo>{
+		
+	Estacion estacion;
+	int peso;
+	Nodo padre;
+
+	public Nodo(Estacion estacion, int peso, Nodo padre){
+		this.estacion = estacion;
+		this.peso = peso;
+		this.padre = padre;
+	}
+
+	@Override
+	public int compareTo(Nodo otro){
+		return Integer.compare(this.peso, otro.peso);
+	}
+
+}
 
 public class Backend {
+	
 	//mapa para guardar de String nombre de la estación y de Integer su valor heurístico hasta la estación origen
-	static HashMap<String,Integer>mapaHeuristico= new HashMap<>();
-	static HashMap<String,Integer> nodos= new HashMap<>();
-	// origen es la estación final es desde este desde donde calcularemos la heurística de cada estación respecta a esta
-	// la heuristica empleada antes de esta función es el tiempo mínimo de una estación a otra
+	private static HashMap<String,Integer>mapaHeuristico= new HashMap<>();
+	private static HashMap<String,Integer> nodos= new HashMap<>();
+	private static PriorityQueue<Nodo> recorrido = new PriorityQueue();
+	
+
+	
+	private static void calcularAEstrella(GrafoAEstrella grafo, Estacion origen, Estacion fin){
+		if(origen.equals(fin)){
+			return;
+		}
+
+		int peso = mapaHeuristico.get(origen.getNombre());
+
+		Nodo node = new Nodo(origen, peso, null);
+
+		for(AristaAEstrella aristas: grafo.edgesOf(origen)){
+			Estacion posible = Graphs.getOppositeVertex(grafo, aristas, origen);
+			int vh = mapaHeuristico.get(posible.getNombre());
+			double vr = grafo.getParamReal(posible, origen);
+			int vf = vh + (int)vr;
+			Nodo hijo = new Nodo(posible, vf, node);
+			recorrido.add(hijo);
+		}
+	}
+
+	private static void calcularAEstrellaAux(GrafoAEstrella grafo, Estacion anterior, Estacion actual, Estacion fin, Nodo padre, int realsum){
+		if(actual.equals(fin)){
+			return;
+		}
+
+		realsum += grafo.getParamReal(actual);
+		int peso = mapaHeuristico.get(actual.getNombre()) + 
+	}
 
 	// Constantes para la lectura del programa
 	final int MAX_ESTACIONES = 100;
@@ -23,6 +71,8 @@ public class Backend {
 	Estacion estaciones[] = new Estacion[MAX_ESTACIONES];
 	GrafoAEstrella grafo;
 
+	// origen es la estación final es desde este desde donde calcularemos la heurística de cada estación respecta a esta
+	// la heuristica empleada antes de esta función es el tiempo mínimo de una estación a otra
 	private static double valoresHeuristicos(Estacion origen, GrafoAEstrella grafo,Estacion anterior, HashMap<String,Integer> mapaDeNodos){
 		int heuristica;
 		if(mapaHeuristico.isEmpty()){
@@ -75,15 +125,6 @@ public class Backend {
 		return;
 	}
 
-	private static  double calcularAEstrella(GrafoAEstrella grafo,Estacion actual, Estacion origen, Estacion fin){
-
-		HashMap<String,Integer>mapa= new HashMap<>();
-		//PriorityQueue<Estacion>
-
-		return 0;
-
-	}
-
 	private void crearGrafo() throws Exception{
 		grafo = new GrafoAEstrella();
 		String row;
@@ -127,88 +168,6 @@ public class Backend {
 	public static void main (String [] args) throws Exception{
 		Backend back = new Backend();
 		back.crearGrafo();
-		/* GrafoAEstrella grafo = new GrafoAEstrella();
-		Estacion hospitalMetropolitano = new Estacion("Hospital Metropolitano", false, 0);
-		Estacion losAngeles = new Estacion("Los Angeles", false, 0);
-		Estacion ruizCortines = new Estacion("Ruiz Cortines", false, 0);
-		Estacion moderna = new Estacion("Moderna", false, 0);
-		Estacion metalurgicos = new Estacion("Metalúrgicos", false, 0);
-		Estacion felixUrestiGomez = new Estacion("Félix Uresti Gómez", false, 0);
-		Estacion coloniaObrera = new Estacion("Colonia Obrera", false, 0);
-		Estacion santaLucia = new Estacion("Santa Lucía", false, 0);
-		Estacion generalIZaragoza = new Estacion("General I. Zaragoza", false, 0);
-		Estacion padreMier = new Estacion("Padre Mier", false, 0);
-		Estacion fundadores = new Estacion("Fundadores", false, 0);
-		Estacion alameda = new Estacion("Alameda", false, 0);
-		Estacion cuauhtemoc = new Estacion("Cuauhtémoc", false, 0);
-		Estacion generalAnaya = new Estacion("General Anaya", false, 0);
-		Estacion regina = new Estacion("Regina", false, 0);
-		Estacion ninosHeroes = new Estacion("Niños Héroes", false, 0);
-		Estacion universidad = new Estacion("Universidad", false, 0);
-		Estacion anahuac = new Estacion("Anáhuac", false, 0);
-		Estacion sanNicolas = new Estacion("San Nicolás", false, 0);
-		Estacion santiagoTapia = new Estacion("Santiago Tapia", false, 0);
-		Estacion sendero = new Estacion("Sendero", false, 0);
-		Estacion talleres = new Estacion("Talleres", false, 0);
-		Estacion sanBernabe = new Estacion("San Bernabé", false, 0);
-		Estacion unidadModelo = new Estacion("Unidad Modelo", false, 0);
-		Estacion aztlan = new Estacion("Aztlan", false, 0);
-		Estacion penitenciaria = new Estacion("Penitenciaria", false, 0);
-		Estacion alfonsoReyes = new Estacion("Alfonso Reyes", false, 0);
-		Estacion mitras = new Estacion("Mitras", false, 0);
-		Estacion simonBolivar = new Estacion("Simón Bolívar", false, 0);
-		Estacion hospital = new Estacion("Hospital", false, 0);
-		Estacion edison = new Estacion("Edison", false, 0);
-		Estacion central = new Estacion("Central", false, 0);
-		Estacion delGolfo = new Estacion("Del Golfo", false, 0);
-		Estacion parqueFundadora = new Estacion("Parque Fundadora", false, 0);
-		Estacion yGriega = new Estacion("Y Griega", false, 0);
-		Estacion eloyCavazos = new Estacion("Eloy Cavazos", false, 0);
-		Estacion lerdoDeTejada = new Estacion("Lerdo de Tejada", false, 0);
-		Estacion exposicion = new Estacion("Exposición", false, 0);
-
-		grafo.conectarVertices(hospitalMetropolitano, losAngeles, 120, 58);
-		grafo.conectarVertices(losAngeles, ruizCortines, 120, 32);
-		grafo.conectarVertices(ruizCortines, moderna, 60, 24);
-		grafo.conectarVertices(moderna, metalurgicos, 120, 55);
-		grafo.conectarVertices(metalurgicos, felixUrestiGomez, 120, 31);
-		grafo.conectarVertices(felixUrestiGomez, coloniaObrera, 120, 29);
-		grafo.conectarVertices(coloniaObrera, santaLucia, 60, 36);
-		grafo.conectarVertices(santaLucia, generalIZaragoza, 120, 58);
-		grafo.conectarVertices(generalIZaragoza, padreMier, 120, 25);
-		grafo.conectarVertices(padreMier, fundadores, 60, 25);
-		grafo.conectarVertices(fundadores, alameda, 60, 25);
-		grafo.conectarVertices(alameda, cuauhtemoc, 120, 46);
-		grafo.conectarVertices(cuauhtemoc, generalAnaya, 120, 54);
-		grafo.conectarVertices(generalAnaya, regina, 60, 59);
-		grafo.conectarVertices(regina, ninosHeroes, 120, 48);
-		grafo.conectarVertices(ninosHeroes, universidad, 120, 40);
-		grafo.conectarVertices(universidad, anahuac, 180, 84);
-		grafo.conectarVertices(anahuac, sanNicolas, 120, 68);
-		grafo.conectarVertices(sanNicolas, santiagoTapia, 120, 34);
-		grafo.conectarVertices(santiagoTapia, sendero, 60, 51);
-		grafo.conectarVertices(talleres, sanBernabe, 120, 65);
-		grafo.conectarVertices(sanBernabe, unidadModelo, 120, 46);
-		grafo.conectarVertices(unidadModelo, aztlan, 120, 61);
-		grafo.conectarVertices(aztlan, penitenciaria, 120, 50);
-		grafo.conectarVertices(penitenciaria, alfonsoReyes, 120, 39);
-		grafo.conectarVertices(alfonsoReyes, mitras, 120, 50);
-		grafo.conectarVertices(mitras, simonBolivar, 120, 38);
-		grafo.conectarVertices(simonBolivar, hospital, 120, 35);
-		grafo.conectarVertices(hospital, edison, 120, 55);
-		grafo.conectarVertices(edison, central, 120, 42);
-		grafo.conectarVertices(central, cuauhtemoc, 120, 35);
-		grafo.conectarVertices(cuauhtemoc, delGolfo, 120, 48);
-		grafo.conectarVertices(delGolfo, felixUrestiGomez, 120, 45);
-		grafo.conectarVertices(felixUrestiGomez, parqueFundadora, 120, 58);
-		grafo.conectarVertices(parqueFundadora, yGriega, 120, 62);
-		grafo.conectarVertices(yGriega, eloyCavazos, 120, 74);
-		grafo.conectarVertices(eloyCavazos, lerdoDeTejada, 120, 54);
-		grafo.conectarVertices(lerdoDeTejada, exposicion, 120, 31);
-		HashMap<String,Integer> mapaDeNodos=new HashMap<>();
-		valoresHeuristicos(losAngeles, grafo, null,mapaDeNodos);
-		imprimir(hospitalMetropolitano, grafo);
-		//calcularAEstrella(grafo, lerdoDeTejada, exposicion, ninosHeroes);*/
 		System.out.println(back.buscarEstacion("Colonia Obrera"));
 	}
 	
