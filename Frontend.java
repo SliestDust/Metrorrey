@@ -26,12 +26,12 @@ import javafx.scene.text.Text;
 public class Frontend {
 
 	// ---------- elementos del FXML (los fx:id tienen que llamarse igual) ----------
-	@FXML private TextField origen;
-	@FXML private TextField dest;
+	@FXML private TextField Origen;
+	@FXML private TextField Destino;
 	@FXML private DatePicker fecha;
-	@FXML private Button find;
+	@FXML private Button Buscar;
 	@FXML private ComboBox<String> style;   // nuevo: hay que añadirlo al FXML
-	@FXML private Group map;                // el Group del mapa (ya tiene fx:id="Mapa" en tu FXML)
+	@FXML private Group Mapa;                // el Group del Mapa
 
 	// ---------- datos ----------
 	private ArrayList<String> estaciones = new ArrayList<>(); // se leen de Estaciones.csv
@@ -48,17 +48,17 @@ public class Frontend {
 
 		cargarEstaciones();
 
-		fecha.setValue(LocalDate.now());
+		//fecha.setValue(LocalDate.now());
 
-		activarAutocompletar(origen);
-		activarAutocompletar(dest);
+		activarAutocompletar(Origen);
+		activarAutocompletar(Destino);
 
-		find.setDisable(true); // el botón Buscar solo se activa si los datos están bien
-		origen.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
-		dest.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
-		find.setOnAction(e -> alBuscar());
+		Buscar.setDisable(true); // el botón Buscar solo se activa si los datos están bien
+		Origen.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
+		Destino.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
+		Buscar.setOnAction(e -> alBuscar());
 
-		if (map != null) {
+		if (Mapa != null) {
 			prepararMapa();
 		}
 		if (style != null) {
@@ -69,7 +69,7 @@ public class Frontend {
 	//  Leer las estaciones del csv
 
 	private void cargarEstaciones() {
-		try (FileInputStream fis = new FileInputStream("./tablas/Estaciones.csv");
+		try (FileInputStream fis = new FileInputStream("Estaciones.csv");
 				Scanner sc = new Scanner(fis, "ISO-8859-1")) {
             
 			sc.nextLine(); // se salta las cabeceras
@@ -128,9 +128,9 @@ public class Frontend {
 		});
 	}
 
-	private void prepararMapa() { //  Mapa: zoom con la rueda y clic en las estaciones
-		// la rueda se escucha en el contenedor del mapa
-		Node contenedor = map.getParent();
+	private void prepararMapa() { //  Mapaa: zoom con la rueda y clic en las estaciones
+		// la rueda se escucha en el contenedor del Mapaa
+		Node contenedor = Mapa.getParent();
 		contenedor.addEventFilter(ScrollEvent.SCROLL, e -> {
 			double factor = 1.1;
 			if (e.getDeltaY() < 0) {
@@ -139,27 +139,27 @@ public class Frontend {
 			hacerZoom(factor);
 			e.consume();   // para que el ScrollPane no se mueva con la rueda
 		});
-		activarEstaciones(map); // poner el clic en cada estación del mapa
+		activarEstaciones(Mapa); // poner el clic en cada estación del Mapaa
 	}
 
 	private void hacerZoom(double factor) {
-		double nuevo = map.getScaleX() * factor;
+		double nuevo = Mapa.getScaleX() * factor;
 		if (nuevo < 0.5 || nuevo > 3) {
 			return;
 		}
-		map.setScaleX(nuevo);
-		map.setScaleY(nuevo);
+		Mapa.setScaleX(nuevo);
+		Mapa.setScaleY(nuevo);
 
 		// el contenedor crece con el zoom para que salgan las barras de desplazamiento
-		if (map.getParent() instanceof Region) {
-			Region contenedor = (Region) map.getParent();
-			double ancho = map.getLayoutBounds().getWidth() * nuevo;
-			double alto = map.getLayoutBounds().getHeight() * nuevo;
+		if (Mapa.getParent() instanceof Region) {
+			Region contenedor = (Region) Mapa.getParent();
+			double ancho = Mapa.getLayoutBounds().getWidth() * nuevo;
+			double alto = Mapa.getLayoutBounds().getHeight() * nuevo;
 			contenedor.setMinSize(ancho, alto);
 		}
 	}
 
-	// recorre todo el mapa y pone clic en los círculos (fx:id "Estacion_...") y en los textos con nombre
+	// recorre todo el Mapaa y pone clic en los círculos (fx:id "Estacion_...") y en los textos con nombre
 	private void activarEstaciones(Node nodo) {
 		String texto = null;
 		if (nodo.getId() != null && nodo.getId().startsWith("Estacion_")) { // Comprueba si el nodo tiene fx:id y si empieza por Estacion_
@@ -184,10 +184,10 @@ public class Frontend {
 	}
 
 	private void clicEnEstacion(String name) {
-		if (origen.getText().isEmpty()) {
-			escribir(origen, name);
+		if (Origen.getText().isEmpty()) {
+			escribir(Origen, name);
 		} else {
-			escribir(dest, name);
+			escribir(Destino, name);
 		}
 	}
 
@@ -210,23 +210,23 @@ public class Frontend {
 	//  Botón Buscar
 
 	private void revisarBoton() {
-		boolean origenBien = esValida(origen.getText());
-		boolean destinoBien = esValida(dest.getText());
-		boolean distintos = !limpiar(origen.getText()).equals(limpiar(dest.getText()));
-		find.setDisable(!(origenBien && destinoBien && distintos));
+		boolean OrigenBien = esValida(Origen.getText());
+		boolean DestinoinoBien = esValida(Destino.getText());
+		boolean distintos = !limpiar(Origen.getText()).equals(limpiar(Destino.getText()));
+		Buscar.setDisable(!(OrigenBien && DestinoinoBien && distintos));
 	}
 
 	//-----METODOS_AUXILIARES-----
 
     private void alBuscar() {
-		System.out.println("Buscar de " + getOrigen() + " a " + getDestino());
+		System.out.println("Buscar de " + getOrigen() + " a " + getDestinoino());
 	}
 
 	public String getOrigen() {
-		return origen.getText();
+		return Origen.getText();
 	}
-	public String getDestino() {
-		return dest.getText();
+	public String getDestinoino() {
+		return Destino.getText();
 	}
 	public LocalDate getFecha() {
 		return fecha.getValue();
