@@ -1,51 +1,54 @@
 /* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
-
+/* #0F0E47 FONDO
+ * #8686AC BORDES Y TEXTO
+ * #505081 CUADRADOS
+ * */
   .root { 
   	-fx-font-family: 'Lucida Fax';
 }
 .MenuArriba{
-	-fx-background-color: #333333;
-	-fx-border-color:"#7D5FB8";
+	-fx-background-color: #0F0E47;
+	-fx-border-color:#8686AC;
 	-fx-border-width: 0 0 5 0;
 }
 .MenuArriba .label{
-		-fx-text-fill:"#7D5FB8";
+		-fx-text-fill:#8686AC;
 
 }
 .panelIzq{
-	-fx-background-color: #333333;
-	-fx-border-color:"#7D5FB8";
+	-fx-background-color: #0F0E47;
+	-fx-border-color:#8686AC;
 	-fx-border-width: 0 5px 0 0;
 }
 .busqueda{
 	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .origen{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .destino{
 
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .fecha{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .hora{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .horaComboBox{
 	
@@ -54,68 +57,72 @@
 }
 .buscar{
 	 
-	-fx-background-color: "#7D5FB8";
-	-fx-text-fill: black;
+	-fx-background-color: #505081;
+	-fx-text-fill: #0F0E47;
 	-fx-font-weight: bold;
 	-fx-background-radius: 6;
 	-fx-cursor: hand;
+	-fx-border-color:#8686AC;
+	-fx-border-width: 2px 2px 2px  2px;
 }
 .resultados{
-	-fx-background: #333333;
-	-fx-background-color: #333333;
+	-fx-background: #0F0E47;
+	-fx-background-color: #0F0E47;
 	-fx-background-radius: 6;
-	-fx-border-color:"#7D5FB8";
-	-fx-border-width: 5px 5px 5px 5px;
+	-fx-border-color:#8686AC;
+	-fx-border-width: 2 2 2 2;
 }
 .resultadosVBox{
-	-fx-background-color: #333333;
+	-fx-background-color: #505081;
 }
 .resultadoLabel{
 	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#0F0E47;
 }
 .resultadoTextoIntroOrigyDest{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#0F0E47;
 }
 .panelCentral{ /*sustituir por mapa*/
-	-fx-background: #333333;
-	-fx-background-color: #333333;
+	-fx-background: #0F0E47;
+	-fx-background-color: #0F0E47;
 }
 .panelCentralVBox{
 	-fx-background-color: #f4f4f4;
 }
 .panelDer{
-	-fx-background-color:  #333333;
+	-fx-background-color:  #0F0E47;
+	-fx-border-color:#505081;
+	-fx-border-width: 0 0 0 5;
 
 }
 .filtros{
 	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .movilidadRed{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .sin-transbordo{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .ordenar{
 	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:"#7D5FB8";
+	-fx-text-fill:#8686AC;
 }
 .orden{
 	
@@ -123,23 +130,36 @@
 	-fx-font-weight: bold;
 }
 .linea1 SVGPath{
-	-fx-stroke:"#ffce31";
+	-fx-stroke:#ffce31;
 	
 }
 .linea2 SVGPath{
-	-fx-stroke:"#00b500";
+	-fx-stroke:#00b500;
 	
 }
 .linea3 SVGPath{
-	-fx-stroke:"#f47006";
+	-fx-stroke:#f47006;
 	
 }
 .rutaActiva SVGPath{
-	-fx-stroke:"ff5aac";
+	-fx-stroke:#ff5aac;
 }
 .rutaInactiva SVGPath{
-	-fx-stroke:"9b9b9b";
+	-fx-stroke:#9b9b9b;
 }
 .textosEnMapa Text{
-	-fx-fill:"#ffffff";
+	-fx-fill:#ffffff;
 }
+.texto1{/*Linea1 etc*/
+	-fx-fill:#ffffff;
+}
+.texto2{
+	-fx-fill:#ffffff;
+}
+.texto3{
+	-fx-fill:#ffffff;
+}
+.rect1{
+	-fx-stroke:#ffffff;
+}
+
