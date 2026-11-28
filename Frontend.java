@@ -30,7 +30,12 @@ public class Frontend {
 	@FXML private TextField Destino;
 	@FXML private DatePicker fecha;
 	@FXML private Button Buscar;
-	@FXML private ComboBox<String> style;   // nuevo: hay que añadirlo al FXML
+	@FXML private MenuItem NegroyGris;
+	@FXML private MenuItem NegroyNaranja;
+	@FXML private MenuItem AzulyMorado;
+	@FXML private MenuItem BlancoyGris;
+	@FXML private MenuItem BlancoyAzul;
+	@FXML private MenuItem BanderaMexico;
 	@FXML private Group Mapa;                // el Group del Mapa
 
 	// ---------- datos ----------
@@ -40,8 +45,8 @@ public class Frontend {
 	private boolean poniendoTexto = false;
 
 	// estilos (nombre y .css) SI AGREGAMOS MAS ESTILOS SOLO HAY QUE CAMBIAR ESTAS 2 LINEAS
-	private String[] nombresStyles = {"Oscuro", "Monterrey"}; 
-	private String[] archivosCss = {"modoOmorado.css", "modoMonterrey.css"};
+
+	private String[] archivosCss = {"ONegroGris.css", "ONegroNaranja.css","OAzulMorado.css","CBlancoGris.css","CBlancoAzul.css","CMexico.css"};
 
 	@FXML
 	public void initialize() {
@@ -61,9 +66,7 @@ public class Frontend {
 		if (Mapa != null) {
 			prepararMapa();
 		}
-		if (style != null) {
-			prepararEstilos();
-		}
+		prepararEstilos();
 	}
 
 	//  Leer las estaciones del csv
@@ -194,17 +197,22 @@ public class Frontend {
 	//---PARTE_ESTILOS---
 
 	private void prepararEstilos() {
-		style.getItems().addAll(nombresStyles);
-		style.setValue("Oscuro");
-		style.setOnAction(e -> cambiarEstilo());
+		MenuItem[] temas = {NegroyGris, NegroyNaranja, AzulyMorado, BlancoyGris, BlancoyAzul, BanderaMexico	};; //nombres de fxid
+		for(int i=0; i<temas.length;i++) {
+			if(temas[i]!=null	) {
+				String css= archivosCss[i];
+				temas[i].setOnAction(e -> cambiarEstilo(css));
+			}
+		}
+
+		
 	}
 
-	private void cambiarEstilo() {
-		Scene escena = style.getScene();
-		int posicion = style.getSelectionModel().getSelectedIndex();
+	private void cambiarEstilo(String css) {
+		Scene escena = Buscar.getScene();
 
 		escena.getStylesheets().clear();
-		escena.getStylesheets().add(getClass().getResource(archivosCss[posicion]).toExternalForm());
+		escena.getStylesheets().add(getClass().getResource(css).toExternalForm());
 	}
 
 	//  Botón Buscar
