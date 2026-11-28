@@ -1,0 +1,165 @@
+/* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+/* #000000 FONDO
+ * #9C9C9C BORDES Y TEXTO
+ * #9C9C9C CUADRADOS
+ * */
+  .root { 
+  	-fx-font-family: 'Lucida Fax';
+}
+.MenuArriba{
+	-fx-background-color: #000000;
+	-fx-border-color:#9C9C9C;
+	-fx-border-width: 0 0 5 0;
+}
+.MenuArriba .label{
+		-fx-text-fill:#9C9C9C;
+
+}
+.panelIzq{
+	-fx-background-color: #000000;
+	-fx-border-color:#9C9C9C;
+	-fx-border-width: 0 5px 0 0;
+}
+.busqueda{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.origen{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.destino{
+
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.fecha{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.hora{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.horaComboBox{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+}
+.buscar{
+	 
+	-fx-background-color: #9C9C9C;
+	-fx-text-fill: #000000;
+	-fx-font-weight: bold;
+	-fx-background-radius: 6;
+	-fx-cursor: hand;
+	-fx-border-color:#9C9C9C;
+	-fx-border-width: 2px 2px 2px  2px;
+}
+.resultados{
+	-fx-background: #000000;
+	-fx-background-color: #000000;
+	-fx-background-radius: 6;
+	-fx-border-color:#9C9C9C;
+	-fx-border-width: 2 2 2 2;
+}
+.resultadosVBox{
+	-fx-background-color: #9C9C9C;
+}
+.resultadoLabel{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#000000;
+}
+.resultadoTextoIntroOrigyDest{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#000000;
+}
+.panelCentral{ /*sustituir por mapa*/
+	-fx-background: #000000;
+	-fx-background-color: #000000;
+}
+.panelCentralVBox{
+	-fx-background-color: #f4f4f4;
+}
+.panelDer{
+	-fx-background-color:  #000000;
+	-fx-border-color:#9C9C9C;
+	-fx-border-width: 0 0 0 5;
+
+}
+.filtros{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.movilidadRed{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.sin-transbordo{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.ordenar{
+	
+	-fx-font-size: 30px;
+	-fx-font-weight: bold;
+	-fx-text-fill:#9C9C9C;
+}
+.orden{
+	
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+}
+.linea1 SVGPath{
+	-fx-stroke:#ffce31;
+	
+}
+.linea2 SVGPath{
+	-fx-stroke:#00b500;
+	
+}
+.linea3 SVGPath{
+	-fx-stroke:#f47006;
+	
+}
+.rutaActiva SVGPath{
+	-fx-stroke:#ff5aac;
+}
+.rutaInactiva SVGPath{
+	-fx-stroke:#9b9b9b;
+}
+.textosEnMapa Text{
+	-fx-fill:#ffffff;
+}
+.texto1{/*Linea1 etc*/
+	-fx-fill:#ffffff;
+}
+.texto2{
+	-fx-fill:#ffffff;
+}
+.texto3{
+	-fx-fill:#ffffff;
+}
+.rect1{
+	-fx-stroke:#ffffff;
+}
+
