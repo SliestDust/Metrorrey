@@ -49,13 +49,13 @@
 				<Menu mnemonicParsing="false" text="Estilo de la aplicación">
 					<items>
 <!--  COLORES NEGROS  -->
-						<MenuItem fx:id="NegroyNaranja" mnemonicParsing="false" text="Negro y Naranja" />
-						<MenuItem mnemonicParsing="false" text="color3" />
-						<MenuItem mnemonicParsing="false" text="color4" />
+						<MenuItem fx:id="NegroyNaranja" mnemonicParsing="false" text="Negro y Gris" />
+						<MenuItem mnemonicParsing="false" text="Negro y Naranja" />
+						<MenuItem mnemonicParsing="false" text="Azul y Morado" />
  <!--COLORES BLANCOS--> <SeparatorMenuItem mnemonicParsing="false" />
-						<MenuItem fx:id="BanderMexico" mnemonicParsing="false" text="Bandera de Mexico" />
-						<MenuItem mnemonicParsing="false" text="color5" />
-						<MenuItem mnemonicParsing="false" text="color6" />
+						<MenuItem fx:id="BanderMexico" mnemonicParsing="false" text="Blanco y Gris" />
+						<MenuItem mnemonicParsing="false" text="Blanco y Azul" />
+						<MenuItem mnemonicParsing="false" text="Bandera de Mexico" />
 					</items>
 				</Menu>
 			</menus>
