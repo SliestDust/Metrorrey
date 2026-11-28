@@ -69,7 +69,7 @@ public class Frontend {
 	//  Leer las estaciones del csv
 
 	private void cargarEstaciones() {
-		try (FileInputStream fis = new FileInputStream("Estaciones.csv");
+		try (FileInputStream fis = new FileInputStream("tablas/Estaciones.csv");
 				Scanner sc = new Scanner(fis, "ISO-8859-1")) {
             
 			sc.nextLine(); // se salta las cabeceras
