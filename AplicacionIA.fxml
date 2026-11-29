@@ -268,7 +268,7 @@
                                 <Circle id="Estacion_SanBernabe" centerX="136.93996" centerY="198.46519" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_UnidadModelo" centerX="207.57271" centerY="268.61624" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_Aztlan" centerX="274.62729" centerY="335.8085" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
-                                <Circle id="Estacion_Peniteniana" centerX="331.8992" centerY="410.0943" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Penitenciaria" centerX="331.8992" centerY="410.0943" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_AlfonsoReyes" centerX="332.09384" centerY="486.6051" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_Mitras" centerX="331.85056" centerY="556.59595" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_SimonBolivar" centerX="332.0452" centerY="637.12085" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
@@ -285,7 +285,7 @@
                                     <Scale x="1" y="-1" />
                                  </transforms>
                                 </Circle>
-                                <Circle id="Estacion_FelixUGomez" centerX="829.40167" centerY="739.10278" fill="#ffffff" radius="10" stroke="#000000" strokeWidth="2.00392" />
+                                <Circle id="Estacion_FelixUrestiGomez" centerX="829.40167" centerY="739.10278" fill="#ffffff" radius="10" stroke="#000000" strokeWidth="2.00392" />
                                 <Circle id="Estacion_ParqueFundidora" centerX="931.09167" centerY="739.24872" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_YGriega" centerX="1026.5061" centerY="739.1684" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
                                 <Circle id="Estacion_EloyCavazos" centerX="1119.729" centerY="761.19238" fill="#ffffff" radius="10" stroke="#ffce31" strokeWidth="2.00392" />
