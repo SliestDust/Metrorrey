@@ -8,7 +8,7 @@ public class GrafoAEstrella extends DefaultUndirectedWeightedGraph<Estacion, Ari
         super(AristaAEstrella.class);
     }
 
-    public void conectarVertices(Estacion origen, Estacion destino, double paramreal, double heuristica){
+    public void conectarVertices(Estacion origen, Estacion destino,  double heuristica, double paramreal){
         if(!this.containsVertex(origen))
         this.addVertex(origen);
         if(!this.containsVertex(destino))
