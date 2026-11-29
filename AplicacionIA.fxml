@@ -48,14 +48,14 @@
 				</Menu>
 				<Menu mnemonicParsing="false" text="Estilo de la aplicación">
 					<items>
-<!--  COLORES NEGROS  -->
-						<MenuItem fx:id="NegroyNaranja" mnemonicParsing="false" text="Negro y Gris" />
-						<MenuItem mnemonicParsing="false" text="Negro y Naranja" />
-						<MenuItem mnemonicParsing="false" text="Azul y Morado" />
- <!--COLORES BLANCOS--> <SeparatorMenuItem mnemonicParsing="false" />
-						<MenuItem fx:id="BanderMexico" mnemonicParsing="false" text="Blanco y Gris" />
-						<MenuItem mnemonicParsing="false" text="Blanco y Azul" />
-						<MenuItem mnemonicParsing="false" text="Bandera de Mexico" />
+					<!--  COLORES NEGROS  -->
+						<MenuItem fx:id="NegroyGris" mnemonicParsing="false" text="Negro y Gris" />
+						<MenuItem fx:id="NegroyNaranja" mnemonicParsing="false" text="Negro y Naranja" />
+						<MenuItem fx:id="AzulyMorado" mnemonicParsing="false" text="Azul y Morado" />
+					 <!--COLORES BLANCOS--> <SeparatorMenuItem mnemonicParsing="false" />
+						<MenuItem fx:id="BlancoyGris" mnemonicParsing="false" text="Blanco y Gris" />
+						<MenuItem fx:id="BlancoyAzul" mnemonicParsing="false" text="Blanco y Azul" />
+						<MenuItem fx:id="BanderaMexico" mnemonicParsing="false" text="Bandera de Mexico" />
 					</items>
 				</Menu>
 			</menus>
@@ -93,7 +93,7 @@
 									<children>
 										<Label styleClass="fecha" text="Fecha">
 										</Label>
-										<DatePicker fx:id="Fecha" maxWidth="1.7976931348623157E308" minHeight="35.0" prefHeight="34.0" prefWidth="174.0" />
+										<DatePicker fx:id="fecha" maxWidth="1.7976931348623157E308" minHeight="35.0" prefHeight="34.0" prefWidth="174.0" />
 									</children>
 								</VBox>
 								<VBox spacing="4.0" HBox.hgrow="NEVER">
@@ -325,7 +325,7 @@
                                     <Font size="18.4642" />
                                  </font>
                                 </Text>
-                               <Text id="text78663" layoutX="6.0" layoutY="1.0" stroke="transparent" strokeWidth="0.288503" text="Félix &#10;U.Gómez" x="837.55585" y="766.27924">
+                               <Text id="text78663" layoutX="6.0" layoutY="1.0" stroke="transparent" strokeWidth="0.288503" text="Félix Uresti&#10;Gómez" x="837.55585" y="766.27924">
                                    <font>
                                     <Font size="18.4642" />
                                  </font>
@@ -422,7 +422,7 @@
                                     <Font size="18.4642" />
                                  </font>
                                </Text>
-                               <Text id="text38357" layoutX="-21.0" layoutY="-2.0" stroke="transparent" strokeWidth="0.288503" text="Peniteniana" x="213.04298" y="417.82913">
+                               <Text id="text38357" layoutX="-21.0" layoutY="-2.0" stroke="transparent" strokeWidth="0.288503" text="Penitenciaría" x="213.04298" y="417.82913">
                                    <font>
                                     <Font size="18.4642" />
                                  </font>
