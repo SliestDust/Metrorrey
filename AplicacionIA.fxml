@@ -172,14 +172,14 @@
 <!--							RESULTADOS							-->
 						<ScrollPane fitToHeight="true" fitToWidth="true" styleClass="resultados" VBox.vgrow="ALWAYS">
 							<content>
-								<VBox spacing="10.0" styleClass="resultadosVBox">
+								<VBox fx:id="ResultadosVBox" spacing="10.0" styleClass="resultadosVBox">
 									<padding>
 										<Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
 									</padding>
 									<children>
 										<Label styleClass="resultadoLabel" text="Resultados">
 										</Label>
-										<Label styleClass="resultadoTextoIntroOrigyDest" text="Introduce origen y destino para buscar" wrapText="true">
+										<Label fx:id="MensajeResultados" styleClass="resultadoTextoIntroOrigyDest" text="Introduce origen y destino para buscar" wrapText="true">
 										</Label>
 									</children>
 								</VBox>
