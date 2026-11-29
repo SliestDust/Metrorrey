@@ -622,28 +622,6 @@
 				</VBox>
          </right>
       </BorderPane>
-
-<!--							lo de abajo							-->
-<!--
-		<HBox alignment="CENTER_LEFT" spacing="5.0" VBox.vgrow="NEVER">
-			<children>
-				<Label maxHeight="1.7976931348623157E308" maxWidth="-1.0" text="Left status" textFill="#9f9f9f" HBox.hgrow="ALWAYS">
-					<font>
-						<Font size="11.0" />
-					</font>
-				</Label>
-				<Pane HBox.hgrow="ALWAYS" />
-				<Label maxWidth="-1.0" text="Right status" textFill="#9f9f9f" HBox.hgrow="NEVER">
-					<font>
-						<Font size="11.0" />
-					</font>
-				</Label>
-			</children>
-			<padding>
-				<Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
-			</padding>
-		</HBox>
-	-->
 	</children>
 
 </VBox>
