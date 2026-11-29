@@ -4,6 +4,7 @@ import java.io.FileInputStream;
 import java.text.Normalizer;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 import javafx.fxml.FXML;
@@ -36,6 +37,8 @@ public class Frontend {
 	@FXML private MenuItem BlancoyGris;
 	@FXML private MenuItem BlancoyAzul;
 	@FXML private MenuItem BanderaMexico;
+	@FXML private MenuItem PesoMexicano;     // menú Ajustes > Divisa
+	@FXML private MenuItem Dolar;            // menú Ajustes > Divisa
 	@FXML private Group Mapa;                // el Group del Mapa
 
 	// ---------- datos ----------
@@ -48,6 +51,9 @@ public class Frontend {
 
 	private String[] archivosCss = {"ONegroGris.css", "ONegroNaranja.css","OAzulMorado.css","CBlancoGris.css","CBlancoAzul.css","CMexico.css"};
 
+	private String divisa = "MXN";                // "MXN" = pesos mexicanos, "USD" = dólares
+	private final double PESOS_POR_DOLAR = 18.0;  // tipo de cambio: cuántos pesos vale 1 dólar (hay que actualizarlo a mano)
+	
 	@FXML
 	public void initialize() {
 
@@ -67,6 +73,7 @@ public class Frontend {
 			prepararMapa();
 		}
 		prepararEstilos();
+		prepararDivisa();
 	}
 
 	//  Leer las estaciones del csv
@@ -213,6 +220,43 @@ public class Frontend {
 
 		escena.getStylesheets().clear();
 		escena.getStylesheets().add(getClass().getResource(css).toExternalForm());
+	}
+
+	//---PARTE_DIVISA---
+ 
+	private void prepararDivisa() {
+		if (PesoMexicano != null) {
+			PesoMexicano.setOnAction(e -> cambiarDivisa("MXN"));
+		}
+		if (Dolar != null) {
+			Dolar.setOnAction(e -> cambiarDivisa("USD"));
+		}
+		marcarDivisa();
+	}
+ 
+	private void cambiarDivisa(String nueva) {
+		divisa = nueva;
+		marcarDivisa();
+		// aquí se actualizarán los precios que se estén mostrando (todavía no hay ninguno)
+		// FALTA HACER
+	}
+ 
+	// pone una palomita delante de la divisa elegida en el menú
+	private void marcarDivisa() {
+		if (PesoMexicano != null) {
+			PesoMexicano.setText(divisa.equals("MXN") ? "✓ Peso Mexicano" : "Peso Mexicano");
+		}
+		if (Dolar != null) {
+			Dolar.setText(divisa.equals("USD") ? "✓ Dolar" : "Dolar");
+		}
+	}
+
+	// recibe un precio en pesos (como lo dará el backend) y devuelve el texto en la divisa elegida
+	public String formatearPrecio(double pesos) {
+		if (divisa.equals("USD")) {
+			return String.format(Locale.US, "US$ %.2f", pesos / PESOS_POR_DOLAR);
+		}
+		return String.format(Locale.US, "$ %.2f MXN", pesos);
 	}
 
 	//  Botón Buscar
