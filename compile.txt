@@ -1,0 +1,1 @@
+javac -cp .:./libs/jgrapht-core-1.5.3.jar --module-path ./libs/javafx-sdk-27.0.1.1/lib/ --add-modules javafx.controls,javafx.fxml -d bin/ *.java
