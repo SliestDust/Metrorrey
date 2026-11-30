@@ -143,11 +143,12 @@ public class Backend {
 		}
 		System.out.println(recorr.get(0).getEstacion().getNombre());
 	}
+	
 
 	private static void crearGrafo() throws Exception {
 		grafo = new GrafoAEstrella();
 		String row;
-		try (FileInputStream fis = new FileInputStream("src/main/java/Metrorrey/tablas/Estaciones.csv");
+		try (FileInputStream fis = new FileInputStream("tablas/Estaciones.csv");
 				Scanner sc = new Scanner(fis, "ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
@@ -157,7 +158,7 @@ public class Backend {
 				longitud++;
 			}
 		}
-		try (FileInputStream fis = new FileInputStream("src/main/java/Metrorrey/tablas/Conexiones.csv");
+		try (FileInputStream fis = new FileInputStream("tablas/Conexiones.csv");
 				Scanner sc = new Scanner(fis, "ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
@@ -184,6 +185,50 @@ public class Backend {
 		}
 		System.out.println("Error en el excel, estacion no encontrada: " + estacion);
 		return -1;
+	}
+
+
+	// funcion que se llama desde Frontend para obtener el camino mas corto, devuelve lo que se tarda, 
+	// seguido de las estaciones que estan en el camino
+	public Pair<Integer, ArrayList<Nodo>> calcularRutaYTiempo (String or, String ds, java.time.LocalTime horaSalida, boolean[] opciones){
+		try {crearGrafo();} // CAMBIAR, solo se debería llamar 1 vez en inicializacion de grafo
+		catch (Exception e){
+			System.out.println("Error al crearGrafo, ABORTANDO");
+		}
+		boolean existe = true;
+		int origen;
+		int destino;
+		origen = buscarEstacion(or);
+		destino = buscarEstacion(ds);
+		if (origen == -1 || destino == -1) {
+			existe = false;
+		}
+		if (!existe) {
+			System.out.println("Error una de las estaciones no existe");
+		} else {
+			valoresHeuristicos(estaciones[buscarEstacion(ds)], grafo, null, nodos);
+			nodos.clear();
+			imprimir(estaciones[buscarEstacion(ds)], grafo);
+		}
+		Nodo nodo = calcularAEstrella(grafo, estaciones[origen], estaciones[destino], null, 0);
+		System.out.println("\n");
+		System.out.println("El tiempo en llegar a " + ds + " desde " + or + " sera de:");
+		int tiempo = nodo.getPeso();
+		if ((tiempo % 60) != 0) {
+			int minutos = tiempo / 60;
+			int segundos = tiempo % 60;
+			System.out.println(minutos + " minutos " + segundos + " segundos");
+		} else {
+			System.out.println(tiempo / 60 + " minutos");
+		}
+		imprimirCamino(nodo);
+
+		ArrayList<Nodo> recorr = new ArrayList<>();
+		while (nodo != null) {
+			recorr.addLast(nodo);
+			nodo = nodo.getPadre();
+		}
+		return new Pair<Integer, ArrayList<Nodo>>(tiempo, recorr);
 	}
 
 	public static void main(String[] args) throws Exception {

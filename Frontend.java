@@ -54,6 +54,9 @@ public class Frontend {
 	private String divisa = "MXN";                // "MXN" = pesos mexicanos, "USD" = dólares
 	private final double PESOS_POR_DOLAR = 18.0;  // tipo de cambio: cuántos pesos vale 1 dólar (hay que actualizarlo a mano)
 	
+
+	// Vars para Backend TEMPORAL CAMBIAR
+	private Backend back;
 	@FXML
 	public void initialize() {
 
@@ -74,6 +77,9 @@ public class Frontend {
 		}
 		prepararEstilos();
 		prepararDivisa();
+
+		// Temporal hasta saber donde poner, creacion del Backend para llamadas posteriores CAMBIAR
+		back = new Backend();
 	}
 
 	//  Leer las estaciones del csv
@@ -272,6 +278,8 @@ public class Frontend {
 
     private void alBuscar() {
 		System.out.println("Buscar de " + getOrigen() + " a " + getDestino());
+		back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
+
 	}
 
 	public String getOrigen() {
