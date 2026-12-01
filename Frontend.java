@@ -29,6 +29,8 @@ public class Frontend {
 	// ---------- elementos del FXML (los fx:id tienen que llamarse igual) ----------
 	@FXML private TextField Origen;
 	@FXML private TextField Destino;
+	@FXML private TextField Horas;
+	@FXML private TextField Minutos;
 	@FXML private DatePicker fecha;
 	@FXML private Button Buscar;
 	@FXML private MenuItem NegroyGris;
@@ -206,6 +208,24 @@ public class Frontend {
 			escribir(Destino, name);
 		}
 	}
+	// lee las horas, valor por defecto es 00:00
+	private int leeHoras() {
+		if (Horas.getText().isEmpty() || Integer.parseInt(Horas.getText()) >23) {
+			return 0;
+		}
+		else {
+			return Integer.parseInt(Horas.getText());
+		}
+	}
+	//lee minutos, quizas se puede hacer una funcion auxiliar(Textfield, 59 o 23) 
+	private int leeMinutos() {
+		if (Minutos.getText().isEmpty() || Integer.parseInt(Minutos.getText()) >59) {
+			return 0;
+		}
+		else {
+			return Integer.parseInt(Minutos.getText());
+		}
+	}
 
 	//---PARTE_ESTILOS---
 
@@ -290,6 +310,12 @@ public class Frontend {
 	}
 	public LocalDate getFecha() {
 		return fecha.getValue();
+	}
+	public int getHora() {
+		return leeHoras();
+	}
+	public int getMinutos() {
+		return leeMinutos();
 	}
 
 	private void escribir(TextField campo, String texto) {
