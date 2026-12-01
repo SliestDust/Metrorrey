@@ -194,7 +194,7 @@
          <center>
 
 <!--							MAPA							-->
-				<ScrollPane fitToHeight="true" fitToWidth="true" styleClass="panelCentral" BorderPane.alignment="CENTER">
+				<ScrollPane pannable ="true" fitToHeight="true" fitToWidth="true" styleClass="panelCentral" BorderPane.alignment="CENTER">
                <content>
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
