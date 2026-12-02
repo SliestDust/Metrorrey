@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.PriorityQueue;
 import java.util.Scanner;
 import java.util.Arrays;
+import java.time.Duration;
 import java.time.LocalTime;
 import java.io.*;
 
@@ -165,7 +166,7 @@ public class Backend {
 		return;
 	}
 
-	private static Nodo calcularAEstrella(GrafoAEstrella grafo, Estacion origen, Estacion fin, Nodo padre,int realsum) {
+	private static Nodo calcularAEstrella(GrafoAEstrella grafo, Estacion origen, Estacion fin, Nodo padre,int realsum, boolean minusvalido, LocalTime hora) {
 		Nodo node = padre;
 		if (padre == null) {
 			// creacion del primer padre de todos
@@ -181,6 +182,7 @@ public class Backend {
 			double vr = grafo.getParamReal(posible, origen);
 			// valor de la función A*
 			int vf = vh + (int) vr;
+			vf = tiempoExtra(vf, posible, node, minusvalido, hora);
 			int valorYaContenido=0;
 			// este if se usa para no añadir a la pila nodos cuyo nuevo resultado es mayor que el que ya presentan
 			if (visitadas.containsKey(posible.getNombre())) {
@@ -202,16 +204,77 @@ public class Backend {
 		Estacion proximaMenorEstacion = proximaMenorPeso.getEstacion();
 		int h = mapaHeuristico.get(proximaMenorEstacion.getNombre());
 		int tiempoReal = proximaMenorPeso.getPeso() - h;
-		return calcularAEstrella(grafo, proximaMenorEstacion, fin, proximaMenorPeso, tiempoReal);
+		return calcularAEstrella(grafo, proximaMenorEstacion, fin, proximaMenorPeso, tiempoReal, minusvalido, hora);
 
 	}
+
+	private static int getIndice(Estacion estacion, int linea){
+		int indice = 0;
+		for (int i = 0; i < longitud; i++) {
+			if (estacionesLinea[linea][i] == estacion) {
+				indice = i;
+			}
+		}
+		return indice;
+	}
+	
+	private static int tiempoExtra(int vf, Estacion actual, Nodo padre, boolean minusvalido, LocalTime hora){
+		if(padre.getPadre() == null){
+			return vf;
+		}
+
+		Estacion abuelo = padre.getPadre().getEstacion();
+		boolean abuelineas[] = abuelo.getLinea();
+		boolean actulineas[] = actual.getLinea();
+		int i = 0;
+		boolean nuevotiempo = false;
+		//3 hardcodeado porque solo pueden 3 líneas siempre
+		while(i < 3 && !nuevotiempo){
+			if(abuelineas[i] != actulineas[i] && minusvalido && !actual.getDiscapacitados()){
+				nuevotiempo = true;
+				int linea = 0;
+				while(linea < 3 && actulineas[linea]){
+					linea++;
+				}
+				int actuindice = getIndice(actual, linea);
+				int padreindice = getIndice(padre.getEstacion(), linea);
+				boolean direccion = padreindice < actuindice;
+				LocalTime llegadaestacion = hora.plusMinutes(5);
+				LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
+				int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
+				if(diferencia < 0){
+					diferencia += 24*60*60;
+				}
+				vf += diferencia;
+			}
+			else if(abuelineas[i] != actulineas[i]){
+				nuevotiempo = true;
+				int linea = 0;
+				while(linea < 3 && actulineas[linea]){
+					linea++;
+				}
+				int actuindice = getIndice(actual, linea);
+				int padreindice = getIndice(padre.getEstacion(), linea);
+				boolean direccion = padreindice < actuindice;
+				LocalTime llegadaestacion = hora.plusSeconds(45);
+				LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
+				int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
+				if(diferencia < 0){
+					diferencia += 24*60*60;
+				}
+				vf += diferencia;
+			}
+		}
+		return vf;
+	}
+
 	/*
 	 * Funcion que devuelve la hora de llegada del siguiente tren, tiene como parametros la hora actual, la estacion en la que se esta
 	 * , la linea para la que se quiere el tren y la direccion en la que se espera
 	 * direccion sera true si sigue el recorrido de la linea y false en caso contrario 
 	 * Recorridos: Talleres->Exposicion, Sendero -> General I. Zaragoza, General I. Zaragoza -> Hospital
 	 */
-	private LocalTime sigTren(LocalTime horaActual, Estacion estacion, int linea, boolean direccion){
+	private static LocalTime sigTren(LocalTime horaActual, Estacion estacion, int linea, boolean direccion){
 		if(grafo == null){
 			System.out.println("Error, llamada a siguiente tren antes de la inicializacion del grafo");
 			return null;
