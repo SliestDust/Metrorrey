@@ -56,20 +56,25 @@ public class Backend {
 	}
 
 	private void inicializarTiempos(){
+
 		tiempoHastaEstacion = new int [3][];
 		estacionesLinea = new Estacion [3][];
 		longitudLineas = new int[3];
 		Estacion cursor;
 		int i = 0;
 		int j = 0;
+		estacionesLinea[2] = new Estacion[MAX_ESTACIONES_POR_LINEA];
 		while(!estaciones[j].getNombre().equals("Sendero")){
+		System.out.println(estaciones[j].getNombre()+"11");
 			estacionesLinea[2][i] = estaciones[j];
 			j++;
 			i++;
 		}
 		longitudLineas[2] = i;
 		i = 0;
+		estacionesLinea[1] = new Estacion[MAX_ESTACIONES_POR_LINEA];
 		while(!estaciones[j].getNombre().equals("General I. Zaragoza")){
+		System.out.println(estaciones[j].getNombre()+"22");
 			estacionesLinea[1][i] = estaciones[j];
 			j++;
 			i++;
@@ -78,6 +83,7 @@ public class Backend {
 		j++;
 		longitudLineas[1] = i+1;
 		i = 0;
+		estacionesLinea[0] = new Estacion[MAX_ESTACIONES_POR_LINEA];
 		while(estaciones[j] != null){
 			estacionesLinea[0][i] = estaciones[j];
 			i++;
@@ -268,6 +274,8 @@ public class Backend {
 					longitud++;
 				} else {
 					estaciones[pos].addLinea(sc.next());
+					estaciones[longitud] = estaciones[pos];
+					longitud++;
 					sc.next(); // deshechamos valores repetidos
 					sc.next(); 
 				}	
