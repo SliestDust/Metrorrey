@@ -6,6 +6,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.PriorityQueue;
 import java.util.Scanner;
+import java.util.Arrays;
+import java.time.LocalTime;
 import java.io.*;
 
 import org.jgrapht.Graphs;
@@ -26,6 +28,7 @@ public class Backend {
 
 	// Constantes para la lectura del programa
 	final static int MAX_ESTACIONES = 100;
+	final static int MAX_ESTACIONES_POR_LINEA = 20;
 	static int longitud = 0;
 	// Array para guardar la tabla de estaciones,
 	static Estacion estaciones[] = new Estacion[MAX_ESTACIONES];
@@ -33,10 +36,67 @@ public class Backend {
 	static ArrayList<String> recorrido = new ArrayList<>();
 	static PriorityQueue<Nodo> listaEstaciones = new PriorityQueue<>();
 
+	// Array para guardar tiempo que tardan los trenes desde que salen hasta una cierta estacion,
+	static int tiempoHastaEstacion[][];
+	static int longitudLineas [];
+	static Estacion estacionesLinea[][];
+
+	// Array para los horarios de los trenes
+	static LocalTime franjas[][];
+	static int frequencia[][];
+
 	public Backend(){
+
 		try {crearGrafo();} // CAMBIAR, solo se debería llamar 1 vez en inicializacion de grafo
 		catch (Exception e){
 			System.out.println("Error al crearGrafo, ABORTANDO");
+		}
+		inicializarTiempos();
+	}
+
+	private void inicializarTiempos(){
+		tiempoHastaEstacion = new int [3][];
+		estacionesLinea = new Estacion [3][];
+		longitudLineas = new int[3];
+		Estacion cursor;
+		int i = 0;
+		int j = 0;
+		while(!estaciones[j].getNombre().equals("Sendero")){
+			estacionesLinea[2][i] = estaciones[j];
+			j++;
+			i++;
+		}
+		longitudLineas[2] = i;
+		i = 0;
+		while(!estaciones[j].getNombre().equals("General I. Zaragoza")){
+			estacionesLinea[1][i] = estaciones[j];
+			j++;
+			i++;
+		}
+		estacionesLinea[1][i] = estaciones[j];
+		j++;
+		longitudLineas[1] = i+1;
+		i = 0;
+		while(estaciones[j] != null){
+			estacionesLinea[0][i] = estaciones[j];
+			i++;
+			j++;
+		}
+		longitudLineas[0] = i;
+		inicializarTiemposAux(1, estaciones[buscarEstacion("Talleres")], estaciones[buscarEstacion("Exposición")]);
+		inicializarTiemposAux(2, estaciones[buscarEstacion("Sendero")], estaciones[buscarEstacion("General I. Zaragoza")]);
+		inicializarTiemposAux(3, estaciones[buscarEstacion("General I. Zaragoza")], estaciones[buscarEstacion("Hospital Metropolitano")]);
+	}
+
+	private void inicializarTiemposAux(int linea, Estacion origen, Estacion fin){
+		int horario[] = tiempoHastaEstacion[linea-1];
+		horario = new int [MAX_ESTACIONES_POR_LINEA];
+		int i = 1;
+		double acum = 0;
+		while(estacionesLinea[linea-1][i] != fin){
+			acum += grafo.getEdge(estacionesLinea[linea-1][i-1],estacionesLinea[linea-1][i]).getParamReal();
+			horario[i] = (int)acum;
+			i++;
 		}
 	}
 
@@ -135,6 +195,45 @@ public class Backend {
 		return calcularAEstrella(grafo, proximaMenorEstacion, fin, proximaMenorPeso, tiempoReal);
 
 	}
+	/*
+	 * Funcion que devuelve la hora de llegada del siguiente tren, tiene como parametros la hora actual, la estacion en la que se esta
+	 * , la linea para la que se quiere el tren y la direccion en la que se espera
+	 * direccion sera true si sigue el recorrido de la linea y false en caso contrario 
+	 * Recorridos: Talleres->Exposicion, Sendero -> General I. Zaragoza, General I. Zaragoza -> Hospital
+	 */
+	private LocalTime sigTren(LocalTime horaActual, Estacion estacion, int linea, boolean direccion){
+		if(grafo == null){
+			System.out.println("Error, llamada a siguiente tren antes de la inicializacion del grafo");
+			return null;
+		} 
+		LocalTime horaSig = horaActual;
+		int indice = 0;
+		for (int i = 0; i < longitud; i++) {
+			if (estacionesLinea[linea][i] == estacion) {
+				indice = i;
+			}
+		}
+		if (!estacionesLinea[linea][indice].getNombre().equalsIgnoreCase(estacion.getNombre())) {
+			System.out.println("Error, estación no encontrada al buscar proximo tren");
+			return null;
+		}
+		int secDesdeSalida = (direccion)?tiempoHastaEstacion[linea][indice]:tiempoHastaEstacion[linea][longitudLineas[linea]-1]-tiempoHastaEstacion[linea][indice];
+		LocalTime horaSalidaTren = horaActual.minusSeconds(secDesdeSalida);
+		LocalTime SalidaReal = null;
+		int i = 0;
+		while(franjas[linea][i*2]!=null  && (horaSalidaTren.isBefore(franjas[linea][i*2]) || horaSalidaTren.isAfter(franjas[linea][i*2+1]))){
+			i++;
+		}
+		if(franjas[linea][i*2]==null){
+			SalidaReal = franjas[linea][0];
+		} else {
+			SalidaReal = franjas[linea][i*2];
+			while(SalidaReal.isBefore(horaSalidaTren)){
+				SalidaReal.plusMinutes(frequencia[linea][i]);
+			}
+		}
+		return SalidaReal;
+	}
 
 	private static void imprimirCamino(Nodo nodo) {
 		ArrayList<Nodo> recorr = new ArrayList<>();
@@ -189,10 +288,36 @@ public class Backend {
 				sc.next();
 				grafo.conectarVertices(aux1, aux2, Double.parseDouble(sc.next()), Double.parseDouble(sc.next()));
 			}
+		}
+		try (FileInputStream fis = new FileInputStream("tablas/Horarios.csv"); Scanner sc = new Scanner(fis, "ISO-8859-1");) {
+			sc.nextLine(); // se salta las cabeceras
+			sc.useDelimiter("[;\n]");
+			int h1, h2, m1, m2, t;
+			sc.nextLine();
+			sc.nextLine();
+			int i = 0;
+			int j = 0;
+			while (sc.hasNext()) {
+				h1 = sc.nextInt();
+				if(h1 == -1){
+					sc.nextLine();
+					sc.nextLine();
+					i++;
+					continue;
 				}
-
+				m1 = sc.nextInt();
+				h2 = sc.nextInt();
+				m1 = sc.nextInt();
+				t = sc.nextInt();
+				franjas[i][j] = LocalTime.of(h1,m1);
+				frequencia[i][j/2] = t;
+				j++;
+				franjas[i][j] = LocalTime.of(h1,m1);
+				j++;
+			}
+		}
+		System.out.println(Arrays.toString(estaciones));
 	}
-
 	private static int buscarEstacion(String estacion) {
 		for (int i = 0; i < longitud; i++) {
 			if (estaciones[i].getNombre().equalsIgnoreCase(estacion)) {
@@ -202,7 +327,7 @@ public class Backend {
 		//System.out.println("Error en el excel, estacion no encontrada: " + estacion);
 		return -1;
 	}
-
+	
 
 	// funcion que se llama desde Frontend para obtener el camino mas corto, devuelve lo que se tarda, 
 	// seguido de las estaciones que estan en el camino
