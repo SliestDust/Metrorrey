@@ -6,8 +6,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Scanner;
+import java.time.LocalTime.*;
 import java.time.LocalTime;
-
 import javafx.fxml.FXML;
 import javafx.geometry.Side;
 import javafx.scene.Cursor;
@@ -362,7 +362,7 @@ public class Frontend {
 		nuevaBusqueda(); // quita los resultados de la búsqueda anterior
 
 		try {
-			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), LocalTime.of(getHora(), getMinutos()), new boolean[]{getMovilidad});
+			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), LocalTime.of(getHora(), getMinutos()), new boolean[]{getMovilidad()});
 			int segundos = resultado.getKey();          // tiempo total, en segundos
 			int estacionesRuta = resultado.getValue().size(); // estaciones del recorrido
 			ArrayList<Nodo> ruta =resultado.getValue();
