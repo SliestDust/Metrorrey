@@ -78,14 +78,14 @@
 <!--							BUSQUEDA							-->
 						<Label styleClass="origen" text="Origen">
 						</Label>
-						<TextField fx:id="Origen" prefHeight="45.0" promptText="Insertar Origen..." />
+						<TextField fx:id="Origen" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="45.0" promptText="Insertar Origen..." />
 
 						<Label styleClass="destino" text="Destino">
 							<VBox.margin>
 								<Insets top="10.0" />
 							</VBox.margin>
 						</Label>
-						<TextField fx:id="Destino" prefHeight="45.0" promptText="Insertar Destino..." />
+						<TextField fx:id="Destino" maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="45.0" promptText="Insertar Destino..." />
 <!--							FECHAyHORA							-->
 						<HBox maxWidth="1.7976931348623157E308" prefHeight="30.0" prefWidth="292.0" spacing="10.0">
 							<children>
@@ -123,7 +123,7 @@
 						</HBox>
 
                                           <!--							BUSCAR							-->
-						<Button fx:id="Buscar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="42.0" prefWidth="292.0" styleClass="buscar" text="Buscar" VBox.vgrow="NEVER">
+						<Button fx:id="Buscar" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" prefHeight="42.0" prefWidth="292.0" styleClass="buscar" text="Buscar" VBox.vgrow="NEVER">
 							<VBox.margin>
 								<Insets top="20.0" />
 							</VBox.margin>
@@ -562,7 +562,7 @@
 						</Label>
 						<CheckBox fx:id="MovilidadReducida" mnemonicParsing="false" styleClass="movilidadRed" text="Movilidad reducida">
 						</CheckBox>
-						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" styleClass="sin-transbordo" text="Mínimos transbordos">
+						<CheckBox fx:id="MenosTransbordo" mnemonicParsing="false" styleClass="sin-transbordo" text="Mínimos transbordos">
 						</CheckBox>
 						<Separator />
 						<Label styleClass="ordenar" text="Ordenar por">
