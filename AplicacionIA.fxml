@@ -562,7 +562,7 @@
 						</Label>
 						<CheckBox fx:id="MovilidadReducida" mnemonicParsing="false" styleClass="movilidadRed" text="Movilidad reducida">
 						</CheckBox>
-						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" styleClass="sin-transbordo" text="Sin transbordo">
+						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" styleClass="sin-transbordo" text="Mínimos transbordos">
 						</CheckBox>
 						<Separator />
 						<Label styleClass="ordenar" text="Ordenar por">
