@@ -585,7 +585,3 @@ public class Frontend {
 		return sinTildes.toLowerCase().replaceAll("[^a-z0-9]", "");
 	}
 }
-		String sinTildes = Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
-		return sinTildes.toLowerCase().replaceAll("[^a-z0-9]", "");
-	}
-}
