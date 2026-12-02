@@ -144,11 +144,19 @@
 	-fx-stroke:#f47006;
 	
 }
-.rutaActiva SVGPath{
+Group SVGPath.rutaActiva {
 	-fx-stroke:#ff5aac;
 }
-.rutaInactiva SVGPath{
+Group SVGPath.rutaInactiva {
 	-fx-stroke:#9b9b9b;
+}
+.estacionActiva {
+	-fx-stroke:#ff5aac;
+	-fx-stroke-width:4;
+}
+.estacionInactiva {
+	-fx-stroke:#9b9b9b;
+	-fx-opacity:0.6;
 }
 .textosEnMapa Text{
 	-fx-fill:#ffffff;
