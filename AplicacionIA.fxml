@@ -263,7 +263,7 @@
                                 <Circle id="Estacion_SantaLucia" centerX="828.8172" centerY="989.01483" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
                                 <Circle id="Estacion_ColoniaObrera" centerX="829.22986" centerY="871.83264" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
                                 <Circle id="Estacion_Metalurgicos" centerX="829.95251" centerY="620.02515" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
-                                <Circle id="Estacion_ColoniaModerna" centerX="854.62061" centerY="513.43958" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
+                                <Circle id="Estacion_Moderna" centerX="854.62061" centerY="513.43958" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
                                 <Circle id="Estacion_RuizCortines" centerX="929.17542" centerY="440.02011" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
                                 <Circle id="Estacion_LosAngeles" centerX="999.54993" centerY="370.24545" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
                                 <Circle id="Estacion_HospitalMetropolitano" centerX="1065.5554" centerY="304.41425" fill="#ffffff" radius="10" stroke="#f47006" strokeWidth="2.00392" />
@@ -305,7 +305,7 @@
                                     <Font size="18.4642" />
                                  </font>
                                </Text>
-                               <Text id="text158438" layoutX="-1.0" layoutY="6.0" stroke="transparent" strokeWidth="0.288503" text="Colonia &#10;Moderna" x="860.67572" y="536.18103">
+                               <Text id="text158438" layoutX="-1.0" layoutY="6.0" stroke="transparent" strokeWidth="0.288503" text="Moderna" x="860.67572" y="536.18103">
                                    <font>
                                     <Font size="18.4642" />
                                  </font>
