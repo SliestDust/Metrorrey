@@ -42,14 +42,15 @@ public class Backend {
 	static Estacion estacionesLinea[][];
 
 	// Array para los horarios de los trenes
-	static LocalTime franjas[][];
-	static int frequencia[][];
+	static LocalTime franjas[][] = new LocalTime[3][];
+	static int frequencia[][] = new int[3][];
 
-	public Backend(){
+	public Backend() throws Exception {
 
 		try {crearGrafo();} // CAMBIAR, solo se debería llamar 1 vez en inicializacion de grafo
 		catch (Exception e){
 			System.out.println("Error al crearGrafo, ABORTANDO");
+			throw e;
 		}
 		inicializarTiempos();
 	}
@@ -291,28 +292,39 @@ public class Backend {
 		}
 		try (FileInputStream fis = new FileInputStream("tablas/Horarios.csv"); Scanner sc = new Scanner(fis, "ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
-			sc.useDelimiter("[;\n]");
+			sc.useDelimiter("[:;\n]");
 			int h1, h2, m1, m2, t;
-			sc.nextLine();
-			sc.nextLine();
+			//sc.nextLine();
+			System.out.println(sc.nextLine());
 			int i = 0;
 			int j = 0;
+			for(int k = 0; k < 3; k++){
+				franjas[k] = new LocalTime[20];
+				frequencia[k] = new int[10];
+			}
 			while (sc.hasNext()) {
-				h1 = sc.nextInt();
+				h1 = sc.nextInt();	
+				System.out.println(h1);
 				if(h1 == -1){
 					sc.nextLine();
 					sc.nextLine();
 					i++;
+					j = 0;
 					continue;
 				}
 				m1 = sc.nextInt();
+				System.out.println(m1);
 				h2 = sc.nextInt();
-				m1 = sc.nextInt();
-				t = sc.nextInt();
+				System.out.println(h2);
+				m2 = sc.nextInt();
+				System.out.println(m2);
+				t = Integer.parseInt(sc.next());
+				sc.next();
+				//System.out.println(t);
 				franjas[i][j] = LocalTime.of(h1,m1);
 				frequencia[i][j/2] = t;
 				j++;
-				franjas[i][j] = LocalTime.of(h1,m1);
+				franjas[i][j] = LocalTime.of(h2,m2);
 				j++;
 			}
 		}
