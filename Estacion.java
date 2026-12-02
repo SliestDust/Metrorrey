@@ -39,6 +39,9 @@ public class Estacion {
 	protected boolean[] getLinea(){
 		return lineas;
 	}
+    protected boolean getNexo(){
+        return this.esNexo;
+    }
 	@Override
 	public String toString(){
 		return "Estacion: "+ nombre + ", Linea " + Arrays.toString(lineas) + ", discapacitados " + discapacitados + ", esNexo " + esNexo + ", trenmult " + trenmult;
