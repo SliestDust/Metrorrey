@@ -53,7 +53,7 @@ public class Frontend {
 	@FXML private MenuItem Dolar;            // menú Ajustes > Divisa
 	@FXML private Group Mapa;                // el Group del Mapa
 	@FXML private CheckBox MovilidadReducida;
-	@FXML private CheckBox Sin_transbordo;  //
+	@FXML private CheckBox MenosTransbordo;  //
 	@FXML private VBox ResultadosVBox;       // el VBox (styleClass resultadosVBox) dentro del ScrollPane de resultados
 
 	// ---------- datos ----------
@@ -98,7 +98,7 @@ public class Frontend {
 		Destino.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
 		Buscar.setOnAction(e -> alBuscar());
 		MovilidadReducida.setOnAction(e -> movilidadReducida = !movilidadReducida); // click: true -> false, o viceversa
-		Sin_transbordo.setOnAction(e -> menosTransbordo = !menosTransbordo); // click: true -> false, o viceversa
+		MenosTransbordo.setOnAction(e -> menosTransbordo = !menosTransbordo); // click: true -> false, o viceversa
 		if (Mapa != null) {
 			prepararMapa();
 		}
@@ -548,7 +548,7 @@ public class Frontend {
 	public boolean getMovilidad() {
 		return movilidadReducida;
 	}
-	public boolean getSin_Transbordo() {
+	public boolean getMenosTransbordo() {
 		return menosTransbordo;
 	}
 
