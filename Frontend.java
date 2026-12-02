@@ -4,12 +4,8 @@ import java.io.FileInputStream;
 import java.text.Normalizer;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Scanner;
-import java.util.Set;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Side;
@@ -26,7 +22,6 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
-import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.scene.control.CheckBox;
 import javafx.util.Pair;
@@ -53,9 +48,9 @@ public class Frontend {
 	@FXML private MenuItem Dolar;            // menú Ajustes > Divisa
 	@FXML private Group Mapa;                // el Group del Mapa
 	@FXML private CheckBox MovilidadReducida;
-	@FXML private CheckBox MenosTransbordo;  //
+	@FXML private CheckBox MenosTransbordo;
 	@FXML private VBox ResultadosVBox;       // el VBox (styleClass resultadosVBox) dentro del ScrollPane de resultados
-
+	
 	// ---------- datos ----------
 	private ArrayList<String> estaciones = new ArrayList<>(); // se leen de Estaciones.csv
 
@@ -68,25 +63,21 @@ public class Frontend {
 
 	private String[] archivosCss = {"ONegroGris.css", "ONegroNaranja.css","OAzulMorado.css","CBlancoGris.css","CBlancoAzul.css","CMexico.css"};
 
-	private String divisa = "MXN";
+	private String divisa = "MXN";                // "MXN" = pesos mexicanos, "USD" = dólares
 	private final double PESOS_POR_DOLAR = 18.0;  // tipo de cambio: cuántos pesos vale 1 dólar (hay que actualizarlo a mano)
-
+	
 	private Pane contenedorResultados;        // contenedor de tamaño fijo, se borra y se vuelve a crear en cada búsqueda
 	private int contador = 0;                 // cuántos resultados hay ahora, para saber cuánto bajar en Y
 	private final int MAX_RESULTADOS = 2;
 	private final double ALTO = 250;           // alto de cada resultado, CAMBIAR SI NO GUSTAR
 	private final double SEPARACION = 10;     // espacio entre un resultado y el siguiente, CAMBIAR SI NO GUSTAR
-
-	// tramos del mapa: "estacionA|estacionB" (nombres limpiados) -> ids de los SVGPath que hay entre las dos
-	private final Map<String, String[]> tramos = new HashMap<>();
-
+	
 	// Vars para Backend TEMPORAL CAMBIAR
 	private Backend back;
 	@FXML
 	public void initialize() {
 
 		cargarEstaciones();
-		cargarTramos();
 
 		//fecha.setValue(LocalDate.now());
 
@@ -114,7 +105,7 @@ public class Frontend {
 	private void cargarEstaciones() {
 		try (FileInputStream fis = new FileInputStream("tablas/Estaciones.csv");
 				Scanner sc = new Scanner(fis, "ISO-8859-1")) {
-
+            
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 
@@ -148,10 +139,10 @@ public class Frontend {
 				menu.hide();
 				return;
 			}
-			// buscar las estaciones que contienen lo escrito (máximo 6) 6 por los loles XD, se puede cambiar, borrar esto despues
+			// buscar las estaciones que contienen lo escrito (máximo 6) 6 por los loles XD, se puede cambiar, borrar esto despues 
 			int cuantas = 0;
 			for (String name : estaciones) {
-				if (limpiar(name).contains(limpiar(ahora)) && cuantas < 6) {
+				if (limpiar(name).contains(limpiar(ahora)) && cuantas < 6) { 
 					MenuItem opcion = new MenuItem(name);
 					opcion.setOnAction(e -> escribir(campo, name)); // escribimos en campo
 					menu.getItems().add(opcion);
@@ -242,7 +233,7 @@ public class Frontend {
 			return Integer.parseInt(Hora.getText());
 		}
 	}
-	//lee minutos, quizas se puede hacer una funcion auxiliar(Textfield, 59 o 23)
+	//lee minutos, quizas se puede hacer una funcion auxiliar(Textfield, 59 o 23) 
 	private int leeMinutos() {
 		if (Minutos.getText().isEmpty() || Integer.parseInt(Minutos.getText()) >59) {
 			return 0;
@@ -263,7 +254,7 @@ public class Frontend {
 			}
 		}
 
-
+		
 	}
 
 	private void cambiarEstilo(String css) {
@@ -274,7 +265,7 @@ public class Frontend {
 	}
 
 	//---PARTE_DIVISA---
-
+ 
 	private void prepararDivisa() {
 		if (PesoMexicano != null) {
 			PesoMexicano.setOnAction(e -> cambiarDivisa("MXN"));
@@ -284,14 +275,14 @@ public class Frontend {
 		}
 		marcarDivisa();
 	}
-
+ 
 	private void cambiarDivisa(String nueva) {
 		divisa = nueva;
 		marcarDivisa();
 		// aquí se actualizarán los precios que se estén mostrando (todavía no hay ninguno)
 		// FALTA HACER
 	}
-
+ 
 	// pone una palomita delante de la divisa elegida en el menú
 	private void marcarDivisa() {
 		if (PesoMexicano != null) {
@@ -312,9 +303,6 @@ public class Frontend {
 
 	// quita el contenedor de la búsqueda anterior (si existe) y crea uno nuevo de tamaño fijo
 	private void nuevaBusqueda() {
-		if (Mapa != null) {
-			quitarResaltado(Mapa); // quita la ruta resaltada de la búsqueda anterior
-		}
 		if (contenedorResultados != null) {
 			ResultadosVBox.getChildren().remove(contenedorResultados);
 		}
@@ -328,24 +316,24 @@ public class Frontend {
 	}
 
 	//---GESTION_DE_RESULTADOS--- (sujeto a cambios)
-
+	
 	// añade un resultado debajo del anterior
 	private void agregarResultado(String titulo, String detalle) {
 		if (contenedorResultados == null || contador >= MAX_RESULTADOS) {
 			return;
 		}
-
+		
 		VBox tarjeta = new VBox(4, new Label(titulo), new Label(detalle));
 		tarjeta.prefWidthProperty().bind(contenedorResultados.widthProperty()); // ocupa todo el ancho
 		tarjeta.setPrefHeight(ALTO);
 		tarjeta.setLayoutY(contador * (ALTO + SEPARACION)); // el contador dice cuánto hay que bajar en Y
-
+		
 		tarjeta.getStyleClass().add("resultadosVBox");
-
+		
 		for (Node n : tarjeta.getChildren()) {
 			n.getStyleClass().add("resultadoTextoIntroOrigyDest"); // el mismo estilo del texto de resultados
 		}
-
+		
 		contenedorResultados.getChildren().add(tarjeta);
 		contador++;
 	}
@@ -357,134 +345,7 @@ public class Frontend {
 		}
 		return segundos / 60 + " min " + segundos % 60 + " s";
 	}
-
-	//---RESALTAR_RUTA_EN_EL_MAPA---
-
-	// une dos estaciones (por nombre limpiado) con los ids de los SVGPath que hay entre ellas
-	private void tramo(String a, String b, String... ids) {
-		tramos.put(a + "|" + b, ids);
-		tramos.put(b + "|" + a, ids); // vale en los dos sentidos
-	}
-
-	// las claves son limpiar(nombre de la estacion). Si agregamos estaciones o tramos nuevos, se agregan aqui
-	private void cargarTramos() {
-		// Linea 1
-		tramo("talleres", "sanbernabe", "talleres-bernabe");
-		tramo("sanbernabe", "unidadmodelo", "bernabe-unidad");
-		tramo("unidadmodelo", "aztlan", "unidad-aztlan");
-		tramo("aztlan", "penitenciaria", "aztlan-peniteniana1", "aztlan-peniteniana2");
-		tramo("penitenciaria", "alfonsoreyes", "peniteniana-alfonso");
-		tramo("alfonsoreyes", "mitras", "alfonso-mitras");
-		tramo("mitras", "simonbolivar", "mitras-simon");
-		tramo("simonbolivar", "hospital", "simon-hospital");
-		tramo("hospital", "edison", "hospital-edison1", "hospital-edison2", "hospital-edison3");
-		tramo("edison", "central", "edison-central");
-		tramo("central", "cuauhtemoc", "central-cuahtemoc");
-		tramo("cuauhtemoc", "delgolfo", "cuahtemoc-golfo");
-		tramo("delgolfo", "felixurestigomez", "golfo-felix");
-		tramo("felixurestigomez", "parquefundidora", "felix-parque");
-		tramo("parquefundidora", "ygriega", "parque-y");
-		tramo("ygriega", "eloycavazos", "y-eloy1", "y-eloy2", "y-eloy3");
-		tramo("eloycavazos", "lerdodetejada", "eloy-lerdo");
-		tramo("lerdodetejada", "exposicion", "lerdo-expo");
-
-		// Linea 2
-		tramo("sendero", "santiagotapia", "path5106");
-		tramo("santiagotapia", "sannicolas", "path11");
-		tramo("sannicolas", "anahuac", "path12");
-		tramo("anahuac", "universidad", "path13");
-		tramo("universidad", "ninosheroes", "path14");
-		tramo("ninosheroes", "regina", "path15", "path16", "path17");
-		tramo("regina", "generalanaya", "path18");
-		tramo("generalanaya", "cuauhtemoc", "path19");
-		tramo("cuauhtemoc", "alameda", "path20");
-		tramo("alameda", "fundadores", "path21");
-		tramo("fundadores", "padremier", "path22", "path23", "path24");
-		tramo("padremier", "generalizaragoza", "path25");
-
-		// Linea 3
-		tramo("generalizaragoza", "santalucia", "path10", "path9", "path8");
-		tramo("santalucia", "coloniaobrera", "path7");
-		tramo("coloniaobrera", "felixurestigomez", "path6");
-		tramo("felixurestigomez", "metalurgicos", "path5");
-		tramo("metalurgicos", "coloniamoderna", "path4", "path3");
-		tramo("coloniamoderna", "ruizcortines", "path2");
-		tramo("ruizcortines", "losangeles", "path1");
-		tramo("losangeles", "hospitalmetropolitano", "linea3");
-	}
-
-	// resalta en el mapa las estaciones y los tramos por los que pasa la ruta
-	private void resaltarRuta(ArrayList<Nodo> ruta) {
-		if (Mapa == null) {
-			return;
-		}
-		Set<String> estacionesActivas = new HashSet<>();
-		Set<String> tramosActivos = new HashSet<>();
-
-		for (int i = 0; i < ruta.size(); i++) {
-			String a = limpiar(ruta.get(i).getEstacion().getNombre());
-			estacionesActivas.add(a);
-
-			if (i + 1 < ruta.size()) {
-				String b = limpiar(ruta.get(i + 1).getEstacion().getNombre());
-				if (a.equals(b)) {
-					continue; // transbordo: misma estacion, otra linea, no hay tramo que pintar
-				}
-				String[] ids = tramos.get(a + "|" + b);
-				if (ids == null) {
-					System.out.println("Sin tramo en el mapa: " + a + " -> " + b); // ayuda a detectar nombres que no coinciden
-				} else {
-					for (String id : ids) {
-						tramosActivos.add(id);
-					}
-				}
-			}
-		}
-		pintar(Mapa, estacionesActivas, tramosActivos);
-	}
-
-	// recorre el mapa: estaciones y tramos de la ruta -> "Activa", el resto -> "Inactiva"
-	private void pintar(Node nodo, Set<String> estacionesActivas, Set<String> tramosActivos) {
-		String id = nodo.getId();
-
-		if (id != null && id.startsWith("Estacion_")) {
-			String name = limpiar(id.substring(9).replace("__", "ñ"));
-			marcar(nodo, estacionesActivas.contains(name), "estacionActiva", "estacionInactiva");
-
-		} else if (nodo instanceof SVGPath && esTramo(nodo)) {
-			marcar(nodo, tramosActivos.contains(id), "rutaActiva", "rutaInactiva");
-		}
-
-		if (nodo instanceof Parent) {
-			for (Node hijo : ((Parent) nodo).getChildrenUnmodifiable()) {
-				pintar(hijo, estacionesActivas, tramosActivos);
-			}
-		}
-	}
-
-	// solo los SVGPath dentro de los Group linea1/linea2/linea3 (no la leyenda ni las flechas)
-	private boolean esTramo(Node nodo) {
-		Parent p = nodo.getParent();
-		return p != null && (p.getStyleClass().contains("linea1")
-				|| p.getStyleClass().contains("linea2")
-				|| p.getStyleClass().contains("linea3"));
-	}
-
-	private void marcar(Node nodo, boolean activo, String claseActiva, String claseInactiva) {
-		nodo.getStyleClass().removeAll(claseActiva, claseInactiva);
-		nodo.getStyleClass().add(activo ? claseActiva : claseInactiva);
-	}
-
-	// deja el mapa como estaba (sin ruta resaltada)
-	private void quitarResaltado(Node nodo) {
-		nodo.getStyleClass().removeAll("estacionActiva", "estacionInactiva", "rutaActiva", "rutaInactiva");
-		if (nodo instanceof Parent) {
-			for (Node hijo : ((Parent) nodo).getChildrenUnmodifiable()) {
-				quitarResaltado(hijo);
-			}
-		}
-	}
-
+	
 	//  Botón Buscar
 
 	private void revisarBoton() {
@@ -497,7 +358,7 @@ public class Frontend {
 	//-----METODOS_AUXILIARES-----
 
     private void alBuscar() {
-		nuevaBusqueda(); // quita los resultados de la búsqueda anterior (y la ruta resaltada)
+		nuevaBusqueda(); // quita los resultados de la búsqueda anterior
 
 		try {
 			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
@@ -518,13 +379,12 @@ public class Frontend {
 			else{
 				res = res + "->" + esta ;
 			}
-
+			
 			i++;
 			}
 		agregarResultado(res, formatearTiempo(segundos) + "  ·  " + estacionesRuta + " estaciones");
-		resaltarRuta(ruta); // resalta la ruta en el mapa
 		}
-
+			
 		catch (Exception e) {
 			agregarResultado("No se encontró ninguna ruta", "");
 		}
@@ -581,10 +441,6 @@ public class Frontend {
 
 	// simplifica nombres: "Félix U. Gómez" -> "felixugomez"
 	private String limpiar(String texto) {
-		String sinTildes = Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
-		return sinTildes.toLowerCase().replaceAll("[^a-z0-9]", "");
-	}
-}
 		String sinTildes = Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
 		return sinTildes.toLowerCase().replaceAll("[^a-z0-9]", "");
 	}
