@@ -23,6 +23,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
+import javafx.scene.control.CheckBox;
 
 public class Frontend {
 
@@ -42,13 +43,16 @@ public class Frontend {
 	@FXML private MenuItem PesoMexicano;     // menú Ajustes > Divisa
 	@FXML private MenuItem Dolar;            // menú Ajustes > Divisa
 	@FXML private Group Mapa;                // el Group del Mapa
-
+	@FXML private CheckBox MovilidadReducida;
+	
 	// ---------- datos ----------
 	private ArrayList<String> estaciones = new ArrayList<>(); // se leen de Estaciones.csv
 
 	// true mientras el programa escribe en un campo (para que no salga el autocompletar)
 	private boolean poniendoTexto = false;
 
+	private boolean movilidadReducida = false; // false por defecto, hasta que se clickee el boton
+	
 	// estilos (nombre y .css) SI AGREGAMOS MAS ESTILOS SOLO HAY QUE CAMBIAR ESTAS 2 LINEAS
 
 	private String[] archivosCss = {"ONegroGris.css", "ONegroNaranja.css","OAzulMorado.css","CBlancoGris.css","CBlancoAzul.css","CMexico.css"};
@@ -73,7 +77,8 @@ public class Frontend {
 		Origen.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
 		Destino.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
 		Buscar.setOnAction(e -> alBuscar());
-
+		MovilidadReducida.setOnAction(e -> movilidadReducida = !movilidadReducida); // click: true -> false, o viceversa
+		
 		if (Mapa != null) {
 			prepararMapa();
 		}
