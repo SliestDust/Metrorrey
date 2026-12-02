@@ -560,7 +560,7 @@
 					<children>
 						<Label styleClass="filtros" text="Filtros">
 						</Label>
-						<CheckBox fx:id="Discapacitado" mnemonicParsing="false" styleClass="movilidadRed" text="Movilidad reducida">
+						<CheckBox fx:id="MovilidadReducida" mnemonicParsing="false" styleClass="movilidadRed" text="Movilidad reducida">
 						</CheckBox>
 						<CheckBox fx:id="Sin_transbordo" mnemonicParsing="false" styleClass="sin-transbordo" text="Sin transbordo">
 						</CheckBox>
