@@ -224,7 +224,7 @@ public class Backend {
 	
 	private static int tiempoExtra(int vf, Estacion actual, Nodo padre, boolean minusvalido, LocalTime hora){
 		System.out.print(vf + " / ");
-		if(padre.getPadre() == null){
+		if(padre.getPadre() == null || !padre.getEstacion().getNexo()){
 			return vf;
 		}
 
