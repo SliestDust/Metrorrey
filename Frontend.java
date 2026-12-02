@@ -518,7 +518,6 @@ public class Frontend {
 			else{
 				res = res + "->" + esta ;
 			}
-
 			i++;
 			}
 		agregarResultado(res, formatearTiempo(segundos) + "  ·  " + estacionesRuta + " estaciones");
@@ -548,7 +547,7 @@ public class Frontend {
 	public boolean getMovilidad() {
 		return movilidadReducida;
 	}
-	public boolean getMenosTransbordo() {
+	public boolean getSin_Transbordo() {
 		return menosTransbordo;
 	}
 
