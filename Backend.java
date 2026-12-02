@@ -215,10 +215,15 @@ public class Backend {
 				indice = i;
 			}
 		}
+		if (!estacionesLinea[linea][indice].getNombre().equalsIgnoreCase(estacion.getNombre())) {
+			System.out.println("Error, estación no encontrada al buscar proximo tren");
+			return -1;
+		}
 		return indice;
 	}
 	
 	private static int tiempoExtra(int vf, Estacion actual, Nodo padre, boolean minusvalido, LocalTime hora){
+		System.out.print(vf + " / ");
 		if(padre.getPadre() == null){
 			return vf;
 		}
@@ -233,39 +238,44 @@ public class Backend {
 			if(abuelineas[i] != actulineas[i] && minusvalido && !actual.getDiscapacitados()){
 				nuevotiempo = true;
 				int linea = 0;
-				while(linea < 3 && actulineas[linea]){
+				while(linea < 3 && !actulineas[linea]){
 					linea++;
 				}
-				int actuindice = getIndice(actual, linea);
-				int padreindice = getIndice(padre.getEstacion(), linea);
-				boolean direccion = padreindice < actuindice;
-				LocalTime llegadaestacion = hora.plusMinutes(5);
-				LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
-				int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
-				if(diferencia < 0){
-					diferencia += 24*60*60;
+				if(linea == 3){
+					int actuindice = getIndice(actual, linea);
+					int padreindice = getIndice(padre.getEstacion(), linea);
+					boolean direccion = padreindice < actuindice;
+					LocalTime llegadaestacion = hora.plusMinutes(5);
+					LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
+					int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
+					if(diferencia < 0){
+						diferencia += 24*60*60;
+					}
+					vf += diferencia;
 				}
-				vf += diferencia;
 			}
 			else if(abuelineas[i] != actulineas[i]){
 				nuevotiempo = true;
 				int linea = 0;
-				while(linea < 3 && actulineas[linea]){
+				while(linea < 3 && !actulineas[linea]){
 					linea++;
 				}
-				int actuindice = getIndice(actual, linea);
-				int padreindice = getIndice(padre.getEstacion(), linea);
-				boolean direccion = padreindice < actuindice;
-				LocalTime llegadaestacion = hora.plusSeconds(45);
-				LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
-				int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
-				if(diferencia < 0){
-					diferencia += 24*60*60;
+				if(linea == 3){
+					int actuindice = getIndice(actual, linea);
+					int padreindice = getIndice(padre.getEstacion(), linea);
+					boolean direccion = padreindice < actuindice;
+					LocalTime llegadaestacion = hora.plusSeconds(45);
+					LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
+					int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
+					if(diferencia < 0){
+						diferencia += 24*60*60;
+					}
+					vf += diferencia;
 				}
-				vf += diferencia;
 			}
 			i++;
 		}
+		System.out.println("- " + vf);
 		return vf;
 	}
 
