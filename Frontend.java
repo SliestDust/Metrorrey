@@ -24,6 +24,10 @@ import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
 import javafx.scene.control.CheckBox;
+import javafx.util.Pair;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 
 public class Frontend {
 
@@ -44,6 +48,7 @@ public class Frontend {
 	@FXML private MenuItem Dolar;            // menú Ajustes > Divisa
 	@FXML private Group Mapa;                // el Group del Mapa
 	@FXML private CheckBox MovilidadReducida;
+	@FXML private VBox ResultadosVBox;       // el VBox (styleClass resultadosVBox) dentro del ScrollPane de resultados
 	
 	// ---------- datos ----------
 	private ArrayList<String> estaciones = new ArrayList<>(); // se leen de Estaciones.csv
@@ -60,7 +65,12 @@ public class Frontend {
 	private String divisa = "MXN";                // "MXN" = pesos mexicanos, "USD" = dólares
 	private final double PESOS_POR_DOLAR = 18.0;  // tipo de cambio: cuántos pesos vale 1 dólar (hay que actualizarlo a mano)
 	
-
+	private Pane contenedorResultados;        // contenedor de tamaño fijo, se borra y se vuelve a crear en cada búsqueda
+	private int contador = 0;                 // cuántos resultados hay ahora, para saber cuánto bajar en Y
+	private final int MAX_RESULTADOS = 4;
+	private final double ALTO = 64;           // alto de cada resultado, CAMBIAR SI NO GUSTAR
+	private final double SEPARACION = 10;     // espacio entre un resultado y el siguiente, CAMBIAR SI NO GUSTAR
+	
 	// Vars para Backend TEMPORAL CAMBIAR
 	private Backend back;
 	@FXML
@@ -290,6 +300,47 @@ public class Frontend {
 		return String.format(Locale.US, "$ %.2f MXN", pesos);
 	}
 
+	// quita el contenedor de la búsqueda anterior (si existe) y crea uno nuevo de tamaño fijo
+	private void nuevaBusqueda() {
+		if (contenedorResultados != null) {
+			ResultadosVBox.getChildren().remove(contenedorResultados);
+		}
+		double alto = MAX_RESULTADOS * ALTO + (MAX_RESULTADOS - 1) * SEPARACION;
+		contenedorResultados = new Pane(); // Pane y no VBox: un VBox coloca solo, y así el contador sí sirve para la posición
+		contenedorResultados.setMinHeight(alto);
+		contenedorResultados.setPrefHeight(alto);
+		contenedorResultados.setMaxHeight(alto);
+		ResultadosVBox.getChildren().add(contenedorResultados);
+		contador = 0;
+	}
+
+	//---GESTION_DE_RESULTADOS--- (sujeto a cambios)
+	
+	// añade un resultado debajo del anterior
+	private void agregarResultado(String titulo, String detalle) {
+		if (contenedorResultados == null || contador >= MAX_RESULTADOS) {
+			return;
+		}
+		VBox tarjeta = new VBox(4, new Label(titulo), new Label(detalle));
+		tarjeta.prefWidthProperty().bind(contenedorResultados.widthProperty()); // ocupa todo el ancho
+		tarjeta.setPrefHeight(ALTO);
+		tarjeta.setLayoutY(contador * (ALTO + SEPARACION)); // el contador dice cuánto hay que bajar en Y
+		tarjeta.setStyle("-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 6; -fx-padding: 8;");
+		for (Node n : tarjeta.getChildren()) {
+			n.getStyleClass().add("resultadoTextoIntroOrigyDest"); // el mismo estilo del texto de resultados
+		}
+		contenedorResultados.getChildren().add(tarjeta);
+		contador++;
+	}
+
+	// el backend da el tiempo en segundos: 750 -> "12 min 30 s"
+	private String formatearTiempo(int segundos) {
+		if (segundos % 60 == 0) {
+			return segundos / 60 + " min";
+		}
+		return segundos / 60 + " min " + segundos % 60 + " s";
+	}
+	
 	//  Botón Buscar
 
 	private void revisarBoton() {
@@ -302,9 +353,16 @@ public class Frontend {
 	//-----METODOS_AUXILIARES-----
 
     private void alBuscar() {
-		System.out.println("Buscar de " + getOrigen() + " a " + getDestino());
-		back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
+		nuevaBusqueda(); // quita los resultados de la búsqueda anterior
 
+		try {
+			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
+			int segundos = resultado.getKey();          // tiempo total, en segundos
+			int estacionesRuta = resultado.getValue().size(); // estaciones del recorrido
+			agregarResultado(getOrigen() + " → " + getDestino(), formatearTiempo(segundos) + "  ·  " + estacionesRuta + " estaciones");
+		} catch (Exception e) {
+			agregarResultado("No se encontró ninguna ruta", "");
+		}
 	}
 
 	public String getOrigen() {
