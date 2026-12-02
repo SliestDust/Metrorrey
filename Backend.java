@@ -45,12 +45,11 @@ public class Backend {
 	static LocalTime franjas[][] = new LocalTime[3][];
 	static int frequencia[][] = new int[3][];
 
-	public Backend() throws Exception {
+	public Backend() {
 
 		try {crearGrafo();} // CAMBIAR, solo se debería llamar 1 vez en inicializacion de grafo
 		catch (Exception e){
 			System.out.println("Error al crearGrafo, ABORTANDO");
-			throw e;
 		}
 		inicializarTiempos();
 	}
