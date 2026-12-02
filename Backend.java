@@ -102,7 +102,7 @@ public class Backend {
 		horario = new int [MAX_ESTACIONES_POR_LINEA];
 		int i = 1;
 		double acum = 0;
-		while(estacionesLinea[linea-1][i] != fin){
+		while(i< longitudLineas[linea-1]){
 			acum += grafo.getEdge(estacionesLinea[linea-1][i-1],estacionesLinea[linea-1][i]).getParamReal();
 			horario[i] = (int)acum;
 			i++;
@@ -352,6 +352,10 @@ public class Backend {
 	// funcion que se llama desde Frontend para obtener el camino mas corto, devuelve lo que se tarda, 
 	// seguido de las estaciones que estan en el camino
 	public Pair<Integer, ArrayList<Nodo>> calcularRutaYTiempo (String or, String ds, java.time.LocalTime horaSalida, boolean[] opciones){
+		mapaHeuristico.clear();
+		visitadas.clear();
+		nodos.clear();
+		listaEstaciones.clear();
 		boolean existe = true;
 		int origen;
 		int destino;
