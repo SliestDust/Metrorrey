@@ -304,8 +304,9 @@ public class Backend {
 			}
 			while (sc.hasNext()) {
 				h1 = sc.nextInt();	
-				System.out.println(h1);
+				//System.out.println("_"+h1);
 				if(h1 == -1){
+					sc.nextLine();
 					sc.nextLine();
 					sc.nextLine();
 					i++;
@@ -313,14 +314,10 @@ public class Backend {
 					continue;
 				}
 				m1 = sc.nextInt();
-				System.out.println(m1);
 				h2 = sc.nextInt();
-				System.out.println(h2);
 				m2 = sc.nextInt();
-				System.out.println(m2);
 				t = Integer.parseInt(sc.next());
 				sc.next();
-				//System.out.println(t);
 				franjas[i][j] = LocalTime.of(h1,m1);
 				frequencia[i][j/2] = t;
 				j++;
