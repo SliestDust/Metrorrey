@@ -455,7 +455,4 @@ public class Backend {
 		}
 		return new Pair<Integer, ArrayList<Nodo>>(tiempo, recorr);
 	}
-
-	
-
 }
