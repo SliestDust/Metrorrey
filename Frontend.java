@@ -67,8 +67,8 @@ public class Frontend {
 	
 	private Pane contenedorResultados;        // contenedor de tamaño fijo, se borra y se vuelve a crear en cada búsqueda
 	private int contador = 0;                 // cuántos resultados hay ahora, para saber cuánto bajar en Y
-	private final int MAX_RESULTADOS = 4;
-	private final double ALTO = 64;           // alto de cada resultado, CAMBIAR SI NO GUSTAR
+	private final int MAX_RESULTADOS = 2;
+	private final double ALTO = 250;           // alto de cada resultado, CAMBIAR SI NO GUSTAR
 	private final double SEPARACION = 10;     // espacio entre un resultado y el siguiente, CAMBIAR SI NO GUSTAR
 	
 	// Vars para Backend TEMPORAL CAMBIAR
@@ -327,7 +327,7 @@ public class Frontend {
 		tarjeta.setPrefHeight(ALTO);
 		tarjeta.setLayoutY(contador * (ALTO + SEPARACION)); // el contador dice cuánto hay que bajar en Y
 		
-		tarjeta.getStyleClass().add("resultados");
+		tarjeta.getStyleClass().add("resultadosVBox");
 		
 		for (Node n : tarjeta.getChildren()) {
 			n.getStyleClass().add("resultadoTextoIntroOrigyDest"); // el mismo estilo del texto de resultados
@@ -363,8 +363,28 @@ public class Frontend {
 			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
 			int segundos = resultado.getKey();          // tiempo total, en segundos
 			int estacionesRuta = resultado.getValue().size(); // estaciones del recorrido
-			agregarResultado(getOrigen() + " → " + getDestino(), formatearTiempo(segundos) + "  ·  " + estacionesRuta + " estaciones");
-		} catch (Exception e) {
+			ArrayList<Nodo> ruta =resultado.getValue();
+			int i=0;
+			String res="";
+			String esta="";
+			while (i < estacionesRuta) {
+			esta = ruta.get(estacionesRuta-i-1).getEstacion().getNombre();
+			if(res.isEmpty()){
+				res = esta;
+			}
+			else if(i%2==1){
+				res = res + "->" + esta + '\n' ;
+			}
+			else{
+				res = res + "->" + esta ;
+			}
+			
+			i++;
+			}
+		agregarResultado(res, formatearTiempo(segundos) + "  ·  " + estacionesRuta + " estaciones");
+		}
+			
+		catch (Exception e) {
 			agregarResultado("No se encontró ninguna ruta", "");
 		}
 	}
