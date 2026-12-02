@@ -23,13 +23,18 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
+import javafx.scene.control.CheckBox;
+import javafx.util.Pair;
+import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 
 public class Frontend {
 
 	// ---------- elementos del FXML (los fx:id tienen que llamarse igual) ----------
 	@FXML private TextField Origen;
 	@FXML private TextField Destino;
-	@FXML private TextField Horas;
+	@FXML private TextField Hora;
 	@FXML private TextField Minutos;
 	@FXML private DatePicker fecha;
 	@FXML private Button Buscar;
@@ -42,13 +47,18 @@ public class Frontend {
 	@FXML private MenuItem PesoMexicano;     // menú Ajustes > Divisa
 	@FXML private MenuItem Dolar;            // menú Ajustes > Divisa
 	@FXML private Group Mapa;                // el Group del Mapa
-
+	@FXML private CheckBox MovilidadReducida;
+	@FXML private CheckBox MenosTransbordo;
+	@FXML private VBox ResultadosVBox;       // el VBox (styleClass resultadosVBox) dentro del ScrollPane de resultados
+	
 	// ---------- datos ----------
 	private ArrayList<String> estaciones = new ArrayList<>(); // se leen de Estaciones.csv
 
 	// true mientras el programa escribe en un campo (para que no salga el autocompletar)
 	private boolean poniendoTexto = false;
 
+	private boolean movilidadReducida = false; // false por defecto, hasta que se clickee el boton
+	private boolean menosTransbordo = false;
 	// estilos (nombre y .css) SI AGREGAMOS MAS ESTILOS SOLO HAY QUE CAMBIAR ESTAS 2 LINEAS
 
 	private String[] archivosCss = {"ONegroGris.css", "ONegroNaranja.css","OAzulMorado.css","CBlancoGris.css","CBlancoAzul.css","CMexico.css"};
@@ -56,7 +66,12 @@ public class Frontend {
 	private String divisa = "MXN";                // "MXN" = pesos mexicanos, "USD" = dólares
 	private final double PESOS_POR_DOLAR = 18.0;  // tipo de cambio: cuántos pesos vale 1 dólar (hay que actualizarlo a mano)
 	
-
+	private Pane contenedorResultados;        // contenedor de tamaño fijo, se borra y se vuelve a crear en cada búsqueda
+	private int contador = 0;                 // cuántos resultados hay ahora, para saber cuánto bajar en Y
+	private final int MAX_RESULTADOS = 2;
+	private final double ALTO = 250;           // alto de cada resultado, CAMBIAR SI NO GUSTAR
+	private final double SEPARACION = 10;     // espacio entre un resultado y el siguiente, CAMBIAR SI NO GUSTAR
+	
 	// Vars para Backend TEMPORAL CAMBIAR
 	private Backend back;
 	@FXML
@@ -73,7 +88,8 @@ public class Frontend {
 		Origen.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
 		Destino.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
 		Buscar.setOnAction(e -> alBuscar());
-
+		MovilidadReducida.setOnAction(e -> movilidadReducida = !movilidadReducida); // click: true -> false, o viceversa
+		MenosTransbordo.setOnAction(e -> menosTransbordo = !menosTransbordo); // click: true -> false, o viceversa
 		if (Mapa != null) {
 			prepararMapa();
 		}
@@ -210,11 +226,11 @@ public class Frontend {
 	}
 	// lee las horas, valor por defecto es 00:00
 	private int leeHoras() {
-		if (Horas.getText().isEmpty() || Integer.parseInt(Horas.getText()) >23) {
+		if (Hora.getText().isEmpty() || Integer.parseInt(Hora.getText()) >23) {
 			return 0;
 		}
 		else {
-			return Integer.parseInt(Horas.getText());
+			return Integer.parseInt(Hora.getText());
 		}
 	}
 	//lee minutos, quizas se puede hacer una funcion auxiliar(Textfield, 59 o 23) 
@@ -285,6 +301,51 @@ public class Frontend {
 		return String.format(Locale.US, "$ %.2f MXN", pesos);
 	}
 
+	// quita el contenedor de la búsqueda anterior (si existe) y crea uno nuevo de tamaño fijo
+	private void nuevaBusqueda() {
+		if (contenedorResultados != null) {
+			ResultadosVBox.getChildren().remove(contenedorResultados);
+		}
+		double alto = MAX_RESULTADOS * ALTO + (MAX_RESULTADOS - 1) * SEPARACION;
+		contenedorResultados = new Pane(); // Pane y no VBox: un VBox coloca solo, y así el contador sí sirve para la posición
+		contenedorResultados.setMinHeight(alto);
+		contenedorResultados.setPrefHeight(alto);
+		contenedorResultados.setMaxHeight(alto);
+		ResultadosVBox.getChildren().add(contenedorResultados);
+		contador = 0;
+	}
+
+	//---GESTION_DE_RESULTADOS--- (sujeto a cambios)
+	
+	// añade un resultado debajo del anterior
+	private void agregarResultado(String titulo, String detalle) {
+		if (contenedorResultados == null || contador >= MAX_RESULTADOS) {
+			return;
+		}
+		
+		VBox tarjeta = new VBox(4, new Label(titulo), new Label(detalle));
+		tarjeta.prefWidthProperty().bind(contenedorResultados.widthProperty()); // ocupa todo el ancho
+		tarjeta.setPrefHeight(ALTO);
+		tarjeta.setLayoutY(contador * (ALTO + SEPARACION)); // el contador dice cuánto hay que bajar en Y
+		
+		tarjeta.getStyleClass().add("resultadosVBox");
+		
+		for (Node n : tarjeta.getChildren()) {
+			n.getStyleClass().add("resultadoTextoIntroOrigyDest"); // el mismo estilo del texto de resultados
+		}
+		
+		contenedorResultados.getChildren().add(tarjeta);
+		contador++;
+	}
+
+	// el backend da el tiempo en segundos: 750 -> "12 min 30 s"
+	private String formatearTiempo(int segundos) {
+		if (segundos % 60 == 0) {
+			return segundos / 60 + " min";
+		}
+		return segundos / 60 + " min " + segundos % 60 + " s";
+	}
+	
 	//  Botón Buscar
 
 	private void revisarBoton() {
@@ -297,9 +358,36 @@ public class Frontend {
 	//-----METODOS_AUXILIARES-----
 
     private void alBuscar() {
-		System.out.println("Buscar de " + getOrigen() + " a " + getDestino());
-		back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
+		nuevaBusqueda(); // quita los resultados de la búsqueda anterior
 
+		try {
+			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
+			int segundos = resultado.getKey();          // tiempo total, en segundos
+			int estacionesRuta = resultado.getValue().size(); // estaciones del recorrido
+			ArrayList<Nodo> ruta =resultado.getValue();
+			int i=0;
+			String res="";
+			String esta="";
+			while (i < estacionesRuta) {
+			esta = ruta.get(estacionesRuta-i-1).getEstacion().getNombre();
+			if(res.isEmpty()){
+				res = esta;
+			}
+			else if(i%2==1){
+				res = res + "->" + esta + '\n' ;
+			}
+			else{
+				res = res + "->" + esta ;
+			}
+			
+			i++;
+			}
+		agregarResultado(res, formatearTiempo(segundos) + "  ·  " + estacionesRuta + " estaciones");
+		}
+			
+		catch (Exception e) {
+			agregarResultado("No se encontró ninguna ruta", "");
+		}
 	}
 
 	public String getOrigen() {
@@ -316,6 +404,12 @@ public class Frontend {
 	}
 	public int getMinutos() {
 		return leeMinutos();
+	}
+	public boolean getMovilidad() {
+		return movilidadReducida;
+	}
+	public boolean getMenosTransbordo() {
+		return menosTransbordo;
 	}
 
 	private void escribir(TextField campo, String texto) {
