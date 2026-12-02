@@ -243,7 +243,7 @@ public class Frontend {
 		}
 	}
 
-	//---PARTE_ESTILOS---
+	//---PARTE ESTILOS---
 
 	private void prepararEstilos() {
 		MenuItem[] temas = {NegroyGris, NegroyNaranja, AzulyMorado, BlancoyGris, BlancoyAzul, BanderaMexico	};; //nombres de fxid
@@ -264,7 +264,7 @@ public class Frontend {
 		escena.getStylesheets().add(getClass().getResource(css).toExternalForm());
 	}
 
-	//---PARTE_DIVISA---
+	//---PARTE DIVISA---
  
 	private void prepararDivisa() {
 		if (PesoMexicano != null) {
@@ -307,7 +307,7 @@ public class Frontend {
 			ResultadosVBox.getChildren().remove(contenedorResultados);
 		}
 		double alto = MAX_RESULTADOS * ALTO + (MAX_RESULTADOS - 1) * SEPARACION;
-		contenedorResultados = new Pane(); // Pane y no VBox: un VBox coloca solo, y así el contador sí sirve para la posición
+		contenedorResultados = new Pane();
 		contenedorResultados.setMinHeight(alto);
 		contenedorResultados.setPrefHeight(alto);
 		contenedorResultados.setMaxHeight(alto);
@@ -315,7 +315,7 @@ public class Frontend {
 		contador = 0;
 	}
 
-	//---GESTION_DE_RESULTADOS--- (sujeto a cambios)
+	//---GESTION DE RESULTADOS--- (sujeto a cambios)
 	
 	// añade un resultado debajo del anterior
 	private void agregarResultado(String titulo, String detalle) {
@@ -441,7 +441,14 @@ public class Frontend {
 
 	// simplifica nombres: "Félix U. Gómez" -> "felixugomez"
 	private String limpiar(String texto) {
-		String sinTildes = Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
-		return sinTildes.toLowerCase().replaceAll("[^a-z0-9]", "");
+		return texto.toLowerCase()
+            .replace("á", "a")
+            .replace("é", "e")
+            .replace("í", "i")
+            .replace("ó", "o")
+            .replace("ú", "u")
+            .replace("ü", "u")
+            .replace("ñ", "n")
+            .replaceAll("[^a-z0-9]", "");
 	}
 }
