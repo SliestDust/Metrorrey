@@ -48,6 +48,7 @@ public class Frontend {
 	@FXML private MenuItem Dolar;            // menú Ajustes > Divisa
 	@FXML private Group Mapa;                // el Group del Mapa
 	@FXML private CheckBox MovilidadReducida;
+	@FXML private CheckBox MenosTransbordo;
 	@FXML private VBox ResultadosVBox;       // el VBox (styleClass resultadosVBox) dentro del ScrollPane de resultados
 	
 	// ---------- datos ----------
@@ -57,7 +58,7 @@ public class Frontend {
 	private boolean poniendoTexto = false;
 
 	private boolean movilidadReducida = false; // false por defecto, hasta que se clickee el boton
-	
+	private boolean menosTransbordo = false;
 	// estilos (nombre y .css) SI AGREGAMOS MAS ESTILOS SOLO HAY QUE CAMBIAR ESTAS 2 LINEAS
 
 	private String[] archivosCss = {"ONegroGris.css", "ONegroNaranja.css","OAzulMorado.css","CBlancoGris.css","CBlancoAzul.css","CMexico.css"};
@@ -88,7 +89,7 @@ public class Frontend {
 		Destino.textProperty().addListener((obs, antes, ahora) -> revisarBoton());
 		Buscar.setOnAction(e -> alBuscar());
 		MovilidadReducida.setOnAction(e -> movilidadReducida = !movilidadReducida); // click: true -> false, o viceversa
-		
+		MenosTransbordo.setOnAction(e -> menosTransbordo = !menosTransbordo); // click: true -> false, o viceversa
 		if (Mapa != null) {
 			prepararMapa();
 		}
@@ -403,6 +404,12 @@ public class Frontend {
 	}
 	public int getMinutos() {
 		return leeMinutos();
+	}
+	public boolean getMovilidad() {
+		return movilidadReducida;
+	}
+	public boolean getMenosTransbordo() {
+		return menosTransbordo;
 	}
 
 	private void escribir(TextField campo, String texto) {
