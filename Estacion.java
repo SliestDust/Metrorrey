@@ -36,6 +36,9 @@ public class Estacion {
 	protected  double getTrenmult(){
 		return this.getTrenmult();
 	}
+	protected boolean[] getLinea(){
+		return lineas;
+	}
 	@Override
 	public String toString(){
 		return "Estacion: "+ nombre + ", Linea " + Arrays.toString(lineas) + ", discapacitados " + discapacitados + ", esNexo " + esNexo + ", trenmult " + trenmult;
