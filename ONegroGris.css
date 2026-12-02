@@ -1,54 +1,54 @@
 /* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
 /* #000000 FONDO
- * #9C9C9C BORDES Y TEXTO
- * #9C9C9C CUADRADOS
+ * #FFFFFF BORDES Y TEXTO
+ * #FFFFFF CUADRADOS
  * */
   .root { 
   	-fx-font-family: 'Lucida Fax';
 }
 .MenuArriba{
 	-fx-background-color: #000000;
-	-fx-border-color:#9C9C9C;
+	-fx-border-color:#FFFFFF;
 	-fx-border-width: 0 0 5 0;
 }
 .MenuArriba .label{
-		-fx-text-fill:#9C9C9C;
+		-fx-text-fill:#FFFFFF;
 
 }
 .panelIzq{
 	-fx-background-color: #000000;
-	-fx-border-color:#9C9C9C;
+	-fx-border-color:#FFFFFF;
 	-fx-border-width: 0 5px 0 0;
 }
 .busqueda{
 	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .origen{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .destino{
 
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .fecha{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .hora{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .horaComboBox{
 	
@@ -57,23 +57,23 @@
 }
 .buscar{
 	 
-	-fx-background-color: #9C9C9C;
+	-fx-background-color: #FFFFFF;
 	-fx-text-fill: #000000;
 	-fx-font-weight: bold;
 	-fx-background-radius: 6;
 	-fx-cursor: hand;
-	-fx-border-color:#9C9C9C;
+	-fx-border-color:#FFFFFF;
 	-fx-border-width: 2px 2px 2px  2px;
 }
 .resultados{
 	-fx-background: #000000;
 	-fx-background-color: #000000;
 	-fx-background-radius: 6;
-	-fx-border-color:#9C9C9C;
+	-fx-border-color:#FFFFFF;
 	-fx-border-width: 2 2 2 2;
 }
 .resultadosVBox{
-	-fx-background-color: #9C9C9C;
+	-fx-background-color: #FFFFFF;
 }
 .resultadoLabel{
 	
@@ -96,7 +96,7 @@
 }
 .panelDer{
 	-fx-background-color:  #000000;
-	-fx-border-color:#9C9C9C;
+	-fx-border-color:#FFFFFF;
 	-fx-border-width: 0 0 0 5;
 
 }
@@ -104,25 +104,25 @@
 	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .movilidadRed{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .sin-transbordo{
 	
 	-fx-font-size: 15px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .ordenar{
 	
 	-fx-font-size: 30px;
 	-fx-font-weight: bold;
-	-fx-text-fill:#9C9C9C;
+	-fx-text-fill:#FFFFFF;
 }
 .orden{
 	
