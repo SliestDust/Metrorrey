@@ -33,6 +33,13 @@ public class Backend {
 	static ArrayList<String> recorrido = new ArrayList<>();
 	static PriorityQueue<Nodo> listaEstaciones = new PriorityQueue<>();
 
+	public Backend(){
+		try {crearGrafo();} // CAMBIAR, solo se debería llamar 1 vez en inicializacion de grafo
+		catch (Exception e){
+			System.out.println("Error al crearGrafo, ABORTANDO");
+		}
+	}
+
 	private static double valoresHeuristicos(Estacion origen, GrafoAEstrella grafo, Estacion anterior,
 			HashMap<String, Integer> mapaDeNodos) {
 		int heuristica;
@@ -107,13 +114,13 @@ public class Backend {
 			int valorYaContenido=0;
 			// este if se usa para no añadir a la pila nodos cuyo nuevo resultado es mayor que el que ya presentan
 			if (visitadas.containsKey(posible.getNombre())) {
-					valorYaContenido=visitadas.get(posible.getNombre());
-					if(valorYaContenido<=vf+realsum){
-						continue;
-					}
-					else{
-						visitadas.replace(posible.getNombre(),vf +realsum);
-					}
+				valorYaContenido=visitadas.get(posible.getNombre());
+				if(valorYaContenido<=vf+realsum){
+					continue;
+				}
+				else{
+					visitadas.replace(posible.getNombre(),vf +realsum);
+				}
 			}
 			// creamos al hijo con el peso total hasta llegar allí
 			Nodo hijo = new Nodo(posible, vf + realsum, node);
@@ -143,21 +150,30 @@ public class Backend {
 		}
 		System.out.println(recorr.get(0).getEstacion().getNombre());
 	}
-	
+
 
 	private static void crearGrafo() throws Exception {
 		grafo = new GrafoAEstrella();
-		String row;
+		String nombreEstacion;
+		int pos;
 		try (FileInputStream fis = new FileInputStream("tablas/Estaciones.csv");
 				Scanner sc = new Scanner(fis, "ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[;\n]");
 			while (sc.hasNext()) {
-				estaciones[longitud] = new Estacion(sc.next(), sc.next(), sc.next(), sc.next());
+				nombreEstacion = sc.next();
+				pos = buscarEstacion(nombreEstacion);
+				if(pos == -1){
+					estaciones[longitud] = new Estacion(nombreEstacion, sc.next(), sc.next(), sc.next());
+					longitud++;
+				} else {
+					estaciones[pos].addLinea(sc.next());
+					sc.next(); // deshechamos valores repetidos
+					sc.next(); 
+				}	
 				// System.out.println(estaciones[i].toString());
-				longitud++;
 			}
-		}
+				}
 		try (FileInputStream fis = new FileInputStream("tablas/Conexiones.csv");
 				Scanner sc = new Scanner(fis, "ISO-8859-1");) {
 			sc.nextLine(); // se salta las cabeceras
@@ -173,7 +189,7 @@ public class Backend {
 				sc.next();
 				grafo.conectarVertices(aux1, aux2, Double.parseDouble(sc.next()), Double.parseDouble(sc.next()));
 			}
-		}
+				}
 
 	}
 
@@ -183,7 +199,7 @@ public class Backend {
 				return i;
 			}
 		}
-		System.out.println("Error en el excel, estacion no encontrada: " + estacion);
+		//System.out.println("Error en el excel, estacion no encontrada: " + estacion);
 		return -1;
 	}
 
@@ -191,10 +207,6 @@ public class Backend {
 	// funcion que se llama desde Frontend para obtener el camino mas corto, devuelve lo que se tarda, 
 	// seguido de las estaciones que estan en el camino
 	public Pair<Integer, ArrayList<Nodo>> calcularRutaYTiempo (String or, String ds, java.time.LocalTime horaSalida, boolean[] opciones){
-		try {crearGrafo();} // CAMBIAR, solo se debería llamar 1 vez en inicializacion de grafo
-		catch (Exception e){
-			System.out.println("Error al crearGrafo, ABORTANDO");
-		}
 		boolean existe = true;
 		int origen;
 		int destino;
