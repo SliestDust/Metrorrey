@@ -264,6 +264,7 @@ public class Backend {
 				}
 				vf += diferencia;
 			}
+			i++;
 		}
 		return vf;
 	}
@@ -455,39 +456,6 @@ public class Backend {
 		return new Pair<Integer, ArrayList<Nodo>>(tiempo, recorr);
 	}
 
-	public static void main(String[] args) throws Exception {
-		Backend back = new Backend();
-		back.crearGrafo();
-		boolean existe = true;
-		String or = "Sendero";
-		String ds = "Talleres";
-		int origen;
-		int destino;
-		origen = back.buscarEstacion(or);
-		destino = back.buscarEstacion(ds);
-		if (origen == -1 || destino == -1) {
-			existe = false;
-		}
-		if (!existe) {
-			System.out.println("Errror una de las estaciones no existe");
-		} else {
-			valoresHeuristicos(estaciones[buscarEstacion(ds)], grafo, null, nodos);
-			nodos.clear();
-			imprimir(estaciones[buscarEstacion(ds)], grafo);
-		}
-		Nodo nodo = calcularAEstrella(grafo, estaciones[origen], estaciones[destino], null, 0);
-		System.out.println("\n");
-		System.out.println("El tiempo en llegar a " + ds + " desde " + or + " sera de:");
-		int tiempo = nodo.getPeso();
-		if ((tiempo % 60) != 0) {
-			int minutos = tiempo / 60;
-			int segundos = tiempo % 60;
-			System.out.println(minutos + " minutos " + segundos + " segundos");
-		} else {
-			System.out.println(tiempo / 60 + " minutos");
-		}
-		imprimirCamino(nodo);
-
-	}
+	
 
 }
