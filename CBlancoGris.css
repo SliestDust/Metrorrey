@@ -75,6 +75,8 @@
 }
 .resultadosVBox{
 	-fx-background-color: #CBCBCB;
+	-fx-border-color:#4A4A4A;
+	-fx-border-width: 1 0 0 0;
 }
 .resultadoLabel{
 	
