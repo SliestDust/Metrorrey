@@ -361,7 +361,7 @@ public class Frontend {
 		nuevaBusqueda(); // quita los resultados de la búsqueda anterior
 
 		try {
-			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), null, null);
+			Pair<Integer, ArrayList<Nodo>> resultado = back.calcularRutaYTiempo(getOrigen(), getDestino(), LocalTime.of(getHora(), getMinutos()), new bolean[]{getMovilidad});
 			int segundos = resultado.getKey();          // tiempo total, en segundos
 			int estacionesRuta = resultado.getValue().size(); // estaciones del recorrido
 			ArrayList<Nodo> ruta =resultado.getValue();

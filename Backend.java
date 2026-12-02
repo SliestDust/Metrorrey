@@ -434,7 +434,7 @@ public class Backend {
 			nodos.clear();
 			imprimir(estaciones[buscarEstacion(ds)], grafo);
 		}
-		Nodo nodo = calcularAEstrella(grafo, estaciones[origen], estaciones[destino], null, 0);
+		Nodo nodo = calcularAEstrella(grafo, estaciones[origen], estaciones[destino], null, 0, opciones[0], horaSalida);
 		System.out.println("\n");
 		System.out.println("El tiempo en llegar a " + ds + " desde " + or + " sera de:");
 		int tiempo = nodo.getPeso();
