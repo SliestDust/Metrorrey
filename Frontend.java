@@ -30,7 +30,7 @@ public class Frontend {
 	// ---------- elementos del FXML (los fx:id tienen que llamarse igual) ----------
 	@FXML private TextField Origen;
 	@FXML private TextField Destino;
-	@FXML private TextField Horas;
+	@FXML private TextField Hora;
 	@FXML private TextField Minutos;
 	@FXML private DatePicker fecha;
 	@FXML private Button Buscar;
@@ -215,11 +215,11 @@ public class Frontend {
 	}
 	// lee las horas, valor por defecto es 00:00
 	private int leeHoras() {
-		if (Horas.getText().isEmpty() || Integer.parseInt(Horas.getText()) >23) {
+		if (Hora.getText().isEmpty() || Integer.parseInt(Hora.getText()) >23) {
 			return 0;
 		}
 		else {
-			return Integer.parseInt(Horas.getText());
+			return Integer.parseInt(Hora.getText());
 		}
 	}
 	//lee minutos, quizas se puede hacer una funcion auxiliar(Textfield, 59 o 23) 
