@@ -321,14 +321,18 @@ public class Frontend {
 		if (contenedorResultados == null || contador >= MAX_RESULTADOS) {
 			return;
 		}
+		
 		VBox tarjeta = new VBox(4, new Label(titulo), new Label(detalle));
 		tarjeta.prefWidthProperty().bind(contenedorResultados.widthProperty()); // ocupa todo el ancho
 		tarjeta.setPrefHeight(ALTO);
 		tarjeta.setLayoutY(contador * (ALTO + SEPARACION)); // el contador dice cuánto hay que bajar en Y
-		tarjeta.setStyle("-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 6; -fx-padding: 8;");
+		
+		tarjeta.getStyleClass().add("resultados");
+		
 		for (Node n : tarjeta.getChildren()) {
 			n.getStyleClass().add("resultadoTextoIntroOrigyDest"); // el mismo estilo del texto de resultados
 		}
+		
 		contenedorResultados.getChildren().add(tarjeta);
 		contador++;
 	}
