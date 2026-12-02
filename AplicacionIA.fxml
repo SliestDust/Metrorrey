@@ -49,7 +49,7 @@
 				<Menu mnemonicParsing="false" text="Estilo de la aplicación">
 					<items>
 					<!--  COLORES NEGROS  -->
-						<MenuItem fx:id="NegroyGris" mnemonicParsing="false" text="Negro y Gris" />
+						<MenuItem fx:id="NegroyGris" mnemonicParsing="false" text="Negro y Blanco" />
 						<MenuItem fx:id="NegroyNaranja" mnemonicParsing="false" text="Negro y Naranja" />
 						<MenuItem fx:id="AzulyMorado" mnemonicParsing="false" text="Azul y Morado" />
 					 <!--COLORES BLANCOS--> <SeparatorMenuItem mnemonicParsing="false" />
