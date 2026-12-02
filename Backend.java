@@ -64,7 +64,7 @@ public class Backend {
 		int j = 0;
 		estacionesLinea[2] = new Estacion[MAX_ESTACIONES_POR_LINEA];
 		while(!estaciones[j].getNombre().equals("Sendero")){
-		System.out.println(estaciones[j].getNombre()+"11");
+		//System.out.println(estaciones[j].getNombre()+"11");
 			estacionesLinea[2][i] = estaciones[j];
 			j++;
 			i++;
@@ -73,7 +73,7 @@ public class Backend {
 		i = 0;
 		estacionesLinea[1] = new Estacion[MAX_ESTACIONES_POR_LINEA];
 		while(!estaciones[j].getNombre().equals("General I. Zaragoza")){
-		System.out.println(estaciones[j].getNombre()+"22");
+		//System.out.println(estaciones[j].getNombre()+"22");
 			estacionesLinea[1][i] = estaciones[j];
 			j++;
 			i++;
@@ -92,6 +92,9 @@ public class Backend {
 		inicializarTiemposAux(1, estaciones[buscarEstacion("Talleres")], estaciones[buscarEstacion("Exposición")]);
 		inicializarTiemposAux(2, estaciones[buscarEstacion("Sendero")], estaciones[buscarEstacion("General I. Zaragoza")]);
 		inicializarTiemposAux(3, estaciones[buscarEstacion("General I. Zaragoza")], estaciones[buscarEstacion("Hospital Metropolitano")]);
+		System.out.println("Horario del tren L1:"+Arrays.toString(tiempoHastaEstacion[0]));
+		System.out.println("Horario del tren L2:"+Arrays.toString(tiempoHastaEstacion[1]));
+		System.out.println("Horario del tren L3:"+Arrays.toString(tiempoHastaEstacion[2]));
 	}
 
 	private void inicializarTiemposAux(int linea, Estacion origen, Estacion fin){
@@ -104,6 +107,7 @@ public class Backend {
 			horario[i] = (int)acum;
 			i++;
 		}
+		tiempoHastaEstacion[linea-1] = horario;
 	}
 
 	private static double valoresHeuristicos(Estacion origen, GrafoAEstrella grafo, Estacion anterior,
@@ -301,8 +305,8 @@ public class Backend {
 			sc.nextLine(); // se salta las cabeceras
 			sc.useDelimiter("[:;\n]");
 			int h1, h2, m1, m2, t;
-			//sc.nextLine();
-			System.out.println(sc.nextLine());
+			sc.nextLine();
+			//System.out.println(sc.nextLine());
 			int i = 0;
 			int j = 0;
 			for(int k = 0; k < 3; k++){
@@ -332,7 +336,7 @@ public class Backend {
 				j++;
 			}
 		}
-		System.out.println(Arrays.toString(estaciones));
+		// System.out.println(Arrays.toString(estaciones));
 	}
 	private static int buscarEstacion(String estacion) {
 		for (int i = 0; i < longitud; i++) {
