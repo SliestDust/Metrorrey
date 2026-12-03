@@ -7,8 +7,7 @@ import java.util.HashMap;
 import java.util.PriorityQueue;
 import java.util.Scanner;
 import java.util.Arrays;
-import java.time.Duration;
-import java.time.LocalTime;
+import java.time.*;
 import java.io.*;
 
 import org.jgrapht.Graphs;
@@ -182,7 +181,7 @@ public class Backend {
 			double vr = grafo.getParamReal(posible, origen);
 			// valor de la función A*
 			int vf = vh + (int) vr;
-			vf = tiempoExtra(vf, posible, node, minusvalido, hora);
+			vf = tiempoExtra(vf, posible, node, minusvalido, hora.plusSeconds(realsum));
 			int valorYaContenido=0;
 			// este if se usa para no añadir a la pila nodos cuyo nuevo resultado es mayor que el que ya presentan
 			if (visitadas.containsKey(posible.getNombre())) {
@@ -210,20 +209,19 @@ public class Backend {
 
 	private static int getIndice(Estacion estacion, int linea){
 		int indice = 0;
-		for (int i = 0; i < longitud; i++) {
-			if (estacionesLinea[linea][i] == estacion) {
-				indice = i;
+		for (int v = 0; v < longitudLineas[linea]; v++) {
+			if (estacionesLinea[linea][v] == estacion) {
+				indice = v;
 			}
 		}
 		if (!estacionesLinea[linea][indice].getNombre().equalsIgnoreCase(estacion.getNombre())) {
-			System.out.println("Error, estación no encontrada al buscar proximo tren");
+			System.out.println("GetIndice dio error");
 			return -1;
 		}
 		return indice;
 	}
 	
 	private static int tiempoExtra(int vf, Estacion actual, Nodo padre, boolean minusvalido, LocalTime hora){
-		System.out.print(vf + " / ");
 		if(padre.getPadre() == null || !padre.getEstacion().getNexo()){
 			return vf;
 		}
@@ -235,19 +233,27 @@ public class Backend {
 		boolean nuevotiempo = false;
 		//3 hardcodeado porque solo pueden 3 líneas siempre
 		while(i < 3 && !nuevotiempo){
-			if(abuelineas[i] != actulineas[i] && minusvalido && !actual.getDiscapacitados()){
+			if(abuelineas[i] != actulineas[i] && minusvalido){
 				nuevotiempo = true;
 				int linea = 0;
 				while(linea < 3 && !actulineas[linea]){
 					linea++;
 				}
-				if(linea == 3){
+				if(linea < 3){
 					int actuindice = getIndice(actual, linea);
 					int padreindice = getIndice(padre.getEstacion(), linea);
 					boolean direccion = padreindice < actuindice;
-					LocalTime llegadaestacion = hora.plusMinutes(5);
-					LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
-					int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
+					int tiempodiscapacitado;
+					if(padre.getEstacion().getDiscapacitados()){
+						tiempodiscapacitado = 2;
+					}
+					else{
+						tiempodiscapacitado = 5;
+					}
+					LocalTime llegadaestacion = hora.plusMinutes(tiempodiscapacitado);
+					LocalTime llegadatren = sigTren(llegadaestacion, actual, linea, direccion);
+					System.out.println("Soy minusvalido");
+					int diferencia = llegadatren.toSecondOfDay() - hora.toSecondOfDay();
 					if(diferencia < 0){
 						diferencia += 24*60*60;
 					}
@@ -260,13 +266,13 @@ public class Backend {
 				while(linea < 3 && !actulineas[linea]){
 					linea++;
 				}
-				if(linea == 3){
+				if(linea < 3){
 					int actuindice = getIndice(actual, linea);
 					int padreindice = getIndice(padre.getEstacion(), linea);
 					boolean direccion = padreindice < actuindice;
 					LocalTime llegadaestacion = hora.plusSeconds(45);
-					LocalTime llegadatren = sigTren(hora, padre.getEstacion(), linea, direccion);
-					int diferencia = (int) Duration.between(llegadaestacion, llegadatren).toSeconds();
+					LocalTime llegadatren = sigTren(llegadaestacion, actual, linea, direccion);
+					int diferencia = llegadatren.toSecondOfDay() - hora.toSecondOfDay();
 					if(diferencia < 0){
 						diferencia += 24*60*60;
 					}
@@ -275,7 +281,6 @@ public class Backend {
 			}
 			i++;
 		}
-		System.out.println("- " + vf);
 		return vf;
 	}
 
@@ -292,13 +297,13 @@ public class Backend {
 		} 
 		LocalTime horaSig = horaActual;
 		int indice = 0;
-		for (int i = 0; i < longitud; i++) {
+		for (int i = 0; i < longitudLineas[linea]; i++) {
 			if (estacionesLinea[linea][i] == estacion) {
 				indice = i;
 			}
 		}
 		if (!estacionesLinea[linea][indice].getNombre().equalsIgnoreCase(estacion.getNombre())) {
-			System.out.println("Error, estación no encontrada al buscar proximo tren");
+			System.out.println("Error, estación no encontrada al buscar proximo tren: " + estacionesLinea[linea][indice].getNombre() + " " + estacion.getNombre());
 			return null;
 		}
 		int secDesdeSalida = (direccion)?tiempoHastaEstacion[linea][indice]:tiempoHastaEstacion[linea][longitudLineas[linea]-1]-tiempoHastaEstacion[linea][indice];
@@ -313,10 +318,10 @@ public class Backend {
 		} else {
 			SalidaReal = franjas[linea][i*2];
 			while(SalidaReal.isBefore(horaSalidaTren)){
-				SalidaReal.plusMinutes(frequencia[linea][i]);
+				SalidaReal = SalidaReal.plusMinutes(frequencia[linea][i]);
 			}
 		}
-		return SalidaReal;
+		return SalidaReal.plusSeconds(secDesdeSalida);
 	}
 
 	private static void imprimirCamino(Nodo nodo) {
@@ -418,7 +423,7 @@ public class Backend {
 				return i;
 			}
 		}
-		//System.out.println("Error en el excel, estacion no encontrada: " + estacion);
+		System.out.println("Error en el excel, estacion no encontrada: " + estacion);
 		return -1;
 	}
 	

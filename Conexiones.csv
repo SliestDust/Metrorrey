@@ -1,0 +1,43 @@
+Estacion 1;Estacion 2;distancia(minutos);distancia km;heurística (segundos);real (segundos)
+Hospital Metropolitano;Los Ángeles;2;1,27;58;120
+Los Ángeles;Ruiz Cortines;2;0,7;32;120
+Ruiz Cortines;Moderna;1;0,531;24;60
+Moderna;Metalúrgicos;2;1,22;55;120
+Metalúrgicos;Félix Uresti Gómez;2;0,675;31;120
+Félix Uresti Gómez;Colonia Obrera;2;0,64;29;120
+Colonia Obrera;Santa Lucía;1;0,78;36;60
+Santa Lucía;General I. Zaragoza;2;1,27;58;120
+General I. Zaragoza;Padre Mier;2;0,55;25;120
+Padre Mier;Fundadores;1;0,54;25;60
+Fundadores;Alameda;1;0,54;25;60
+Alameda;Cuauhtémoc;2;1,01;46;120
+Cuauhtémoc;General Anaya;2;1,2;54;120
+General Anaya;Regina;1;1,3;59;60
+Regina;Niños Héroes;2;1,05;48;120
+Niños Héroes;Universidad;2;0,875;40;120
+Universidad;Anáhuac;3;1,85;84;180
+Anáhuac;San Nicolás;2;1,5;68;120
+San Nicolás;Santiago Tapia;2;0,75;34;120
+Santiago Tapia;Sendero;1;1,12;51;60
+Talleres;San Bernabé;2;1,44;65;120
+San Bernabé;Unidad Modelo;2;1,01;46;120
+Unidad Modelo;Aztlán;2;1,34;61;120
+Aztlán;Penitenciaría;2;1,11;50;120
+Penitenciaría;Alfonso Reyes;2;0,85;39;120
+Alfonso Reyes;Mitras;2;1,11;50;120
+Mitras;Simón Bolívar;2;0,825;38;120
+Simón Bolívar;Hospital;2;0,766;35;120
+Hospital;Edison;2;1,21;55;120
+Edison;Central;2;0,925;42;120
+Central;Cuauhtémoc;2;0,777;35;120
+Cuauhtémoc;Del Golfo;2;1,06;48;120
+Del Golfo;Félix Uresti Gómez;2;1;45;120
+Félix Uresti Gómez;Parque Fundidora;2;1,28;58;120
+Parque Fundidora;Y Griega;2;1,37;62;120
+Y Griega;Eloy Cavazos;2;1,63;74;120
+Eloy Cavazos;Lerdo de Tejada;2;1,2;54;120
+Lerdo de Tejada;Exposición;2;0,684;31;120
+;;;;;
+;;;;;
+;;;;;
+;;;;;
